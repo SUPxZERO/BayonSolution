@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #FFFFFF;
+    --bg-recessed: #F6F9FC;
+    --bg-dark: #0A2540;
+    --ink-primary: #0A2540;
+    --ink-secondary: #425466;
+    --ink-muted: #697386;
+    --accent-cobalt: #0055FF;
+    --accent-cobalt-hover: #0044CC;
+    --accent-cobalt-tint: #EBF3FF;
+    --border-hairline: #E3E8EE;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: #ADBDCC #F6F9FC;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #EBF3FF;
+    color: #0A2540;
+  }
+
+  input,
+  select,
+  textarea {
+    caret-color: #0055FF;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0055FF;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F6F9FC;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C4D0DD;
+    border-radius: 9999px;
+    border: 2px solid #F6F9FC;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8898AA;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[6px] bg-cobalt px-5 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-cobalt-hover active:translate-y-[1px] min-h-[44px];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-[6px] border border-hairline bg-white px-5 py-3 text-[15px] font-medium text-ink-primary transition-colors duration-150 hover:border-[#C7D2DE] hover:bg-recessed active:translate-y-[1px] min-h-[44px];
+  }
+
+  .btn-inverse {
+    @apply inline-flex items-center justify-center gap-2 rounded-[6px] border border-white/20 bg-white/10 px-5 py-3 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-white/15 active:translate-y-[1px] min-h-[44px];
+  }
+
+  .input-field {
+    @apply w-full rounded-[6px] border border-hairline bg-white px-3.5 py-2.5 text-[15px] text-ink-primary placeholder:text-ink-muted transition-colors duration-150 focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/15 min-h-[44px];
+  }
+
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium tracking-tight;
+  }
+}
+
+@keyframes ledgerRowEnter {
+  0% {
+    background-color: #EBF3FF;
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+  45% {
+    background-color: #ECFDF5;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    background-color: transparent;
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ledger-row-new {
+  animation: ledgerRowEnter 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-row-new {
+    animation: none;
+    background-color: #ECFDF5;
+  }
+}

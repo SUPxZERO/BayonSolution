@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F8F7F4;
+    color: #111315;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F7F4;
+    color: #111315;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0055FF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp studio filter pills */
+.filter-pill[aria-pressed='true'] {
+  background-color: #111315;
+  color: #FFFFFF;
+  border-color: #111315;
+}
+
+.filter-pill[aria-pressed='false'] {
+  background-color: #FFFFFF;
+  color: #111315;
+  border-color: #E2DFD7;
+}
+
+.filter-pill[aria-pressed='false']:hover {
+  border-color: #111315;
+  background-color: #F1EFE9;
+}
+
+/* Viewport toggle buttons in preview modal */
+.viewport-btn[aria-pressed='true'] {
+  background-color: #111315;
+  color: #FFFFFF;
+  border-color: #111315;
+}
+
+.viewport-btn[aria-pressed='false'] {
+  background-color: #FFFFFF;
+  color: #4B4F57;
+  border-color: #E2DFD7;
+}
+
+.viewport-btn[aria-pressed='false']:hover {
+  color: #111315;
+  border-color: #CBC6BB;
+}
+
+/* Smooth modal entrance */
+#preview-modal[data-open='true'] {
+  display: flex;
+}
+
+#preview-modal[data-open='false'] {
+  display: none;
+}
+
+/* Custom hairline scrollbar for comparison matrix and drawer */
+.studio-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #F1EFE9;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #CBC6BB;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

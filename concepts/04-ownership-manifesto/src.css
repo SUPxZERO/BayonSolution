@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #161412;
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #161412;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #FFF3A8;
+    color: #161412;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9381E;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Editorial proof callouts and stepped tactile interaction */
+  .mark-highlight {
+    background-color: #FFF3A8;
+    color: #161412;
+    padding: 0.08em 0.28em;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .btn-stepped {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 5px;
+    border: 2px solid #161412;
+    box-shadow: 0 4px 0 #161412;
+    font-weight: 600;
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 120ms ease;
+  }
+
+  .btn-stepped:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #161412;
+  }
+
+  .btn-stepped:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #161412;
+  }
+
+  .btn-editorial-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 5px;
+    border: 2px solid #161412;
+    background-color: #FFFFFF;
+    color: #161412;
+    font-weight: 600;
+    transition: background-color 120ms ease, transform 120ms ease;
+  }
+
+  .btn-editorial-outline:hover {
+    background-color: #F2EDE4;
+    transform: translateY(-1px);
+  }
+
+  .btn-editorial-outline:active {
+    transform: translateY(1px);
+  }
+
+  .editorial-rule-top {
+    border-top: 2px solid #161412;
+  }
+
+  .card-sheet {
+    background-color: #FFFFFF;
+    border: 2px solid #161412;
+    border-radius: 6px;
+    box-shadow: 0 4px 0 #161412;
+  }
+
+  .card-paper {
+    background-color: #F2EDE4;
+    border: 1px solid #D9D2C5;
+    border-radius: 6px;
+  }
+
+  /* Segmented radio / toggle transitions */
+  .rule-toggle-card {
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .rule-toggle-card[data-active="true"] {
+    background-color: #FFFFFF;
+    border-color: #161412;
+    box-shadow: 0 3px 0 #161412;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-stepped,
+  .btn-editorial-outline,
+  .rule-toggle-card {
+    transition: none;
+  }
+  .btn-stepped:hover,
+  .btn-stepped:active,
+  .btn-editorial-outline:hover,
+  .btn-editorial-outline:active {
+    transform: none;
+  }
+}

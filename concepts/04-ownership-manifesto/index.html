@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BayonSolution — Custom POS, Loan &amp; ERP Software Built for Cambodian SMEs</title>
+  <meta name="description" content="Custom POS, loan management, and ERP software built in Toul Tom Poung, Phnom Penh with dual USD/KHR accounting at 4,050 ៛ and direct engineer support.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta property="og:site_name" content="BayonSolution">
+  <meta property="og:title" content="BayonSolution — Custom POS, Loan &amp; ERP Software">
+  <meta property="og:description" content="Own your customer ledger, dual-currency POS rules, and loan formulas without monthly SaaS bloat.">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='3' fill='%23161412'/%3E%3Crect x='3' y='3' width='14' height='14' rx='1' fill='none' stroke='%23FAF7F2' stroke-width='1.8'/%3E%3Cpath d='M3 8H17M8.5 8V17' stroke='%23FAF7F2' stroke-width='1.8'/%3E%3Crect x='11' y='10.5' width='4' height='4' fill='%23D9381E'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="../../shared/bayon-config.js"></script>
+  <script src="../../shared/concept-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased text-[16px] leading-relaxed">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-action focus:text-paper focus:px-4 focus:py-2.5 focus:rounded-[5px] focus:font-medium">
+    Skip to main content
+  </a>
+
+  <!-- Top Editorial Masthead -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b-2 border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16 sm:h-[72px]">
+        <a href="#hero" class="flex items-center gap-2.5 min-h-[44px] pr-2 group">
+          <span class="w-8 h-8 rounded-[4px] bg-ink text-paper flex items-center justify-center shrink-0 border border-ink group-hover:bg-vermilion group-hover:border-vermilion transition-colors" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2.5" y="2.5" width="15" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M2.5 8H17.5M8.5 8V17.5" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="11" y="10.5" width="4" height="4" fill="#D9381E"/>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-serif font-semibold text-lg sm:text-xl tracking-tight text-ink bayon-brand">BayonSolution</span>
+            <span class="text-[11px] font-mono text-secondary hidden lg:inline">Phnom Penh · Software Studio</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 xl:gap-7 text-[15px] font-medium text-secondary">
+          <a href="#solutions" class="hover:text-ink py-2 underline-offset-4 hover:underline">Solutions</a>
+          <a href="#previews" class="hover:text-ink py-2 underline-offset-4 hover:underline">Rule Sandbox</a>
+          <a href="#process" class="hover:text-ink py-2 underline-offset-4 hover:underline">Process</a>
+          <a href="#why-us" class="hover:text-ink py-2 underline-offset-4 hover:underline">Guarantees</a>
+          <a href="#about" class="hover:text-ink py-2 underline-offset-4 hover:underline">About</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a href="#contact" class="hidden sm:inline-flex btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-4 py-2 text-sm sm:text-[15px] whitespace-nowrap">
+            Request Custom Quote
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu-drawer"
+            class="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3 rounded-[5px] border-2 border-ink bg-sheet text-ink text-sm font-semibold"
+          >
+            <svg id="menu-icon-open" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+            <svg id="menu-icon-close" class="hidden" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+            <span id="menu-toggle-label">Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-rule py-4 space-y-2">
+        <nav aria-label="Mobile navigation" class="flex flex-col space-y-1">
+          <a href="#solutions" class="min-h-[44px] px-3 flex items-center font-medium text-ink hover:bg-highlight rounded-[4px]">Solutions</a>
+          <a href="#previews" class="min-h-[44px] px-3 flex items-center font-medium text-ink hover:bg-highlight rounded-[4px]">Rule Sandbox</a>
+          <a href="#process" class="min-h-[44px] px-3 flex items-center font-medium text-ink hover:bg-highlight rounded-[4px]">4-Step Process</a>
+          <a href="#why-us" class="min-h-[44px] px-3 flex items-center font-medium text-ink hover:bg-highlight rounded-[4px]">Guarantees</a>
+          <a href="#about" class="min-h-[44px] px-3 flex items-center font-medium text-ink hover:bg-highlight rounded-[4px]">About BayonSolution</a>
+        </nav>
+        <div class="pt-3 border-t border-rule grid grid-cols-1 gap-2.5">
+          <a href="#contact" class="btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-4 text-sm">
+            Request Custom Quote
+          </a>
+          <a data-bayon-telegram href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="btn-editorial-outline px-4 text-sm">
+            Message on Telegram
+          </a>
+          <a data-bayon-phone href="tel:+85512888999" class="btn-editorial-outline px-4 text-sm tabular-nums">
+            Call +855 12 888 999
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO (Editorial 2-Column Manifesto + Sticky Dark Action Card) -->
+    <section id="hero" class="py-10 sm:py-14 lg:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Manifesto Column -->
+          <div class="lg:col-span-7 min-w-0">
+            <h1 class="font-serif font-semibold text-[2.1rem] sm:text-[2.85rem] lg:text-[3.35rem] leading-[1.08] tracking-[-0.025em] text-ink">
+              Custom POS, loan, and ERP software built around your shop rules.
+            </h1>
+
+            <p class="mt-5 text-lg sm:text-[1.2rem] leading-[1.55] text-secondary max-w-[64ch]">
+              Built in <strong class="font-semibold text-ink">Toul Tom Poung, Chamkarmon, Phnom Penh</strong> with native USD ($) and Khmer Riel (<span class="font-mono tabular-nums text-ink" data-bayon-rate>4,050 ៛</span>) accounting across every branch.
+            </p>
+
+            <div class="mt-7 pt-6 border-t-2 border-ink space-y-4 text-[16px] sm:text-[17px] leading-[1.68] text-ink max-w-[64ch]">
+              <p>
+                Most growing shops and lenders in Cambodia get stuck choosing between two frustrating options.
+              </p>
+              <p>
+                The first option is foreign SaaS software that charges per user seat every month, locks your workflow inside rigid overseas templates, and breaks the moment a customer pays part dollars, part Riel, or scans Bakong KHQR.
+              </p>
+              <p>
+                The second option is hiring a solo freelancer who builds a quick tool, skips daily backups and void logs, and stops answering Telegram messages six months later when your second branch opens.
+              </p>
+              <p>
+                We built BayonSolution to fix both problems.
+                <mark class="mark-highlight font-medium">You own your customer ledger, your loan calculation rules, and your full branch data</mark>, supported directly by an engineering team you can visit in Phnom Penh.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a href="#contact" class="btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-6 py-3 text-[16px]">
+                Request Custom Quote
+              </a>
+              <a data-bayon-telegram href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="btn-editorial-outline px-6 py-3 text-[16px]">
+                Message @BayonSolution
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Sticky Action Card (#161616) -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-24 min-w-0">
+            <div class="bg-action text-paper border-2 border-ink rounded-[6px] p-6 sm:p-7 shadow-[0_6px_0_#D9381E]">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/20">
+                <h2 class="font-serif font-medium text-2xl text-paper">
+                  What you own from day one
+                </h2>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-forest text-white text-xs font-mono font-medium shrink-0">
+                  Ownership Model
+                </span>
+              </div>
+
+              <ul class="mt-5 space-y-4 text-[15px] leading-relaxed text-[#E6E0D6]">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 inline-flex w-5 h-5 rounded-[4px] bg-forest text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                  </span>
+                  <span>
+                    <strong class="text-paper font-semibold">Custom one-time build:</strong> Scoped to your branch count, Excel migration, and exact counter or loan rules.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 inline-flex w-5 h-5 rounded-[4px] bg-forest text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                  </span>
+                  <span>
+                    <strong class="text-paper font-semibold">Zero per-seat SaaS fees:</strong> Add new cashiers, loan collectors, or warehouse clerks as your staff grows.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 inline-flex w-5 h-5 rounded-[4px] bg-forest text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                  </span>
+                  <span>
+                    <strong class="text-paper font-semibold">Optional monthly support:</strong> Covers automated daily backups, feature updates, and fast Telegram or on-site help.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 inline-flex w-5 h-5 rounded-[4px] bg-forest text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                  </span>
+                  <span>
+                    <strong class="text-paper font-semibold">Consultation-first quoting:</strong> We never publish fixed package prices because your workflow sets the scope.
+                  </span>
+                </li>
+              </ul>
+
+              <div class="mt-6 pt-5 border-t border-white/20 space-y-3">
+                <a href="#contact" class="w-full inline-flex items-center justify-center min-h-[46px] rounded-[5px] bg-vermilion hover:bg-vermilion-hover text-white font-semibold text-[15px] px-4 transition-colors">
+                  Request Custom Quote
+                </a>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                  <a data-bayon-telegram href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-3 rounded-[5px] border border-white/25 hover:border-white/60 flex items-center justify-center font-mono text-[#FAF7F2] transition-colors">
+                    <span data-bayon-telegram-text>@BayonSolution</span>
+                  </a>
+                  <a data-bayon-phone href="tel:+85512888999" class="min-h-[44px] px-3 rounded-[5px] border border-white/25 hover:border-white/60 flex items-center justify-center font-mono tabular-nums text-[#FAF7F2] transition-colors">
+                    <span data-bayon-phone-text>+855 12 888 999</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SOLUTIONS (Candid Operational Prose: Problem -> Custom Build) -->
+    <section id="solutions" class="py-14 sm:py-16 editorial-rule-top bg-highlight/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[68ch]">
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+            Three operational headaches we replace with software built to fit
+          </h2>
+          <p class="mt-3 text-[17px] text-secondary leading-relaxed">
+            Every Cambodian business already has working habits at the counter and in the back office. We turn those exact rules into fast software screens.
+          </p>
+        </div>
+
+        <div class="mt-10 space-y-6">
+          <!-- Pillar 1: POS -->
+          <article class="card-sheet p-5 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule pb-5 lg:pb-0 lg:pr-6">
+                <span class="font-mono text-xs uppercase tracking-wider text-vermilion-hover font-medium">Module 01 · Counter &amp; Stock</span>
+                <h3 class="mt-2 font-serif font-semibold text-2xl text-ink">
+                  POS built for your counter
+                </h3>
+                <p class="mt-3 text-[15px] text-secondary leading-relaxed">
+                  <strong>The problem:</strong> Staff price goods in USD, hand back change in Riel, verify ABA or Bakong KHQR screenshots, and lose internet at 3 PM. Generic apps freeze or leave drawer gaps every evening.
+                </p>
+              </div>
+              <div class="lg:col-span-7 space-y-3 text-[16px] text-ink leading-relaxed">
+                <p>
+                  Your cashiers get barcode and touch checkout that queues sales locally if shop Wi-Fi drops and syncs automatically when the connection returns.
+                </p>
+                <p>
+                  At shift close, cashiers submit blind drawer counts before seeing expected totals, while <mark class="mark-highlight">every receipt computes 4,050 ៛ Riel change and flags voids automatically</mark>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Loan & Pawn -->
+          <article class="card-sheet p-5 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule pb-5 lg:pb-0 lg:pr-6">
+                <span class="font-mono text-xs uppercase tracking-wider text-vermilion-hover font-medium">Module 02 · Lending &amp; Collateral</span>
+                <h3 class="mt-2 font-serif font-semibold text-2xl text-ink">
+                  Loan rules built for your exact formulas
+                </h3>
+                <p class="mt-3 text-[15px] text-secondary leading-relaxed">
+                  <strong>The problem:</strong> Tracking collateral tickets, partial principal paydowns, and field collectors across Excel tabs hides overdue interest until cash goes missing.
+                </p>
+              </div>
+              <div class="lg:col-span-7 space-y-3 text-[16px] text-ink leading-relaxed">
+                <p>
+                  We encode your exact flat-rate, reducing-balance, daily, or monthly schedules alongside pawned item photos, ID records, and grace-period rules.
+                </p>
+                <p>
+                  Borrowers receive scheduled Telegram or SMS reminders, and <mark class="mark-highlight">owners see daily collector cash handoffs reconciled against principal and interest</mark>.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Custom ERP -->
+          <article class="card-sheet p-5 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule pb-5 lg:pb-0 lg:pr-6">
+                <span class="font-mono text-xs uppercase tracking-wider text-vermilion-hover font-medium">Module 03 · Multi-Branch Back Office</span>
+                <h3 class="mt-2 font-serif font-semibold text-2xl text-ink">
+                  ERP without unused bloat
+                </h3>
+                <p class="mt-3 text-[15px] text-secondary leading-relaxed">
+                  <strong>The problem:</strong> Giant enterprise suites bury your staff under twenty modules they never touch while managers still export CSVs to calculate branch profit.
+                </p>
+              </div>
+              <div class="lg:col-span-7 space-y-3 text-[16px] text-ink leading-relaxed">
+                <p>
+                  You get only the back-office tools your branches use: supplier purchase orders, inter-branch warehouse transfers, role permissions, and bilingual Khmer/English invoices.
+                </p>
+                <p>
+                  Open your phone at closing time to <mark class="mark-highlight">inspect net branch profit and stock shrinkage in under 10 seconds</mark>.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SIMULATOR (Custom Business-Rule Configurator + Live System Sheet) -->
+    <section id="previews" class="py-14 sm:py-16 editorial-rule-top bg-paper">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-[64ch]">
+            <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+              Configure your business rules and inspect the live system sheet
+            </h2>
+            <p class="mt-3 text-[17px] text-secondary">
+              Toggle the four operational rules below to watch how the software enforces loan math, Riel rounding, stock custody, and cashier alerts in real time.
+            </p>
+          </div>
+          <button id="reset-rules-btn" type="button" class="btn-editorial-outline px-4 py-2 text-sm shrink-0 self-start md:self-auto">
+            Reset Default Rules
+          </button>
+        </div>
+
+        <div class="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Left Column: Interactive Rule Controls -->
+          <div class="lg:col-span-5 space-y-4 min-w-0">
+            <!-- Rule 1: Loan Formula -->
+            <div id="card-rule-loan" class="rule-toggle-card card-paper p-4 sm:p-5" data-active="true">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-mono text-xs text-secondary uppercase tracking-wider">Rule 01 · Loan Schedule</span>
+                  <h3 class="mt-1 font-serif font-semibold text-xl text-ink">Loan Interest Formula</h3>
+                </div>
+              </div>
+              <p class="mt-1.5 text-sm text-secondary">
+                Choose how interest accrues on a sample <span class="font-mono tabular-nums text-ink">$2,400</span> 6-month loan at <span class="font-mono tabular-nums text-ink">1.8%/mo</span>.
+              </p>
+              <div role="radiogroup" aria-label="Loan interest formula" class="mt-3.5 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  data-rule-loan="reducing"
+                  class="min-h-[44px] px-3 py-2 rounded-[5px] border-2 border-ink bg-ink text-paper text-sm font-semibold transition-colors"
+                >
+                  Reducing-Balance
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-rule-loan="flat"
+                  class="min-h-[44px] px-3 py-2 rounded-[5px] border-2 border-rule bg-sheet text-ink text-sm font-semibold transition-colors"
+                >
+                  Flat Monthly
+                </button>
+              </div>
+            </div>
+
+            <!-- Rule 2: Dual Currency -->
+            <div class="rule-toggle-card card-paper p-4 sm:p-5" data-active="true">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-xs text-secondary uppercase tracking-wider">Rule 02 · POS Drawer</span>
+                  <h3 class="mt-1 font-serif font-semibold text-xl text-ink">USD Sale + KHR Auto-Rounding</h3>
+                  <p class="mt-1 text-sm text-secondary">
+                    Converts cent change to Riel at <span class="font-mono tabular-nums text-ink" data-bayon-rate>4,050 ៛</span> rounded to nearest <span class="font-mono tabular-nums">100 ៛</span>.
+                  </p>
+                </div>
+                <button
+                  id="toggle-dual-currency"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle USD Sale and KHR Change Auto-Rounding"
+                  class="shrink-0 flex flex-col items-end gap-1.5 min-h-[44px] justify-center"
+                >
+                  <span data-switch-pill class="w-12 h-7 rounded-full bg-forest border-2 border-ink p-0.5 flex items-center transition-colors">
+                    <span data-switch-knob class="w-5 h-5 rounded-full bg-white border border-ink transition-transform" style="transform: translateX(20px);"></span>
+                  </span>
+                  <span data-switch-text class="font-mono text-[11px] font-medium text-ink tabular-nums">Active (4,050 ៛)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rule 3: Warehouse Transfer -->
+            <div class="rule-toggle-card card-paper p-4 sm:p-5" data-active="true">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-xs text-secondary uppercase tracking-wider">Rule 03 · Inventory Custody</span>
+                  <h3 class="mt-1 font-serif font-semibold text-xl text-ink">2-Step Branch Transfer Approval</h3>
+                  <p class="mt-1 text-sm text-secondary">
+                    Holds stock in transit until receiving branch manager scans confirmation PIN.
+                  </p>
+                </div>
+                <button
+                  id="toggle-warehouse-approval"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle 2-Step Branch Transfer Approval"
+                  class="shrink-0 flex flex-col items-end gap-1.5 min-h-[44px] justify-center"
+                >
+                  <span data-switch-pill class="w-12 h-7 rounded-full bg-forest border-2 border-ink p-0.5 flex items-center transition-colors">
+                    <span data-switch-knob class="w-5 h-5 rounded-full bg-white border border-ink transition-transform" style="transform: translateX(20px);"></span>
+                  </span>
+                  <span data-switch-text class="font-mono text-[11px] font-medium text-ink">2-Step PIN</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Rule 4: Security Void Alert -->
+            <div class="rule-toggle-card card-paper p-4 sm:p-5" data-active="true">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="font-mono text-xs text-secondary uppercase tracking-wider">Rule 04 · Anti-Leakage</span>
+                  <h3 class="mt-1 font-serif font-semibold text-xl text-ink">Void Receipt Owner Telegram Alert</h3>
+                  <p class="mt-1 text-sm text-secondary">
+                    Requires manager PIN and dispatches a Telegram alert to the owner immediately.
+                  </p>
+                </div>
+                <button
+                  id="toggle-void-alert"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-label="Toggle Void Receipt Owner Telegram Alert"
+                  class="shrink-0 flex flex-col items-end gap-1.5 min-h-[44px] justify-center"
+                >
+                  <span data-switch-pill class="w-12 h-7 rounded-full bg-forest border-2 border-ink p-0.5 flex items-center transition-colors">
+                    <span data-switch-knob class="w-5 h-5 rounded-full bg-white border border-ink transition-transform" style="transform: translateX(20px);"></span>
+                  </span>
+                  <span data-switch-text class="font-mono text-[11px] font-medium text-ink">Telegram Alert On</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button id="simulate-void-btn" type="button" class="btn-editorial-outline px-4 py-2 text-sm">
+                Simulate Void Receipt
+              </button>
+              <button id="copy-rules-to-form" type="button" class="btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-4 py-2 text-sm">
+                Copy Rule Spec to Inquiry Form
+              </button>
+              <p id="copy-rules-feedback" class="hidden w-full text-sm font-medium text-forest" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Right Column: Crisp Live System Proof Sheet (data-ui for product screen) -->
+          <div class="lg:col-span-7 min-w-0">
+            <div data-ui="true" class="app-frame bg-sheet border-2 border-ink rounded-[6px] shadow-stepped overflow-hidden">
+              <!-- Sheet Header -->
+              <div class="bg-action text-paper px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+                  <span class="font-mono text-xs sm:text-sm font-medium">LIVE SYSTEM SHEET · PHNOM PENH</span>
+                </div>
+                <div class="flex items-center gap-3 font-mono text-xs text-[#D6CFC3] tabular-nums">
+                  <span id="sheet-active-count">4 of 4 custom rules active</span>
+                  <span>|</span>
+                  <span data-bayon-rate>4,050 ៛</span>
+                </div>
+              </div>
+
+              <!-- Sheet Body -->
+              <div class="p-4 sm:p-6 space-y-5">
+                <!-- 1. Loan Schedule Preview Table -->
+                <div class="border border-rule rounded-[5px] overflow-hidden">
+                  <div class="bg-highlight px-4 py-2.5 border-b border-rule flex flex-wrap items-center justify-between gap-2">
+                    <span id="sheet-loan-title" class="text-sm font-semibold text-ink">
+                      Reducing-Balance (1.8%/mo on remaining $2,400)
+                    </span>
+                    <span id="sheet-loan-badge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white">
+                      REDUCING
+                    </span>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                      <thead>
+                        <tr class="border-b border-rule text-xs font-mono text-secondary bg-paper/60">
+                          <th class="py-2 px-3 sm:px-4 font-medium">Installment</th>
+                          <th class="py-2 px-3 sm:px-4 font-medium">Payment (Principal + Interest)</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-rule font-mono text-xs sm:text-sm tabular-nums text-ink">
+                        <tr>
+                          <td class="py-2 px-3 sm:px-4 text-secondary">Month 1</td>
+                          <td id="sheet-loan-m1" class="py-2 px-3 sm:px-4 font-medium">$443.20 ($400 + $43.20)</td>
+                        </tr>
+                        <tr>
+                          <td class="py-2 px-3 sm:px-4 text-secondary">Month 3</td>
+                          <td id="sheet-loan-m3" class="py-2 px-3 sm:px-4 font-medium">$428.80 ($400 + $28.80)</td>
+                        </tr>
+                        <tr>
+                          <td class="py-2 px-3 sm:px-4 text-secondary">Month 6</td>
+                          <td id="sheet-loan-m6" class="py-2 px-3 sm:px-4 font-medium">$407.20 ($400 + $7.20)</td>
+                        </tr>
+                        <tr class="bg-highlight/50">
+                          <td class="py-2 px-3 sm:px-4 font-semibold text-ink">Total 6-Month Interest</td>
+                          <td id="sheet-loan-total-interest" class="py-2 px-3 sm:px-4 font-semibold text-ink">$151.20</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- 2. Dual Currency + Warehouse + Security Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Dual Currency Counter Ticket -->
+                  <div class="border border-rule rounded-[5px] p-4 bg-paper/40">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-xs text-secondary uppercase">POS Change Output</span>
+                      <span id="sheet-currency-badge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white tabular-nums">
+                        1 USD = 4,050 ៛
+                      </span>
+                    </div>
+                    <p id="sheet-currency-change" class="mt-2 font-mono font-semibold text-lg text-ink tabular-nums">
+                      $5.00 + 2,600 ៛
+                    </p>
+                    <p id="sheet-currency-rounding" class="mt-1 text-xs text-secondary leading-relaxed tabular-nums">
+                      Bill $14.35, cash $20.00. Exact $0.65 (2,633 ៛) auto-rounded to nearest 100 ៛.
+                    </p>
+                  </div>
+
+                  <!-- Warehouse Transfer -->
+                  <div class="border border-rule rounded-[5px] p-4 bg-paper/40">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-xs text-secondary uppercase">Stock Transfer</span>
+                      <span id="sheet-warehouse-badge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white">
+                        2-STEP HOLD
+                      </span>
+                    </div>
+                    <p id="sheet-warehouse-status" class="mt-2 font-mono font-semibold text-sm text-ink">
+                      TX-409: In-Transit (Awaiting Sen Sok PIN)
+                    </p>
+                    <p id="sheet-warehouse-detail" class="mt-1 text-xs text-secondary leading-relaxed">
+                      24 cartons held in transit ledger. Main warehouse deducts only after branch receiver scans receipt.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 3. Security Void Audit Box -->
+                <div class="border border-rule rounded-[5px] p-4 bg-highlight/50">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-xs text-secondary uppercase">Void &amp; Tamper Audit Event</span>
+                    <span id="sheet-security-badge" class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-vermilion text-white">
+                      TELEGRAM ALERT
+                    </span>
+                  </div>
+                  <p id="sheet-security-action" class="mt-2 font-mono font-semibold text-sm text-ink tabular-nums">
+                    INV-8842 Voided ($18.50) -> Owner Notified
+                  </p>
+                  <p id="sheet-security-log" class="mt-1 text-xs font-mono text-secondary leading-relaxed tabular-nums">
+                    Sent to @BayonSolution bot: "Counter #2 voided $18.50 (74,925 ៛) approved by Manager PIN #04."
+                  </p>
+                </div>
+
+                <!-- 4. Generated Rule Spec Output -->
+                <div class="border-t border-rule pt-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="font-mono text-xs text-secondary uppercase">Generated Configuration Spec</span>
+                    <span class="font-mono text-xs text-forest">Ready for scoping</span>
+                  </div>
+                  <pre id="sheet-rule-spec" class="bg-action text-[#FAF7F2] font-mono text-xs leading-relaxed p-3.5 rounded-[5px] overflow-x-auto tabular-nums">loan_interest_mode: reducing_balance_monthly
+dual_currency_drawer: usd_sale_khr_change_4050_round_100
+branch_stock_transfer: 2_step_receiver_pin_approval
+void_receipt_audit: manager_pin_plus_telegram_alert</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROCESS (4-Step Workflow) -->
+    <section id="process" class="py-14 sm:py-16 editorial-rule-top bg-highlight/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[64ch]">
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+            Four clear steps from your spreadsheets to live counter launch
+          </h2>
+          <p class="mt-3 text-[17px] text-secondary">
+            Every system follows a predictable delivery schedule so your shop never stops selling during the switch.
+          </p>
+        </div>
+
+        <div class="mt-10 bg-sheet border-2 border-ink rounded-[6px] shadow-stepped divide-y divide-rule">
+          <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3">
+              <span class="font-mono text-sm font-semibold text-vermilion-hover tabular-nums">01</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink">Requirement Discussion</h3>
+            </div>
+            <p class="md:col-span-8 text-[16px] text-secondary leading-relaxed">
+              We sit down at your Phnom Penh shop or over a call to review your existing Excel files, receipt formats, loan interest rules, and staff shift handoffs.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3">
+              <span class="font-mono text-sm font-semibold text-vermilion-hover tabular-nums">02</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink">System Design</h3>
+            </div>
+            <p class="md:col-span-8 text-[16px] text-secondary leading-relaxed">
+              Before production engineering starts, you inspect screen mockups, user permission levels, and exact calculation formulas alongside a clear scope quote.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3">
+              <span class="font-mono text-sm font-semibold text-vermilion-hover tabular-nums">03</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink">Build &amp; Test</h3>
+            </div>
+            <p class="md:col-span-8 text-[16px] text-secondary leading-relaxed">
+              We build your POS, loan ledger, or ERP modules, import your product SKUs and customer balances from Excel, and run real dual-currency test closes together.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3">
+              <span class="font-mono text-sm font-semibold text-vermilion-hover tabular-nums">04</span>
+              <h3 class="font-serif font-semibold text-2xl text-ink">Staff Training &amp; Launch</h3>
+            </div>
+            <p class="md:col-span-8 text-[16px] text-secondary leading-relaxed">
+              Our team trains your cashiers, collectors, and branch managers on-site at your counter and stays on direct Telegram standby through opening week.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WHY CHOOSE US (Risk Reversal & Ownership Guarantees) -->
+    <section id="why-us" class="py-14 sm:py-16 editorial-rule-top bg-paper">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[64ch]">
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+            Written guarantees that protect your records and cash drawers
+          </h2>
+          <p class="mt-3 text-[17px] text-secondary">
+            Software is only valuable when your team trusts the numbers at the end of a busy weekend.
+          </p>
+        </div>
+
+        <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="card-paper p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif font-semibold text-xl text-ink">Full Data &amp; Rule Ownership</h3>
+              <span class="px-2 py-0.5 rounded bg-forest text-white font-mono text-xs">Zero Lock-In</span>
+            </div>
+            <p class="mt-2.5 text-[15px] text-secondary leading-relaxed">
+              Export your complete customer list, product stock history, and loan repayment schedules in standard Excel or CSV formats whenever you want.
+            </p>
+          </div>
+
+          <div class="card-paper p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif font-semibold text-xl text-ink">Daily Automated Backups</h3>
+              <span class="px-2 py-0.5 rounded bg-forest text-white font-mono text-xs">Off-Site + Local</span>
+            </div>
+            <p class="mt-2.5 text-[15px] text-secondary leading-relaxed">
+              Automated daily encrypted snapshots run in the background, paired with local offline queuing so power dips or router dropouts never erase a ticket.
+            </p>
+          </div>
+
+          <div class="card-paper p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif font-semibold text-xl text-ink">Hands-On Staff Counter Training</h3>
+              <span class="px-2 py-0.5 rounded bg-forest text-white font-mono text-xs">Khmer &amp; English</span>
+            </div>
+            <p class="mt-2.5 text-[15px] text-secondary leading-relaxed">
+              We walk beside your cashiers and collectors in Phnom Penh using plain screens and printed checklists until shift close takes five minutes.
+            </p>
+          </div>
+
+          <div class="card-paper p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif font-semibold text-xl text-ink">Direct Phnom Penh Engineer Line</h3>
+              <span class="px-2 py-0.5 rounded bg-forest text-white font-mono text-xs">Local Team</span>
+            </div>
+            <p class="mt-2.5 text-[15px] text-secondary leading-relaxed">
+              Reach the engineers who wrote your system on <span class="font-mono text-ink">@BayonSolution</span> or <span class="font-mono tabular-nums text-ink">+855 12 888 999</span> with zero automated ticket queues.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ABOUT US (Human Trust & Hybrid Model) -->
+    <section id="about" class="py-14 sm:py-16 editorial-rule-top bg-highlight/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="card-sheet p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-4 text-[16px] sm:text-[17px] leading-[1.68] text-ink">
+              <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+                Engineering built in Toul Tom Poung for owners who stay long-term
+              </h2>
+              <p class="text-secondary">
+                BayonSolution operates out of <strong class="text-ink font-semibold" data-bayon-location>Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia</strong>. We started by helping local shopkeepers and micro-lenders replace fragile multi-tab spreadsheets that broke whenever two staff edited the same file.
+              </p>
+              <p class="text-secondary">
+                We structure every project with a <mark class="mark-highlight font-medium text-ink">one-time custom build fee paired with optional monthly maintenance and backup support</mark>. We never list fixed public prices because a two-counter mini-mart has very different rules from a six-branch wholesale distributor or collateralized lender.
+              </p>
+              <p class="text-secondary">
+                You know who is building your software, where our office is located, and how to reach us directly when your business adds a branch or updates an interest formula.
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 bg-paper border border-rule rounded-[6px] p-5 sm:p-6 space-y-4">
+              <h3 class="font-serif font-semibold text-xl text-ink border-b border-rule pb-3">
+                Studio Profile
+              </h3>
+              <dl class="space-y-3 text-sm">
+                <div class="flex flex-col">
+                  <dt class="font-mono text-xs uppercase text-secondary">Office District</dt>
+                  <dd class="font-medium text-ink mt-0.5" data-bayon-location>Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-mono text-xs uppercase text-secondary">Core Systems</dt>
+                  <dd class="font-medium text-ink mt-0.5">Multi-Branch POS, Loan &amp; Pawn Ledgers, Custom SME ERP</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-mono text-xs uppercase text-secondary">Payment &amp; Ledger Defaults</dt>
+                  <dd class="font-mono text-ink mt-0.5 tabular-nums">USD ($) + KHR (4,050 ៛) · Bakong KHQR · ABA / ACLEDA / Wing</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-mono text-xs uppercase text-secondary">Commercial Structure</dt>
+                  <dd class="font-medium text-ink mt-0.5">Scoped one-time build + optional monthly backup &amp; support SLA</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT & 4-FIELD CONSULTATION FORM -->
+    <section id="contact" class="py-14 sm:py-16 editorial-rule-top bg-paper">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Direct Contact Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <h2 class="font-serif font-semibold text-3xl sm:text-4xl tracking-tight text-ink">
+                Tell us your shop or loan rules
+              </h2>
+              <p class="mt-3 text-[16px] text-secondary leading-relaxed">
+                Send your current setup below or message our team directly. We review your branches and workflows before preparing a custom quote.
+              </p>
+            </div>
+
+            <div class="card-paper p-5 space-y-4">
+              <div>
+                <span class="font-mono text-xs uppercase text-secondary block">Direct Telegram</span>
+                <a data-bayon-telegram href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center min-h-[44px] font-mono font-medium text-lg text-vermilion-hover hover:text-ink underline underline-offset-4">
+                  <span data-bayon-telegram-text>@BayonSolution</span>
+                </a>
+              </div>
+              <div class="border-t border-rule pt-3">
+                <span class="font-mono text-xs uppercase text-secondary block">Direct Phone</span>
+                <a data-bayon-phone href="tel:+85512888999" class="mt-1 inline-flex items-center min-h-[44px] font-mono font-medium text-lg text-ink hover:text-vermilion-hover tabular-nums underline underline-offset-4">
+                  <span data-bayon-phone-text>+855 12 888 999</span>
+                </a>
+              </div>
+              <div class="border-t border-rule pt-3">
+                <span class="font-mono text-xs uppercase text-secondary block">Phnom Penh Office</span>
+                <p class="mt-1 text-sm font-medium text-ink" data-bayon-location>
+                  Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4-Field Consultation Form -->
+          <div class="lg:col-span-7 min-w-0">
+            <div class="card-sheet p-6 sm:p-8">
+              <form id="consultation-form" novalidate class="space-y-5">
+                <div>
+                  <label for="field-business-name" class="block text-sm font-semibold text-ink">
+                    Business Name
+                  </label>
+                  <input
+                    id="field-business-name"
+                    name="businessName"
+                    type="text"
+                    autocomplete="organization"
+                    placeholder="e.g., Sokha Mart &amp; Wholesale"
+                    class="mt-1.5 w-full min-h-[44px] px-3.5 py-2.5 rounded-[5px] border-2 border-ink bg-sheet text-ink placeholder:text-muted focus:outline-none focus:border-vermilion"
+                  >
+                  <p id="error-business-name" class="hidden mt-1.5 text-sm font-medium text-vermilion-hover" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="field-business-type" class="block text-sm font-semibold text-ink">
+                    Business Type &amp; Branch Count
+                  </label>
+                  <input
+                    id="field-business-type"
+                    name="businessType"
+                    type="text"
+                    placeholder="e.g., Retail Mini-Mart (3 branches) or Pawn &amp; Loan (1 office)"
+                    class="mt-1.5 w-full min-h-[44px] px-3.5 py-2.5 rounded-[5px] border-2 border-ink bg-sheet text-ink placeholder:text-muted focus:outline-none focus:border-vermilion"
+                  >
+                  <p id="error-business-type" class="hidden mt-1.5 text-sm font-medium text-vermilion-hover" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="field-workflow" class="block text-sm font-semibold text-ink">
+                    Primary Pain or Workflow Rule
+                  </label>
+                  <textarea
+                    id="field-workflow"
+                    name="workflow"
+                    rows="3"
+                    placeholder="e.g., Need offline POS with 4,050 ៛ change rounding, or reducing-balance loan tracking with collector logs."
+                    class="mt-1.5 w-full px-3.5 py-2.5 rounded-[5px] border-2 border-ink bg-sheet text-ink placeholder:text-muted focus:outline-none focus:border-vermilion"
+                  ></textarea>
+                  <p id="error-workflow" class="hidden mt-1.5 text-sm font-medium text-vermilion-hover" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="field-contact" class="block text-sm font-semibold text-ink">
+                    Telegram Handle or Phone Number
+                  </label>
+                  <input
+                    id="field-contact"
+                    name="contact"
+                    type="text"
+                    placeholder="e.g., @yourhandle or 012 345 678"
+                    class="mt-1.5 w-full min-h-[44px] px-3.5 py-2.5 rounded-[5px] border-2 border-ink bg-sheet text-ink placeholder:text-muted focus:outline-none focus:border-vermilion"
+                  >
+                  <p id="error-contact" class="hidden mt-1.5 text-sm font-medium text-vermilion-hover" role="alert"></p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <button type="submit" class="btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-6 py-3 text-[16px]">
+                    Send Consultation Request
+                  </button>
+                  <span class="text-xs text-secondary">
+                    Zero fixed package prices. Direct engineer response.
+                  </span>
+                </div>
+              </form>
+
+              <!-- Confirmation State -->
+              <div id="form-confirmation" tabindex="-1" class="hidden space-y-4">
+                <div class="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-forest text-white text-xs font-mono font-medium">
+                  Inquiry Prepared
+                </div>
+                <h3 class="font-serif font-semibold text-2xl text-ink">
+                  Your consultation summary is ready
+                </h3>
+                <p id="confirm-summary" class="p-4 rounded-[5px] bg-highlight border border-rule text-sm text-ink font-mono break-words"></p>
+                <p class="text-sm text-secondary">
+                  Tap below to open Telegram with your exact message prefilled so our Phnom Penh team can review your branch rules right away.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <a id="confirm-telegram-link" href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="btn-stepped bg-vermilion hover:bg-vermilion-hover text-white px-5 py-3 text-sm">
+                    Open Prefilled Telegram Message
+                  </a>
+                  <button id="form-edit-again" type="button" class="btn-editorial-outline px-5 py-3 text-sm">
+                    Edit Inquiry Details
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-ink bg-highlight py-8 pb-20 sm:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-secondary">
+      <div class="space-y-1">
+        <p class="font-serif font-semibold text-base text-ink">BayonSolution</p>
+        <p data-bayon-location>Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs sm:text-sm">
+        <a data-bayon-telegram href="https://t.me/BayonSolution" target="_blank" rel="noopener noreferrer" class="hover:text-ink underline underline-offset-4">
+          <span data-bayon-telegram-text>@BayonSolution</span>
+        </a>
+        <a data-bayon-phone href="tel:+85512888999" class="hover:text-ink tabular-nums underline underline-offset-4">
+          <span data-bayon-phone-text>+855 12 888 999</span>
+        </a>
+        <span>© 2026 BayonSolution</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

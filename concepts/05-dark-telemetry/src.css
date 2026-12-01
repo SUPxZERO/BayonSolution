@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-floor: #090A0C;
+    --bg-surface: #101216;
+    --bg-panel: #16191F;
+    --bg-active: #1D2129;
+    --ink-primary: #F4F6F8;
+    --ink-secondary: #B0B7C3;
+    --ink-tertiary: #7B8494;
+    --accent-cyan: #38BDF8;
+    --accent-cyan-hover: #0EA5E9;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-hairline-hover: rgba(255, 255, 255, 0.16);
+  }
+
+  html {
+    background-color: #090A0C;
+    color: #F4F6F8;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #090A0C;
+    color: #F4F6F8;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(56, 189, 248, 0.25);
+    color: #F4F6F8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Sora', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  /* Custom dark telemetry scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090A0C;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #232833;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #313847;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: #38BDF8;
+  }
+}
+
+@layer components {
+  .telemetry-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .hairline-card {
+    background-color: #101216;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .hairline-panel {
+    background-color: #16191F;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 6px;
+    background-color: #38BDF8;
+    color: #090A0C;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1;
+    transition: background-color 140ms ease, transform 100ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #0EA5E9;
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 6px;
+    background-color: #16191F;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F4F6F8;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1;
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #1D2129;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(1px);
+  }
+
+  .telemetry-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #090A0C;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #F4F6F8;
+    font-size: 15px;
+    line-height: 1.45;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .telemetry-input::placeholder {
+    color: #8E97A8;
+  }
+
+  .telemetry-input:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  .telemetry-input:focus {
+    outline: none;
+    border-color: #38BDF8;
+    background-color: #101216;
+  }
+
+  .telemetry-input[aria-invalid='true'] {
+    border-color: #EF4444;
+  }
+
+  .inspector-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 120ms ease;
+  }
+
+  .inspector-row:hover {
+    background-color: #1D2129;
+  }
+
+  .inspector-row[aria-selected='true'] {
+    background-color: #1D2129;
+    box-shadow: inset 2px 0 0 #38BDF8;
+  }
+}
+
+/* Hero initial entrance (respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: telemetryEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes telemetryEnter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

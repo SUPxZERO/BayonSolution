@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #0C0A08;
+    font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-underline-offset: 3px;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #0C0A08;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #E4F222;
+    color: #0C0A08;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Archivo", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0C0A08;
+    outline-offset: 2px;
+  }
+
+  #contact :focus-visible {
+    outline-color: #E4F222;
+  }
+
+  #contact .bg-card :focus-visible {
+    outline-color: #0C0A08;
+  }
+}
+
+@layer components {
+  .btn-citron {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn bg-citron text-ink font-medium px-5 py-3 min-h-[44px] border border-ink/15 transition-colors duration-150;
+  }
+  .btn-citron:hover {
+    @apply bg-citron-hover;
+  }
+  .btn-citron:active {
+    transform: translateY(1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn bg-card text-ink font-medium px-5 py-3 min-h-[44px] border border-rule transition-colors duration-150;
+  }
+  .btn-outline:hover {
+    @apply bg-stone border-ink/40;
+  }
+  .btn-outline:active {
+    transform: translateY(1px);
+  }
+
+  .ledger-panel {
+    @apply rounded-panel border border-rule bg-card shadow-none;
+  }
+
+  .ledger-dashed-row {
+    @apply border-b border-dashed border-rule;
+  }
+}
+
+/* Custom range slider for Ramp + Wise Business tactile ledger controls */
+.ledger-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #D6D2CC;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.ledger-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #0C0A08;
+  border: 2px solid #E4F222;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.ledger-range::-webkit-slider-thumb:hover {
+  transform: scale(1.06);
+}
+
+.ledger-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #0C0A08;
+  border: 2px solid #E4F222;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F2EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5C0B8;
+  border-radius: 6px;
+  border: 2px solid #F4F2EF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6E6A65;
+}
+
+/* Hero entrance animation (respects reduced motion) */
+@keyframes bayonEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: bayonEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-enter {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

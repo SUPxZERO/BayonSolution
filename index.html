@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -54,6 +54,12 @@
 
         <nav aria-label="Studio sections" class="flex items-center gap-2 sm:gap-5">
           <a
+            href="#matcher"
+            class="hidden lg:inline-block text-sm font-medium text-muted hover:text-ink transition-colors"
+          >
+            Fit Matcher
+          </a>
+          <a
             href="#concepts"
             class="hidden md:inline-block text-sm font-medium text-muted hover:text-ink transition-colors"
           >
@@ -86,83 +92,407 @@
     </header>
 
     <main id="main-content">
-      <!-- 1. Header & Strategic Context -->
+      <!-- 1. Compact Executive Banner + 6-Column True-DNA Interactive Silhouette Strip -->
       <section id="top" class="border-b border-hairline bg-canvas">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div class="lg:col-span-7">
-              <p class="font-mono text-xs uppercase tracking-wider text-muted mb-4">
-                Phnom Penh B2B Software Studio · 6 Interactive Prototypes
-              </p>
-              <h1 class="font-display font-light text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
-                Six design architectures for BayonSolution.
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 lg:py-10">
+          <!-- Executive Banner -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div class="max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-hairline bg-surface font-mono text-[11px] text-ink tabular-nums">
+                  <span class="font-semibold" data-config-rate>1 USD = 4,050 ៛</span>
+                  <span class="text-hairline-strong" aria-hidden="true">·</span>
+                  <span>Toul Tom Poung</span>
+                  <span class="text-hairline-strong" aria-hidden="true">·</span>
+                  <span class="text-forest font-semibold">Quote-Only</span>
+                </span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  7-Section Funnel · 6 Standalone HTML Prototypes
+                </span>
+              </div>
+              <h1 class="font-display font-semibold text-2xl sm:text-4xl lg:text-[40px] text-ink tracking-tight leading-[1.12]">
+                Custom POS, Loan, and ERP Software — Six Brand Directions for Cambodian Operators.
               </h1>
-              <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed max-w-[68ch]">
-                Each concept below is a complete standalone HTML and Tailwind landing site built for Cambodian SME operators upgrading from spreadsheets, chat screenshots, and paper ledgers to custom Point of Sale, Loan and Pawn Management, and ERP systems.
-              </p>
-              <p class="mt-3 text-base text-muted leading-relaxed max-w-[68ch]">
-                Every architecture tests a distinct visual temperature and buyer psychology while enforcing the exact 7-section B2B consultation funnel, native dual-currency math at <span class="font-mono font-medium text-ink tabular-nums" data-config-rate>1 USD = 4,050 ៛</span>, and hybrid custom-quote positioning with zero public price tags.
+              <p class="mt-2.5 text-sm sm:text-base text-muted leading-relaxed max-w-[74ch]">
+                Phnom Penh B2B engineering prototypes for multi-branch retail counters, pawn and micro-loan books, and custom warehouse operations. Select any silhouette below to inspect its surface grammar, launch the live site, or read its specification.
               </p>
             </div>
 
-            <!-- Executive Specification Ledger -->
-            <div class="lg:col-span-5">
-              <div class="bg-surface border border-hairline rounded-lg divide-y divide-hairline">
-                <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p class="font-mono text-xs uppercase tracking-wide text-subtle">Funnel Structure</p>
-                    <p class="mt-1 text-sm font-medium text-ink">
-                      7-Section Conversion Architecture
-                    </p>
-                    <p class="mt-1 text-xs text-muted leading-relaxed">
-                      Hero, Pain/Solutions, Live Preview, Process, Why Choose Us, About Us, Contact.
-                    </p>
-                  </div>
-                  <span class="font-mono text-xs font-semibold text-ink bg-recessed px-2 py-1 rounded tabular-nums shrink-0">
-                    7 Blocks
-                  </span>
-                </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                data-spec-btn="overview"
+                aria-haspopup="dialog"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors whitespace-nowrap"
+              >
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 3.5h7l3.5 3.5V16.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
+                  <path d="M12 3.5V7h3.5M7 10.5h6M7 13.5h4.5" stroke-linecap="round" />
+                </svg>
+                <span>Master Overview Spec</span>
+              </button>
+              <a
+                href="#matcher"
+                class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors whitespace-nowrap"
+              >
+                2-Click Business Matcher
+              </a>
+            </div>
+          </div>
 
-                <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p class="font-mono text-xs uppercase tracking-wide text-subtle">Cambodia Payment &amp; Ledger</p>
-                    <p class="mt-1 text-sm font-medium text-ink">
-                      Simultaneous USD ($) and Khmer Riel (៛)
-                    </p>
-                    <p class="mt-1 text-xs text-muted leading-relaxed">
-                      Bakong KHQR, ABA, ACLEDA, Wing matching, and shift cash drawer reconciliation.
-                    </p>
-                  </div>
-                  <span class="font-mono text-xs font-semibold text-ink bg-recessed px-2 py-1 rounded tabular-nums shrink-0">
-                    4,050 ៛
-                  </span>
-                </div>
+          <!-- 6-Column True-DNA Interactive Silhouette Strip -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-subtle">
+                True-DNA Silhouette Strip (Click Any Tile to Focus)
+              </p>
+              <p class="hidden sm:block font-mono text-[11px] text-muted">
+                Authentic surface, corner radius, typography, and accent per concept
+              </p>
+            </div>
 
-                <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p class="font-mono text-xs uppercase tracking-wide text-subtle">Commercial Positioning</p>
-                    <p class="mt-1 text-sm font-medium text-ink">
-                      Hybrid Setup + Optional Support SLA
-                    </p>
-                    <p class="mt-1 text-xs text-muted leading-relaxed">
-                      Custom scoped one-time setup, Excel migration, and optional monthly backup retainer.
-                    </p>
-                  </div>
-                  <span class="font-mono text-xs font-semibold text-forest bg-recessed px-2 py-1 rounded shrink-0">
-                    Quote Only
+            <div
+              id="dna-strip"
+              class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+              role="group"
+              aria-label="Select a concept brand silhouette"
+            >
+              <!-- Tile 01: Cobalt Topology Card -->
+              <button
+                type="button"
+                data-dna-tile="01-precision-infrastructure"
+                aria-pressed="true"
+                class="dna-tile text-left p-3 rounded-[12px] border flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #F6F9FC; border-color: #CBD5E1; color: #0A2540;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px] text-white tabular-nums" style="background-color: #0055FF;">
+                    01
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-wide" style="color: #3B4A5E;">
+                    6px / 12px
                   </span>
                 </div>
+                <div data-ui="tile-01" aria-hidden="true" class="rounded-[6px] border p-2 w-full" style="background-color: #FFFFFF; border-color: #DCE4EE;">
+                  <div class="flex items-center justify-between gap-1 mb-1.5">
+                    <span class="w-2 h-2 rounded-full" style="background-color: #0055FF;"></span>
+                    <span class="flex-1 h-0.5" style="background-color: #0055FF;"></span>
+                    <span class="w-2 h-2 rounded-full" style="background-color: #0A2540;"></span>
+                    <span class="flex-1 h-0.5" style="background-color: #CBD5E1;"></span>
+                    <span class="w-2 h-2 rounded-full" style="background-color: #0055FF;"></span>
+                  </div>
+                  <div class="flex items-center justify-between font-mono text-[9px] tabular-nums" style="color: #0A2540;">
+                    <span>KHQR</span>
+                    <span class="font-semibold">4,050 ៛</span>
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div class="font-display font-semibold text-xs leading-tight">Precision Infra</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #425466;">Stripe + Mercury</div>
+                </div>
+              </button>
+
+              <!-- Tile 02: Warm Stone + Black Counter Pill -->
+              <button
+                type="button"
+                data-dna-tile="02-shop-floor-command"
+                aria-pressed="false"
+                class="dna-tile text-left p-3 rounded-[12px] border flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #F7F5F2; border-color: #D9D3CA; color: #161514;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full text-white tabular-nums" style="background-color: #161514;">
+                    02
+                  </span>
+                  <span class="font-mono text-[10px]" style="color: #4A4744;">
+                    9999px pill
+                  </span>
+                </div>
+                <div data-ui="tile-02" aria-hidden="true" class="rounded-[10px] p-2 w-full" style="background-color: #161514; color: #FFFFFF;">
+                  <div class="flex items-center justify-between gap-1 mb-1.5">
+                    <span class="px-1.5 py-0.5 rounded-full font-mono text-[9px]" style="background-color: #006AFF; color: #FFFFFF;">POS</span>
+                    <span class="font-mono text-[9px] tabular-nums" style="color: #E5E0D8;">4s Ring</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-sm border-b border-dashed" style="border-color: #6B6661;"></div>
+                  <div class="mt-1 font-mono text-[9px] text-right tabular-nums" style="color: #E5E0D8;">99,225 ៛</div>
+                </div>
+                <div class="w-full">
+                  <div class="font-display font-semibold text-xs leading-tight">Shop-Floor</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #4A4744;">Square + Toast</div>
+                </div>
+              </button>
+
+              <!-- Tile 03: Stone + Citron ROI Block -->
+              <button
+                type="button"
+                data-dna-tile="03-cashflow-control"
+                aria-pressed="false"
+                class="dna-tile text-left p-3 rounded-[8px] border flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #F4F2EF; border-color: #C9C4BC; color: #0C0A08;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[4px] border tabular-nums" style="background-color: #E4F222; color: #0C0A08; border-color: #0C0A08;">
+                    03
+                  </span>
+                  <span class="font-mono text-[10px]" style="color: #11693E;">
+                    8px flat
+                  </span>
+                </div>
+                <div data-ui="tile-03" aria-hidden="true" class="rounded-[6px] border p-2 w-full" style="background-color: #FCFBFA; border-color: #D6D2CC;">
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="font-mono text-[9px] font-semibold" style="color: #11693E;">SAVED</span>
+                    <span class="px-1.5 py-0.5 rounded-[4px] font-mono text-[9px] font-semibold tabular-nums" style="background-color: #E4F222; color: #0C0A08;">+$1,420</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded-sm overflow-hidden flex" style="background-color: #E5E1DA;">
+                    <span class="h-full w-2/3" style="background-color: #11693E;"></span>
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div class="font-display font-semibold text-xs leading-tight">Cashflow</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #4B4742;">Ramp + Wise</div>
+                </div>
+              </button>
+
+              <!-- Tile 04: Serif Paper Letterhead -->
+              <button
+                type="button"
+                data-dna-tile="04-ownership-manifesto"
+                aria-pressed="false"
+                class="dna-tile text-left p-3 rounded-[4px] border border-t-2 flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #FAF7F2; border-color: #D9D2C5; border-top-color: #161412; color: #161412;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[4px] text-white tabular-nums" style="background-color: #D9381E;">
+                    04
+                  </span>
+                  <span class="font-serif italic text-[11px]" style="color: #5C554B;">
+                    Letterhead
+                  </span>
+                </div>
+                <div data-ui="tile-04" aria-hidden="true" class="rounded-[4px] border p-2 w-full" style="background-color: #F2EDE4; border-color: #D9D2C5;">
+                  <div class="font-serif text-[11px] font-semibold leading-none pb-1 border-b" style="border-color: #161412;">
+                    Rule Binder
+                  </div>
+                  <div class="mt-1.5 flex items-center justify-between font-mono text-[9px]">
+                    <span class="line-through" style="color: #B82912;">SaaS Rent</span>
+                    <span class="font-semibold" style="color: #1B6B3A;">OWNED</span>
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div class="font-serif font-semibold text-[13px] leading-tight">Ownership</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #5C554B;">Once + Basecamp</div>
+                </div>
+              </button>
+
+              <!-- Tile 05: #090A0C Sky Cyan Telemetry Strip -->
+              <button
+                type="button"
+                data-dna-tile="05-dark-telemetry"
+                data-dna-dark="true"
+                aria-pressed="false"
+                class="dna-tile text-left p-3 rounded-[10px] border flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #090A0C; border-color: #262A33; color: #F4F6F8;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px] tabular-nums" style="background-color: #38BDF8; color: #090A0C;">
+                    05
+                  </span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-[4px] border" style="border-color: #2E3440; color: #B0B7C3;">
+                    Ctrl+K
+                  </span>
+                </div>
+                <div data-ui="tile-05" aria-hidden="true" class="rounded-[6px] border p-2 w-full" style="background-color: #16191F; border-color: #262A33;">
+                  <div class="flex items-center justify-between gap-1 mb-1.5">
+                    <span class="inline-flex items-center gap-1 font-mono text-[9px]" style="color: #B0B7C3;">
+                      <span class="w-1.5 h-1.5 rounded-full" style="background-color: #22C55E;"></span>
+                      LIVE
+                    </span>
+                    <span class="font-mono text-[9px] tabular-nums" style="color: #38BDF8;">$890</span>
+                  </div>
+                  <div class="h-1 w-full rounded-sm overflow-hidden" style="background-color: #262A33;">
+                    <div class="h-full w-3/4" style="background-color: #38BDF8;"></div>
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div class="font-display font-semibold text-xs leading-tight" style="color: #F4F6F8;">Dark Telemetry</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #B0B7C3;">Linear + Midday</div>
+                </div>
+              </button>
+
+              <!-- Tile 06: #F3F1EC 0px Swiss Ledger Cell -->
+              <button
+                type="button"
+                data-dna-tile="06-swiss-ledger"
+                aria-pressed="false"
+                class="dna-tile text-left p-3 rounded-none border flex flex-col justify-between gap-2.5 min-h-[144px]"
+                style="background-color: #F3F1EC; border-color: #9EA49D; color: #111613;"
+              >
+                <div class="flex items-center justify-between gap-1 w-full">
+                  <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded-none text-white tabular-nums" style="background-color: #135D3A;">
+                    06
+                  </span>
+                  <span class="font-mono text-[10px] uppercase" style="color: #49524C;">
+                    0px Grid
+                  </span>
+                </div>
+                <div data-ui="tile-06" aria-hidden="true" class="border w-full grid grid-cols-2" style="background-color: #FFFFFF; border-color: #CBC5B9;">
+                  <div class="p-1.5 border-r font-mono text-[9px] tabular-nums" style="border-color: #CBC5B9;">
+                    <div style="color: #49524C;">LTV</div>
+                    <div class="font-semibold">70%</div>
+                  </div>
+                  <div class="p-1.5 font-mono text-[9px] text-right tabular-nums">
+                    <div style="color: #135D3A;">SEAL</div>
+                    <div class="font-semibold">$5,000</div>
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div class="font-display font-semibold text-xs leading-tight">Swiss Ledger</div>
+                  <div class="font-mono text-[10px] mt-0.5 truncate" style="color: #49524C;">Private Banking</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Inline Quick Focus Strip -->
+            <div
+              id="dna-focus-strip"
+              class="mt-3 rounded-lg border border-hairline bg-surface px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
+              aria-live="polite"
+            >
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <span
+                  id="focus-num"
+                  class="font-mono text-xs font-semibold px-2 py-1 rounded bg-ink text-surface tabular-nums shrink-0"
+                >
+                  01
+                </span>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span id="focus-name" class="font-display font-semibold text-sm sm:text-base text-ink">
+                      Precision Financial Infrastructure
+                    </span>
+                    <span id="focus-dna" class="font-mono text-xs text-muted">
+                      Stripe + Mercury
+                    </span>
+                  </div>
+                  <p id="focus-summary" class="text-xs text-muted truncate sm:whitespace-normal">
+                    5/7 settlement topology stage with inline branch-to-HQ SVG routing, rail filters, and floating Anomaly &amp; Void Guard.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  id="focus-open-link"
+                  href="/concepts/01-precision-infrastructure/"
+                  class="inline-flex items-center justify-center px-3 py-1.5 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
+                >
+                  Open Site →
+                </a>
+                <button
+                  type="button"
+                  id="focus-preview-btn"
+                  aria-haspopup="dialog"
+                  class="inline-flex items-center justify-center px-3 py-1.5 rounded-md border border-hairline bg-canvas text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                >
+                  Quick Preview
+                </button>
+                <button
+                  type="button"
+                  id="focus-spec-btn"
+                  aria-haspopup="dialog"
+                  class="inline-flex items-center justify-center px-3 py-1.5 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                >
+                  Design Spec
+                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. Filter / Focus Controls & Section-by-Section Funnel Reference -->
-      <section aria-label="Concept filters and funnel reference" class="border-b border-hairline bg-surface">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <!-- 2. 2-Click Business Matcher, Visual Style Filter & Funnel Reference -->
+      <section id="matcher" aria-label="Business matcher and concept filters" class="border-b border-hairline bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col gap-5">
+          <!-- 2-Click "Which Concept Fits My Business?" Matcher -->
+          <div class="rounded-lg border border-hairline bg-canvas p-4 sm:p-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-display font-semibold text-base sm:text-lg text-ink">
+                    Which Concept Fits My Business?
+                  </h2>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface border border-hairline text-muted">
+                    2-Click Matcher
+                  </span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-muted">
+                  Pick your daily operation and top priority to highlight the 1–2 best-matched concepts below while keeping all six visible.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                id="matcher-reset-btn"
+                hidden
+                class="self-start lg:self-auto font-mono text-xs px-3 py-1.5 rounded border border-hairline bg-surface text-ink hover:border-ink transition-colors"
+              >
+                Reset Match
+              </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-subtle mb-2">
+                  1. Operation Type
+                </p>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Operation type">
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-op="pos" aria-pressed="false">
+                    Retail POS
+                  </button>
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-op="loan" aria-pressed="false">
+                    Loan &amp; Pawn
+                  </button>
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-op="erp" aria-pressed="false">
+                    Multi-Branch ERP
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-subtle mb-2">
+                  2. Top Priority
+                </p>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Operational priority">
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-priority="speed" aria-pressed="false">
+                    Counter Speed
+                  </button>
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-priority="theft" aria-pressed="false">
+                    Theft Control
+                  </button>
+                  <button type="button" class="matcher-pill px-3 py-1.5 rounded-md border text-xs sm:text-sm font-medium transition-colors" data-match-priority="audit" aria-pressed="false">
+                    Bank-Grade Audit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Matcher Output Banner -->
+            <div
+              id="matcher-result"
+              hidden
+              aria-live="polite"
+              class="mt-4 pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div class="min-w-0">
+                <p id="matcher-result-headline" class="font-display font-semibold text-sm text-ink"></p>
+                <p id="matcher-result-reason" class="mt-0.5 text-xs sm:text-sm text-muted"></p>
+              </div>
+              <div id="matcher-result-links" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+            </div>
+          </div>
+
+          <!-- Visual Style Filter Pills & Funnel Reference Toggle -->
           <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <!-- Quick Filter Pills -->
             <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter concepts by visual style">
               <button
                 type="button"
@@ -198,7 +528,6 @@
               </button>
             </div>
 
-            <!-- Live Count & Funnel Toggle -->
             <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
               <p id="concept-count-status" class="font-mono text-xs text-muted tabular-nums" aria-live="polite">
                 Showing 6 of 6 concepts
@@ -220,61 +549,61 @@
           <div
             id="funnel-reference-panel"
             hidden
-            class="mt-5 pt-5 border-t border-hairline"
+            class="pt-4 border-t border-hairline"
           >
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <h2 class="font-display font-semibold text-base text-ink">
+              <h3 class="font-display font-semibold text-base text-ink">
                 Shared 7-Section B2B Consultation Funnel
-              </h2>
+              </h3>
               <p class="font-mono text-xs text-muted">
                 Consistent sequence enforced across Concepts 01 through 06
               </p>
             </div>
             <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">01</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 01</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Hero</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Five-second clarity for POS, Loan/Pawn, or ERP plus immediate consultation CTA.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">02</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 02</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Pain &amp; Solutions</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Replaces Excel sheets, cash shrinkage, and manual loan logs with auditable workflows.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">03</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 03</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Live Preview</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Interactive HTML and JS simulator proving USD/KHR math, KHQR splits, or loan schedules.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">04</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 04</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Process</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Four predictable phases: Requirement, Design, Build &amp; Test, Training &amp; Launch.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">05</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 05</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Why Choose Us</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Risk reversal covering automated backups, offline resilience, and Phnom Penh support.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">06</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 06</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">About Us</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Local engineering partnership in Toul Tom Poung for long-term operational reliability.
                 </p>
               </li>
               <li class="p-3.5 rounded-md border border-hairline bg-canvas">
-                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">07</span>
+                <span class="font-mono text-xs font-semibold text-cobalt tabular-nums">Stage 07</span>
                 <p class="mt-1 font-display font-semibold text-sm text-ink">Contact</p>
                 <p class="mt-1 text-xs text-muted leading-relaxed">
                   Four-field consultation form plus direct Telegram and phone contact with no public prices.
@@ -285,16 +614,16 @@
         </div>
       </section>
 
-      <!-- 3. Six Specimen Cards -->
-      <section id="concepts" class="py-12 sm:py-16">
+      <!-- 3. Six Specimen Cards (v2 Top Silhouette Stage + Tokens + 3 Actions) -->
+      <section id="concepts" class="py-10 sm:py-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
             <div>
               <h2 class="font-display font-semibold text-2xl sm:text-3xl text-ink tracking-tight">
                 Concept Specimen Grid
               </h2>
               <p class="mt-1.5 text-sm sm:text-base text-muted">
-                Inspect color tokens, typography pairings, corner geometry, and launch any prototype full-screen or inside the split preview drawer.
+                Each card opens with its v2 hero silhouette on top, followed by tokens, Section 3 simulator scope, and direct spec access.
               </p>
             </div>
           </div>
@@ -305,127 +634,147 @@
               data-concept-card
               data-concept-id="01-precision-infrastructure"
               data-categories="light"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <!-- Card Header -->
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
-                      >
-                        01
-                      </span>
-                      <span
-                        data-field="dna"
-                        class="font-mono text-xs text-muted truncate"
-                      >
-                        Stripe + Mercury
-                      </span>
+              <div>
+                <!-- Top Hero Silhouette Stage 01: Settlement Topology + SVG Routing -->
+                <div
+                  data-ui="wireframe-01"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5"
+                  style="background-color: #F6F9FC; background-image: linear-gradient(to right, rgba(10,37,64,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,37,64,0.04) 1px, transparent 1px); background-size: 20px 20px; border-color: #E3E8EE; color: #0A2540;"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: #0055FF;"></span>
+                      <span class="font-mono text-[10px] font-semibold">SETTLEMENT TOPOLOGY</span>
                     </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Cool Light
+                    <span class="px-2 py-0.5 rounded-[6px] text-[10px] font-mono text-white" style="background-color: #0055FF;">
+                      All Rails
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Precision Financial Infrastructure
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Multi-branch reliability &amp; institutional trust for growing retail distributors and lending groups.
-                  </p>
-                </div>
-
-                <!-- Token Specimen Box -->
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <!-- Color Swatch Strip -->
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #FFFFFF;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #F6F9FC;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F6F9FC</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #0A2540;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#0A2540</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded border border-hairline-strong" style="background-color: #0055FF;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#0055FF</span>
-                    </div>
-                  </div>
-
-                  <!-- Typography & Radius Tags -->
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline">
-                      Manrope 300 / DM Sans / IBM Plex Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">
-                      6px controls · 12px frames
-                    </span>
-                  </div>
-
-                  <!-- Mini Wireframe Preview Strip -->
-                  <div
-                    data-ui="wireframe-01"
-                    aria-hidden="true"
-                    class="rounded border p-2.5 flex flex-col gap-2"
-                    style="background-color: #F6F9FC; border-color: #E3E8EE; color: #0A2540;"
-                  >
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #0055FF;"></span>
-                        <span class="h-1.5 w-16 rounded-sm" style="background-color: #0A2540;"></span>
+                  <div class="grid grid-cols-12 gap-2 items-center">
+                    <div class="col-span-7 rounded-[8px] border p-2.5 bg-white" style="border-color: #DCE4EE;">
+                      <div class="flex items-center justify-between text-[9px] font-mono" style="color: #425466;">
+                        <span>PP HQ</span>
+                        <span>SR</span>
+                        <span>BTB</span>
                       </div>
-                      <span class="px-2 py-0.5 rounded-[6px] text-[10px] font-mono text-white" style="background-color: #0055FF;">
-                        Walkthrough
-                      </span>
+                      <svg class="w-full h-5 my-1" viewBox="0 0 140 20" fill="none">
+                        <path d="M12 4 C40 4, 45 14, 70 14 C95 14, 100 4, 128 4" stroke="#0055FF" stroke-width="1.6" />
+                        <circle cx="12" cy="4" r="2.5" fill="#0055FF" />
+                        <circle cx="70" cy="14" r="2.5" fill="#0A2540" />
+                        <circle cx="128" cy="4" r="2.5" fill="#0055FF" />
+                      </svg>
+                      <div class="flex items-center justify-between text-[9px] font-mono" style="color: #0A2540;">
+                        <span>KHQR + Cash</span>
+                        <span style="color: #0055FF;">Verified</span>
+                      </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                      <div class="col-span-2 rounded-[6px] p-2 border" style="background-color: #FFFFFF; border-color: #E3E8EE;">
-                        <div class="h-1.5 w-20 rounded-sm mb-1.5" style="background-color: #0A2540;"></div>
-                        <div class="h-1 w-24 rounded-sm" style="background-color: #CBD5E1;"></div>
-                      </div>
-                      <div class="rounded-[6px] p-2 border text-right font-mono text-[10px] tabular-nums" style="background-color: #FFFFFF; border-color: #E3E8EE;">
-                        <div class="font-semibold" style="color: #0A2540;">$1,240</div>
-                        <div class="text-[9px]" style="color: #425466;">5,022,000 ៛</div>
-                      </div>
+                    <div class="col-span-5 rounded-[8px] border p-2.5 bg-white text-right font-mono tabular-nums" style="border-color: #DCE4EE; box-shadow: 0 4px 12px rgba(10,37,64,0.06);">
+                      <div class="text-[9px]" style="color: #425466;">VOID GUARD</div>
+                      <div class="text-xs font-semibold" style="color: #0A2540;">$1,240</div>
+                      <div class="text-[9px]" style="color: #0055FF;">5,022,000 ៛</div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Section 3 Simulator Description -->
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    Multi-Module Architecture Switcher (POS Terminal, Loan Schedule, Daily Profit Ledger) tracing live transactions into reconciled branch balances.
-                  </p>
+                <!-- Card Body -->
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
+                        >
+                          01
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Stripe + Mercury
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Cool Light
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Precision Financial Infrastructure
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Multi-branch reliability &amp; institutional trust for growing retail distributors and lending groups.
+                    </p>
+                  </div>
+
+                  <!-- Compact Token Strip -->
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #FFFFFF;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #F6F9FC;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F6F9FC</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #0A2540;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#0A2540</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded border border-hairline-strong" style="background-color: #0055FF;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#0055FF</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline">Manrope / DM Sans / IBM Plex Mono</span>
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">6px · 12px</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      Multi-Module Architecture Switcher (POS Terminal, Loan Schedule, Daily Profit Ledger) plus Fiber Outage Test and KHQR/Cash/ABA rail totals.
+                    </p>
+                  </div>
                 </div>
               </div>
 
               <!-- Card Actions -->
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/01-precision-infrastructure/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="01-precision-infrastructure"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="01-precision-infrastructure"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="01-precision-infrastructure"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -434,120 +783,136 @@
               data-concept-card
               data-concept-id="02-shop-floor-command"
               data-categories="light"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
-                      >
-                        02
-                      </span>
-                      <span data-field="dna" class="font-mono text-xs text-muted truncate">
-                        Square + Toast
-                      </span>
-                    </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Warm Daylight
+              <div>
+                <!-- Top Hero Silhouette Stage 02: Tactile Hardware Counter Rig + 80mm Thermal Slot -->
+                <div
+                  data-ui="wireframe-02"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5"
+                  style="background-color: #F7F5F2; border-color: #DDD8D0; color: #161514;"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white border" style="border-color: #DDD8D0;">
+                      TTP Hardware Lab
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium text-white" style="background-color: #006AFF;">
+                      4s Quick-Ring
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Shop-Floor Operational Command
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Counter speed, offline checkout &amp; stock control for busy retail shops, pharmacies, and F&amp;B counters.
-                  </p>
-                </div>
-
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #FFFFFF;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #F7F5F2;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F7F5F2</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #141312;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#141312</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded border border-hairline-strong" style="background-color: #006AFF;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#006AFF</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline">
-                      Outfit / Work Sans / JetBrains Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">
-                      9999px pill CTAs · 12px POS tiles
-                    </span>
-                  </div>
-
-                  <div
-                    data-ui="wireframe-02"
-                    aria-hidden="true"
-                    class="rounded-xl border p-2.5 flex flex-col gap-2"
-                    style="background-color: #F7F5F2; border-color: #DDD8D0; color: #141312;"
-                  >
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded-full text-[9px] font-mono bg-white border" style="border-color: #DDD8D0;">
-                        Offline Ready
-                      </span>
-                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium text-white" style="background-color: #006AFF;">
-                        Book Demo
-                      </span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                      <div class="rounded-lg p-2 border bg-white" style="border-color: #DDD8D0;">
-                        <div class="h-1.5 w-10 rounded-sm mb-1" style="background-color: #141312;"></div>
-                        <div class="font-mono text-[9px]" style="color: #4A4744;">SKU-104</div>
+                  <div class="rounded-xl p-2.5 grid grid-cols-12 gap-2 items-center" style="background-color: #161514; color: #FFFFFF;">
+                    <div class="col-span-7 grid grid-cols-2 gap-1.5">
+                      <div class="rounded-lg p-1.5 border font-mono text-[9px]" style="background-color: #242220; border-color: #383532;">
+                        <div>Milk</div>
+                        <div style="color: #60A5FA;">$2.40</div>
                       </div>
-                      <div class="rounded-lg p-2 border bg-white" style="border-color: #DDD8D0;">
-                        <div class="h-1.5 w-10 rounded-sm mb-1" style="background-color: #FF4C00;"></div>
-                        <div class="font-mono text-[9px]" style="color: #4A4744;">KHQR</div>
+                      <div class="rounded-lg p-1.5 border font-mono text-[9px]" style="background-color: #242220; border-color: #383532;">
+                        <div>KHQR</div>
+                        <div style="color: #34D399;">Paid</div>
                       </div>
-                      <div class="rounded-lg p-2 border bg-white text-right font-mono text-[10px] tabular-nums" style="border-color: #DDD8D0;">
-                        <div class="font-semibold">$24.50</div>
-                        <div class="text-[9px]" style="color: #4A4744;">99,225 ៛</div>
-                      </div>
+                    </div>
+                    <div class="col-span-5 rounded-t-md p-2 bg-white text-right font-mono tabular-nums border-b-2 border-dashed" style="color: #161514; border-color: #9CA3AF;">
+                      <div class="text-[8px] uppercase" style="color: #5C5854;">80mm Slip</div>
+                      <div class="text-xs font-semibold">$24.50</div>
+                      <div class="text-[9px]" style="color: #4A4744;">99,225 ៛</div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    Touch-POS Register and Thermal Receipt Simulator with live item tapping, Cash/KHQR tender splits, stock deduction, and Wi-Fi Drop offline mode.
-                  </p>
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
+                        >
+                          02
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Square + Toast
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Warm Daylight
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Shop-Floor Operational Command
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Counter speed, offline checkout &amp; stock control for busy retail shops, pharmacies, and F&amp;B counters.
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #FFFFFF;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #F7F5F2;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F7F5F2</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #161514;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#161514</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded border border-hairline-strong" style="background-color: #006AFF;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#006AFF</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline">Outfit / Work Sans / JetBrains Mono</span>
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">9999px pills · 12px tiles</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      Touch-POS Register with 4-digit Manager PIN (4050) discount lock, live 80mm thermal slip print, Cash/KHQR splits, and Wi-Fi Drop offline mode.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/02-shop-floor-command/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="02-shop-floor-command"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="02-shop-floor-command"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="02-shop-floor-command"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -556,117 +921,138 @@
               data-concept-card
               data-concept-id="03-cashflow-control"
               data-categories="light dark-contrast"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
-                      >
-                        03
-                      </span>
-                      <span data-field="dna" class="font-mono text-xs text-muted truncate">
-                        Ramp + Wise Business
-                      </span>
-                    </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Stone High-Contrast
+              <div>
+                <!-- Top Hero Silhouette Stage 03: Asymmetric ROI Exposure Stage -->
+                <div
+                  data-ui="wireframe-03"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5"
+                  style="background-color: #F4F2EF; border-color: #D6D2CC; color: #0C0A08;"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[10px] font-semibold" style="color: #11693E;">
+                      EXPOSURE BOARD · 19:00 CLOSE
+                    </span>
+                    <span
+                      class="px-2 py-0.5 rounded-[8px] text-[10px] font-semibold border tabular-nums"
+                      style="background-color: #E4F222; color: #0C0A08; border-color: #0C0A08;"
+                    >
+                      +$1,420 / mo
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Cashflow &amp; Leakage Control
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Stopping theft, loan recovery &amp; 10-sec profit visibility for skeptical multi-branch owners.
-                  </p>
-                </div>
-
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #F4F2EF;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F4F2EF</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #FCFBFA;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#FCFBFA</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #0C0A08;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#0C0A08</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded border border-hairline-strong" style="background-color: #E4F222;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#E4F222</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline">
-                      Archivo / Instrument Sans / IBM Plex Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">
-                      8px buttons · border-first flat
-                    </span>
-                  </div>
-
-                  <div
-                    data-ui="wireframe-03"
-                    aria-hidden="true"
-                    class="rounded-lg border p-2.5 flex flex-col gap-2"
-                    style="background-color: #F4F2EF; border-color: #D6D2CC; color: #0C0A08;"
-                  >
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="h-1.5 w-20 rounded-sm" style="background-color: #0C0A08;"></span>
-                      <span
-                        class="px-2 py-0.5 rounded-[8px] text-[10px] font-medium border"
-                        style="background-color: #E4F222; color: #0C0A08; border-color: #0C0A08;"
-                      >
-                        Audit Check
-                      </span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <div class="rounded-[8px] p-2 border" style="background-color: #FCFBFA; border-color: #D6D2CC;">
-                        <div class="text-[9px] font-mono" style="color: #11693E;">RECOVERED</div>
-                        <div class="font-mono text-[10px] font-semibold tabular-nums">$640 / mo</div>
+                  <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-6 rounded-[8px] p-2.5 border" style="background-color: #FCFBFA; border-color: #D6D2CC;">
+                      <div class="text-[9px] font-mono" style="color: #B82912;">EXCEL + CHAT LEAK</div>
+                      <div class="font-mono text-xs font-semibold tabular-nums mt-0.5">-$640 / mo</div>
+                      <div class="mt-1.5 h-1.5 w-full rounded-sm" style="background-color: #E5E1DA;">
+                        <div class="h-full w-2/3" style="background-color: #B82912;"></div>
                       </div>
-                      <div class="rounded-[8px] p-2 border" style="background-color: #181715; border-color: #181715; color: #FFFFFF;">
-                        <div class="text-[9px] font-mono opacity-80">CLOSEOUT</div>
-                        <div class="font-mono text-[10px] font-semibold tabular-nums">2,592,000 ៛</div>
+                    </div>
+                    <div class="col-span-6 rounded-[8px] p-2.5 border" style="background-color: #181715; border-color: #181715; color: #FFFFFF;">
+                      <div class="text-[9px] font-mono" style="color: #E4F222;">BAYON CONTROL</div>
+                      <div class="font-mono text-xs font-semibold tabular-nums mt-0.5">2,592,000 ៛</div>
+                      <div class="mt-1.5 h-1.5 w-full rounded-sm" style="background-color: #2E2C29;">
+                        <div class="h-full w-5/6" style="background-color: #E4F222;"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    10-Second Daily Profit and Unpaid Loan Recovery Simulator calculating monthly shrinkage saved and generating a live evening close report.
-                  </p>
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
+                        >
+                          03
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Ramp + Wise Business
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Stone Contrast
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Cashflow &amp; Leakage Control
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Stopping theft, loan recovery &amp; 10-sec profit visibility for skeptical multi-branch owners.
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #F4F2EF;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F4F2EF</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #FCFBFA;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#FCFBFA</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #0C0A08;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#0C0A08</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded border border-hairline-strong" style="background-color: #E4F222;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#E4F222</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline">Archivo / Instrument Sans / IBM Plex Mono</span>
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">8px flat · 1px rules</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      Default-unprotected leakage contrast, 10-Second Daily Profit &amp; Loan Recovery calculator, and 19:00 Owner Telegram Digest preview.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/03-cashflow-control/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="03-cashflow-control"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="03-cashflow-control"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="03-cashflow-control"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -675,114 +1061,129 @@
               data-concept-card
               data-concept-id="04-ownership-manifesto"
               data-categories="light editorial"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
-                      >
-                        04
-                      </span>
-                      <span data-field="dna" class="font-mono text-xs text-muted truncate">
-                        Once Campfire + Basecamp
-                      </span>
-                    </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Editorial Paper
+              <div>
+                <!-- Top Hero Silhouette Stage 04: Editorial Paper Broadsheet + Redline Card -->
+                <div
+                  data-ui="wireframe-04"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5"
+                  style="background-color: #FAF7F2; border-color: #D9D2C5; color: #161412;"
+                >
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b-2" style="border-color: #161412;">
+                    <span class="font-serif text-xs font-semibold">Dispatch · No SaaS Rent</span>
+                    <span class="px-2 py-0.5 rounded-[4px] text-[10px] font-mono text-white" style="background-color: #D9381E;">
+                      Redline Trap
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Anti-Bloat Ownership Manifesto
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Custom business rules &amp; direct engineer trust for founders tired of rigid SaaS packages.
-                  </p>
-                </div>
-
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #FAF7F2;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#FAF7F2</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="rounded-[4px] p-2.5 border" style="background-color: #F2EDE4; border-color: #D9D2C5;">
+                      <div class="font-mono text-[9px] line-through" style="color: #B82912;">Per-Seat Monthly</div>
+                      <div class="mt-1 font-serif text-[11px] font-semibold">Rule Binder 01–03</div>
                     </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #F2EDE4;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F2EDE4</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #161412;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#161412</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded border border-hairline-strong" style="background-color: #D9381E;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#D9381E</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline">
-                      Newsreader / Public Sans / JetBrains Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">
-                      4px–6px corners · 2px ink rules
-                    </span>
-                  </div>
-
-                  <div
-                    data-ui="wireframe-04"
-                    aria-hidden="true"
-                    class="rounded-[4px] border-2 p-2.5 flex flex-col gap-2"
-                    style="background-color: #FAF7F2; border-color: #161412; color: #161412;"
-                  >
-                    <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color: #D9D2C5;">
-                      <span class="font-serif text-[11px] font-semibold">Custom Rules Sheet</span>
-                      <span class="px-2 py-0.5 rounded-[4px] text-[10px] font-medium text-white" style="background-color: #D9381E;">
-                        Request Quote
+                    <div class="rounded-[4px] p-2.5 border bg-white" style="border-color: #D9D2C5;">
+                      <span class="inline-block px-1.5 py-0.5 rounded-[3px] font-mono text-[9px] font-semibold" style="background-color: #E7F3EC; color: #1B6B3A;">
+                        ENFORCED
                       </span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <div class="rounded-[4px] p-2 border" style="background-color: #F2EDE4; border-color: #D9D2C5;">
-                        <span class="inline-block px-1 text-[9px] font-mono" style="background-color: #FFF3A8;">Flat Rate</span>
-                        <div class="mt-1 font-mono text-[9px]">PIN Void Rule</div>
-                      </div>
-                      <div class="rounded-[4px] p-2 border bg-white" style="border-color: #D9D2C5;">
-                        <div class="font-mono text-[9px]" style="color: #1B6B3A;">OWNED RULES</div>
-                        <div class="font-mono text-[10px] font-semibold tabular-nums">4,050 ៛</div>
-                      </div>
+                      <div class="mt-1 font-mono text-[10px] font-semibold tabular-nums">4,050 ៛ Rule</div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    Interactive Spec and Rule Configurator where toggling loan interest math, manager PIN voids, or transfer approvals updates the live rule sheet.
-                  </p>
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
+                        >
+                          04
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Once Campfire + Basecamp
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Editorial Paper
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Anti-Bloat Ownership Manifesto
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Custom business rules &amp; direct engineer trust for founders tired of rigid SaaS packages.
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #FAF7F2;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#FAF7F2</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #F2EDE4;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F2EDE4</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #161412;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#161412</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded border border-hairline-strong" style="background-color: #D9381E;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#D9381E</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline">Newsreader / Public Sans / JetBrains Mono</span>
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">4px–6px · 2px ink rules</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      3-Tab Paper Specification Binder stamping ENFORCED or UNPROTECTED directly onto printed Loan Cards, Counter Receipts, and Void Slips.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/04-ownership-manifesto/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="04-ownership-manifesto"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="04-ownership-manifesto"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="04-ownership-manifesto"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -791,117 +1192,130 @@
               data-concept-card
               data-concept-id="05-dark-telemetry"
               data-categories="dark-contrast"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-surface tabular-nums"
-                      >
-                        05
-                      </span>
-                      <span data-field="dna" class="font-mono text-xs text-muted truncate">
-                        Linear + Midday Dark
-                      </span>
+              <div>
+                <!-- Top Hero Silhouette Stage 05: Command Header + Layered Dark Console -->
+                <div
+                  data-ui="wireframe-05"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5"
+                  style="background-color: #090A0C; border-color: #262A33; color: #F4F6F8;"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full" style="background-color: #22C55E;"></span>
+                      <span class="font-mono text-[10px]" style="color: #B0B7C3;">4 NODES · LIVE STREAM</span>
                     </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Deep Graphite
+                    <span class="px-2 py-0.5 rounded-[6px] text-[10px] font-mono border" style="background-color: #16191F; border-color: #2E3440; color: #38BDF8;">
+                      Ctrl+K
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Dark Precision Telemetry
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Keyboard-driven ERP &amp; live loan audit telemetry for tech-forward SMEs and MFI ops teams.
-                  </p>
-                </div>
-
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #090A0C;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#090A0C</span>
+                  <div class="grid grid-cols-12 gap-2">
+                    <div class="col-span-7 rounded-[8px] p-2.5 border font-mono text-[9px]" style="background-color: #16191F; border-color: #262A33;">
+                      <div style="color: #38BDF8;">LN-2048 SYNCED</div>
+                      <div class="mt-1" style="color: #B0B7C3;">Void PIN #4050 · 18:42</div>
                     </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #16191F;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#16191F</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded border border-hairline-strong" style="background-color: #F4F6F8;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F4F6F8</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded border border-hairline-strong" style="background-color: #38BDF8;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#38BDF8</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline">
-                      Sora / IBM Plex Sans / JetBrains Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">
-                      6px buttons · 10px bento · 1px white/8%
-                    </span>
-                  </div>
-
-                  <div
-                    data-ui="wireframe-05"
-                    aria-hidden="true"
-                    class="rounded-[10px] border p-2.5 flex flex-col gap-2"
-                    style="background-color: #090A0C; border-color: #262A33; color: #F4F6F8;"
-                  >
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full" style="background-color: #22C55E;"></span>
-                        <span class="font-mono text-[9px]" style="color: #B0B7C3;">LN-2048 SYNC</span>
-                      </div>
-                      <span class="px-2 py-0.5 rounded-[6px] text-[10px] font-medium" style="background-color: #38BDF8; color: #090A0C;">
-                        Inspect
-                      </span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                      <div class="col-span-2 rounded-[6px] p-2 border" style="background-color: #16191F; border-color: #262A33;">
-                        <div class="h-1.5 w-16 rounded-sm mb-1.5" style="background-color: #F4F6F8;"></div>
-                        <div class="h-1 w-20 rounded-sm" style="background-color: #475569;"></div>
-                      </div>
-                      <div class="rounded-[6px] p-2 border text-right font-mono text-[10px] tabular-nums" style="background-color: #101216; border-color: #262A33;">
-                        <div style="color: #38BDF8;">$890</div>
-                        <div class="text-[9px]" style="color: #B0B7C3;">3,604,500 ៛</div>
-                      </div>
+                    <div class="col-span-5 rounded-[8px] p-2.5 border text-right font-mono tabular-nums" style="background-color: #101216; border-color: #262A33;">
+                      <div class="text-xs font-semibold" style="color: #38BDF8;">$890</div>
+                      <div class="text-[9px]" style="color: #B0B7C3;">3,604,500 ៛</div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    Keyboard and Tab-Driven ERP and Loan Amortization Inspector across Branch POS Feed, Loan Portfolio, and Stock Audit Log rows.
-                  </p>
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-surface tabular-nums"
+                        >
+                          05
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Linear + Midday Dark
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Deep Graphite
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Dark Precision Telemetry
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Keyboard-driven ERP &amp; live loan audit telemetry for tech-forward SMEs and MFI ops teams.
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #090A0C;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#090A0C</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #16191F;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#16191F</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded border border-hairline-strong" style="background-color: #F4F6F8;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F4F6F8</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded border border-hairline-strong" style="background-color: #38BDF8;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#38BDF8</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline">Sora / IBM Plex Sans / JetBrains Mono</span>
+                      <span class="px-2 py-0.5 rounded bg-surface border border-hairline tabular-nums">6px · 10px bento</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      Ctrl+K command palette, J/K row navigation, search filter, and live POS/Loan/Stock Audit Inspector with instant simulated sale injection.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/05-dark-telemetry/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="05-dark-telemetry"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="05-dark-telemetry"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="05-dark-telemetry"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -910,114 +1324,127 @@
               data-concept-card
               data-concept-id="06-swiss-ledger"
               data-categories="light editorial"
-              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-colors hover:border-hairline-strong"
+              class="bg-surface border border-hairline rounded-lg flex flex-col justify-between overflow-hidden transition-all hover:border-hairline-strong"
             >
-              <div class="p-5 sm:p-6 flex flex-col gap-5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span
-                        data-field="num"
-                        class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
-                      >
-                        06
-                      </span>
-                      <span data-field="dna" class="font-mono text-xs text-muted truncate">
-                        Architectural Grid + Private Banking
-                      </span>
-                    </div>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle shrink-0">
-                      Limestone 0px
+              <div>
+                <!-- Top Hero Silhouette Stage 06: Live FX/Gold LTV Ticker + 0px Serialized Dossier -->
+                <div
+                  data-ui="wireframe-06"
+                  aria-hidden="true"
+                  class="border-b p-4 flex flex-col gap-2.5 rounded-none"
+                  style="background-color: #F3F1EC; border-color: #CBC5B9; color: #111613;"
+                >
+                  <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color: #CBC5B9;">
+                    <span class="font-mono text-[10px] uppercase tracking-wider font-semibold">FOLIO BS-06 · 4,050 ៛</span>
+                    <span class="px-2 py-0.5 rounded-none text-[10px] font-mono text-white" style="background-color: #135D3A;">
+                      SLA SEAL
                     </span>
                   </div>
-                  <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
-                    Swiss Bank-Ledger Grid
-                  </h3>
-                  <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
-                    Bank-grade 0px schedules &amp; risk-reversal SLAs for pawn, jewelry, and wholesale directors.
-                  </p>
-                </div>
-
-                <div class="rounded-md border border-hairline bg-canvas p-3.5 flex flex-col gap-3.5">
-                  <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded-none border border-hairline-strong" style="background-color: #F3F1EC;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#F3F1EC</span>
+                  <div class="grid grid-cols-2 border" style="border-color: #CBC5B9; background-color: #FFFFFF;">
+                    <div class="p-2 border-r font-mono text-[9px] tabular-nums" style="border-color: #CBC5B9;">
+                      <div style="color: #49524C;">18K GOLD LTV</div>
+                      <div class="text-xs font-semibold mt-0.5">$5,000.00</div>
                     </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded-none border border-hairline-strong" style="background-color: #FFFFFF;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span class="h-5 w-full rounded-none border border-hairline-strong" style="background-color: #111613;"></span>
-                      <span class="font-mono text-[10px] text-muted tabular-nums">#111613</span>
-                    </div>
-                    <div class="flex flex-col gap-1">
-                      <span data-field="accent-swatch" class="h-5 w-full rounded-none border border-hairline-strong" style="background-color: #135D3A;"></span>
-                      <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#135D3A</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
-                    <span class="px-2 py-0.5 rounded-none bg-surface border border-hairline">
-                      Bricolage / IBM Plex Sans / IBM Plex Mono
-                    </span>
-                    <span class="px-2 py-0.5 rounded-none bg-surface border border-hairline tabular-nums">
-                      0px sharp corners · 1px #CBC5B9
-                    </span>
-                  </div>
-
-                  <div
-                    data-ui="wireframe-06"
-                    aria-hidden="true"
-                    class="rounded-none border p-2.5 flex flex-col gap-2"
-                    style="background-color: #F3F1EC; border-color: #CBC5B9; color: #111613;"
-                  >
-                    <div class="flex items-center justify-between gap-2 pb-1.5 border-b" style="border-color: #CBC5B9;">
-                      <span class="font-mono text-[9px] uppercase tracking-wider">SLA LEDGER 06</span>
-                      <span class="px-2 py-0.5 rounded-none text-[10px] font-mono text-white" style="background-color: #135D3A;">
-                        Schedule
-                      </span>
-                    </div>
-                    <div class="grid grid-cols-2 border" style="border-color: #CBC5B9; background-color: #FFFFFF;">
-                      <div class="p-1.5 border-r font-mono text-[9px] tabular-nums" style="border-color: #CBC5B9;">
-                        <div style="color: #657069;">PRINCIPAL</div>
-                        <div class="font-semibold">$5,000.00</div>
-                      </div>
-                      <div class="p-1.5 font-mono text-[9px] text-right tabular-nums">
-                        <div style="color: #7C5817;">KHR EQUIV</div>
-                        <div class="font-semibold">20,250,000 ៛</div>
-                      </div>
+                    <div class="p-2 font-mono text-[9px] text-right tabular-nums">
+                      <div style="color: #135D3A;">KHR PARITY</div>
+                      <div class="text-xs font-semibold mt-0.5">20,250,000 ៛</div>
                     </div>
                   </div>
                 </div>
 
-                <div>
-                  <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
-                    Section 3 Live Simulator
-                  </p>
-                  <p class="mt-1 text-sm text-ink leading-relaxed">
-                    Loan Amortization and Dual-Currency Drawer Balance Sheet displaying exact principal/interest splits and shift closeout receipts in 0px cells.
-                  </p>
+                <div class="p-5 sm:p-6 flex flex-col gap-4">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span
+                          data-field="num"
+                          class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-recessed text-ink tabular-nums"
+                        >
+                          06
+                        </span>
+                        <span data-field="dna" class="font-mono text-xs text-muted truncate">
+                          Architectural Grid + Private Banking
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <span data-match-badge hidden class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-ink text-surface">
+                          Best Match
+                        </span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-hairline text-subtle">
+                          Limestone 0px
+                        </span>
+                      </div>
+                    </div>
+                    <h3 data-field="name" class="font-display font-semibold text-xl text-ink tracking-tight">
+                      Swiss Bank-Ledger Grid
+                    </h3>
+                    <p data-field="focus" class="mt-1.5 text-sm text-muted leading-relaxed">
+                      Bank-grade 0px schedules &amp; risk-reversal SLAs for pawn, jewelry, and wholesale directors.
+                    </p>
+                  </div>
+
+                  <div class="rounded-md border border-hairline bg-canvas p-3 flex flex-col gap-2.5">
+                    <div class="grid grid-cols-4 gap-2" aria-label="Color palette swatches">
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded-none border border-hairline-strong" style="background-color: #F3F1EC;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#F3F1EC</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded-none border border-hairline-strong" style="background-color: #FFFFFF;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#FFFFFF</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span class="h-4 w-full rounded-none border border-hairline-strong" style="background-color: #111613;"></span>
+                        <span class="font-mono text-[10px] text-muted tabular-nums">#111613</span>
+                      </div>
+                      <div class="flex flex-col gap-1">
+                        <span data-field="accent-swatch" class="h-4 w-full rounded-none border border-hairline-strong" style="background-color: #135D3A;"></span>
+                        <span data-field="accent-hex" class="font-mono text-[10px] text-muted tabular-nums">#135D3A</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-muted">
+                      <span class="px-2 py-0.5 rounded-none bg-surface border border-hairline">Bricolage / IBM Plex Sans / IBM Plex Mono</span>
+                      <span class="px-2 py-0.5 rounded-none bg-surface border border-hairline tabular-nums">0px sharp · 1px #CBC5B9</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-wide text-subtle">
+                      Section 3 Live Simulator
+                    </p>
+                    <p class="mt-1 text-sm text-ink leading-relaxed">
+                      Cambodian Collateral Presets (18K Gold, Moto, Wholesale Bridge), A4 Printable Spec Sheet, and verifiable SLA ledger targets.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="px-5 sm:px-6 py-4 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2.5">
+              <div class="px-5 sm:px-6 py-3.5 bg-canvas border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                 <a
                   href="/concepts/06-swiss-ledger/"
                   data-field="open-link"
-                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-ink text-surface text-xs sm:text-sm font-medium hover:bg-muted transition-colors"
+                  class="inline-flex items-center justify-center px-3 py-2 rounded-md bg-ink text-surface text-xs font-medium hover:bg-muted transition-colors whitespace-nowrap"
                 >
-                  <span>Open Full Interactive Site -&gt;</span>
+                  Open Full Site →
                 </a>
-                <button
-                  type="button"
-                  data-preview-btn="06-swiss-ledger"
-                  aria-haspopup="dialog"
-                  class="inline-flex items-center justify-center px-3 py-2 rounded-md border border-hairline bg-surface text-ink text-xs sm:text-sm font-medium hover:border-ink transition-colors"
-                >
-                  Quick Preview
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-preview-btn="06-swiss-ledger"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Quick Preview
+                  </button>
+                  <button
+                    type="button"
+                    data-spec-btn="06-swiss-ledger"
+                    aria-haspopup="dialog"
+                    class="inline-flex items-center justify-center px-2.5 py-2 rounded-md border border-hairline bg-surface text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+                  >
+                    Design Spec
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -1027,20 +1454,31 @@
       <!-- 4. Side-by-Side Comparison Matrix Table -->
       <section id="matrix" class="py-12 sm:py-16 border-t border-hairline bg-surface">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="mb-8">
-            <h2 class="font-display font-semibold text-2xl sm:text-3xl text-ink tracking-tight">
-              Comparison Matrix
-            </h2>
-            <p class="mt-1.5 text-sm sm:text-base text-muted">
-              Side-by-side decision guide across visual temperature, primary accent, buyer psychology, and interactive workflow simulator.
-            </p>
+          <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-display font-semibold text-2xl sm:text-3xl text-ink tracking-tight">
+                Comparison Matrix
+              </h2>
+              <p class="mt-1.5 text-sm sm:text-base text-muted">
+                Side-by-side decision guide across v2 hero silhouette, visual temperature, accent token, buyer psychology, and interactive demo scope.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-spec-btn="overview"
+              aria-haspopup="dialog"
+              class="self-start sm:self-auto inline-flex items-center justify-center px-3.5 py-2 rounded-md border border-hairline bg-canvas text-ink text-xs font-medium hover:border-ink transition-colors whitespace-nowrap"
+            >
+              Read Master Overview Spec
+            </button>
           </div>
 
           <div class="border border-hairline rounded-lg overflow-x-auto studio-scroll bg-surface">
-            <table class="w-full min-w-[760px] text-left border-collapse">
+            <table class="w-full min-w-[920px] text-left border-collapse">
               <thead>
                 <tr class="border-b border-hairline bg-canvas font-mono text-xs uppercase tracking-wider text-muted">
                   <th scope="col" class="py-3.5 px-4 font-medium">Concept</th>
+                  <th scope="col" class="py-3.5 px-4 font-medium">Hero Silhouette</th>
                   <th scope="col" class="py-3.5 px-4 font-medium">Visual Temperature</th>
                   <th scope="col" class="py-3.5 px-4 font-medium">Primary Accent</th>
                   <th scope="col" class="py-3.5 px-4 font-medium">Best Buyer Psychology</th>
@@ -1053,6 +1491,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">01 · Stripe + Mercury</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Precision Financial Infrastructure</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    5/7 Settlement Topology + SVG Routing + Void Guard Card
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Cool Light (<span class="font-mono text-xs text-ink">#F6F9FC</span>)</div>
@@ -1068,19 +1509,12 @@
                     Growing multi-branch SMEs &amp; distributors needing uptime assurance.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    POS Terminal, Loan Schedule &amp; Daily Profit Ledger switcher.
+                    POS Terminal, Loan Schedule, Profit Ledger switcher &amp; Fiber Outage Test.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="01-precision-infrastructure"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/01-precision-infrastructure/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="01-precision-infrastructure" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="01-precision-infrastructure" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/01-precision-infrastructure/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
 
@@ -1088,6 +1522,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">02 · Square + Toast</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Shop-Floor Operational Command</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    Matte Hardware Rig (#161514) + 80mm Thermal Receipt Slot
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Warm Daylight (<span class="font-mono text-xs text-ink">#F7F5F2</span>)</div>
@@ -1103,19 +1540,12 @@
                     Retail shops, mini-marts, pharmacies &amp; F&amp;B counters prioritizing counter speed.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    Touch POS register, thermal receipt &amp; Wi-Fi Drop offline mode.
+                    Touch POS register, 4050 PIN guard, thermal slip &amp; Wi-Fi Drop mode.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="02-shop-floor-command"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/02-shop-floor-command/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="02-shop-floor-command" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="02-shop-floor-command" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/02-shop-floor-command/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
 
@@ -1123,6 +1553,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">03 · Ramp + Wise Business</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Cashflow &amp; Leakage Control</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    12-Col Asymmetric ROI Exposure Stage + Citron Recovery Bar
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Stone Neutral (<span class="font-mono text-xs text-ink">#F4F2EF</span>)</div>
@@ -1138,19 +1571,12 @@
                     Profit-focused owners stopping employee cash theft &amp; unpaid loans.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    10-second daily profit &amp; monthly shrinkage recovery calculator.
+                    Default-unprotected leakage simulator &amp; 19:00 Telegram closeout digest.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="03-cashflow-control"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/03-cashflow-control/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="03-cashflow-control" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="03-cashflow-control" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/03-cashflow-control/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
 
@@ -1158,6 +1584,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">04 · Once Campfire + Basecamp</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Anti-Bloat Ownership Manifesto</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    Centered Broadsheet Manifesto + 3-Tab Redline Paper Card
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Editorial Paper (<span class="font-mono text-xs text-ink">#FAF7F2</span>)</div>
@@ -1173,19 +1602,12 @@
                     Founders needing custom interest formulas, receipt rules &amp; direct engineer access.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    Business-rule toggles altering live interest &amp; void-PIN previews.
+                    3-Tab Paper Rule Binder stamping ENFORCED onto printed shop forms.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="04-ownership-manifesto"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/04-ownership-manifesto/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="04-ownership-manifesto" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="04-ownership-manifesto" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/04-ownership-manifesto/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
 
@@ -1193,6 +1615,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">05 · Linear + Midday Dark</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Dark Precision Telemetry</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    Ctrl+K Command Header + Layered Dark ERP Event Console
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Deep Graphite (<span class="font-mono text-xs text-ink">#090A0C</span>)</div>
@@ -1208,19 +1633,12 @@
                     Tech-forward mid-sized ERPs &amp; MFI operations teams valuing keyboard speed.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    Tabbed ERP console &amp; clickable loan/audit row inspector.
+                    Ctrl+K command modal, J/K row inspector &amp; Simulate New Sale feed.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="05-dark-telemetry"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/05-dark-telemetry/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="05-dark-telemetry" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="05-dark-telemetry" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/05-dark-telemetry/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
 
@@ -1228,6 +1646,9 @@
                   <td class="py-4 px-4 align-top">
                     <div class="font-mono text-xs text-muted tabular-nums">06 · Architectural Grid + Private Banking</div>
                     <div class="font-display font-semibold text-ink mt-0.5">Swiss Bank-Ledger Grid</div>
+                  </td>
+                  <td class="py-4 px-4 align-top text-ink">
+                    FX/Gold LTV Ticker + Full-Width 0px Serialized Dossier
                   </td>
                   <td class="py-4 px-4 align-top text-muted">
                     <div>Limestone Grid (<span class="font-mono text-xs text-ink">#F3F1EC</span>)</div>
@@ -1243,19 +1664,12 @@
                     Conservative pawn, gold/jewelry &amp; wholesale directors focused on SLAs.
                   </td>
                   <td class="py-4 px-4 align-top text-ink">
-                    Live loan amortization schedule &amp; dual-currency drawer closeout.
+                    18K Gold/Moto collateral presets, A4 Print Spec &amp; verifiable SLA seal.
                   </td>
                   <td class="py-4 px-4 align-top text-right whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-preview-btn="06-swiss-ledger"
-                      class="font-mono text-xs font-medium text-cobalt hover:underline mr-3"
-                    >
-                      Preview
-                    </button>
-                    <a href="/concepts/06-swiss-ledger/" class="font-mono text-xs font-medium text-ink hover:underline">
-                      Open -&gt;
-                    </a>
+                    <button type="button" data-spec-btn="06-swiss-ledger" class="font-mono text-xs font-medium text-muted hover:text-ink hover:underline mr-2.5">Spec</button>
+                    <button type="button" data-preview-btn="06-swiss-ledger" class="font-mono text-xs font-medium text-cobalt hover:underline mr-2.5">Preview</button>
+                    <a href="/concepts/06-swiss-ledger/" class="font-mono text-xs font-medium text-ink hover:underline">Open →</a>
                   </td>
                 </tr>
               </tbody>
@@ -1266,7 +1680,7 @@
     </main>
 
     <!-- 5. Direct Consultation Footer -->
-    <footer id="contact" class="border-t border-hairline bg-canvas">
+    <footer id="contact" class="border-t border-hairline bg-canvas pb-20 sm:pb-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div class="bg-surface border border-hairline rounded-lg p-6 sm:p-8 lg:p-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -1325,7 +1739,7 @@
       </div>
     </footer>
 
-    <!-- Full-Height Accessible Split Preview Modal / Drawer -->
+    <!-- Full-Height Accessible Split Preview Modal -->
     <div
       id="preview-modal"
       data-open="false"
@@ -1355,16 +1769,35 @@
             </div>
           </div>
 
-          <!-- Concept Switcher + Viewport Toggle + Actions -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <!-- Quick 01..06 Switcher inside Modal -->
-            <div id="preview-concept-pills" class="hidden md:flex items-center gap-1" role="group" aria-label="Switch preview concept">
-              <button type="button" data-modal-switch="01-precision-infrastructure" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">01</button>
-              <button type="button" data-modal-switch="02-shop-floor-command" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">02</button>
-              <button type="button" data-modal-switch="03-cashflow-control" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">03</button>
-              <button type="button" data-modal-switch="04-ownership-manifesto" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">04</button>
-              <button type="button" data-modal-switch="05-dark-telemetry" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">05</button>
-              <button type="button" data-modal-switch="06-swiss-ledger" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">06</button>
+          <!-- Concept Switcher + Keyboard Cycling + Viewport Toggle + Actions -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <div class="inline-flex items-center gap-1" role="group" aria-label="Cycle concepts">
+              <button
+                type="button"
+                id="preview-prev-btn"
+                aria-label="Previous concept (Left arrow)"
+                title="Previous concept (←)"
+                class="px-2 py-1.5 rounded border border-hairline bg-canvas text-ink font-mono text-xs hover:border-ink transition-colors"
+              >
+                ←
+              </button>
+              <div id="preview-concept-pills" class="hidden md:flex items-center gap-1" role="group" aria-label="Switch preview concept">
+                <button type="button" data-modal-switch="01-precision-infrastructure" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">01</button>
+                <button type="button" data-modal-switch="02-shop-floor-command" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">02</button>
+                <button type="button" data-modal-switch="03-cashflow-control" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">03</button>
+                <button type="button" data-modal-switch="04-ownership-manifesto" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">04</button>
+                <button type="button" data-modal-switch="05-dark-telemetry" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">05</button>
+                <button type="button" data-modal-switch="06-swiss-ledger" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">06</button>
+              </div>
+              <button
+                type="button"
+                id="preview-next-btn"
+                aria-label="Next concept (Right arrow)"
+                title="Next concept (→)"
+                class="px-2 py-1.5 rounded border border-hairline bg-canvas text-ink font-mono text-xs hover:border-ink transition-colors"
+              >
+                →
+              </button>
             </div>
 
             <!-- Viewport Width Toggle -->
@@ -1432,6 +1865,97 @@
               src="about:blank"
               class="w-full h-full border-0 bg-surface block"
             ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Height Accessible Design Spec Reader Modal -->
+    <div
+      id="spec-modal"
+      data-open="false"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="spec-modal-title"
+      hidden
+      class="fixed inset-0 z-[10010] bg-ink/75 backdrop-blur-[2px] flex-col p-2 sm:p-4"
+    >
+      <div class="w-full h-full max-w-[1160px] mx-auto bg-surface border border-hairline-strong rounded-lg shadow-2xl flex flex-col overflow-hidden">
+        <!-- Spec Toolbar -->
+        <div class="border-b border-hairline bg-surface px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span
+              id="spec-modal-badge"
+              class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-ink text-surface tabular-nums shrink-0"
+            >
+              SPEC
+            </span>
+            <div class="min-w-0">
+              <h2 id="spec-modal-title" class="font-display font-semibold text-sm sm:text-base text-ink truncate">
+                Design Specification
+              </h2>
+              <p id="spec-modal-path" class="font-mono text-[11px] text-muted truncate">
+                /docs/CONCEPTS_OVERVIEW.md
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="hidden lg:flex items-center gap-1" role="group" aria-label="Switch specification document">
+              <button type="button" data-spec-switch="overview" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink">Overview</button>
+              <button type="button" data-spec-switch="01-precision-infrastructure" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">01</button>
+              <button type="button" data-spec-switch="02-shop-floor-command" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">02</button>
+              <button type="button" data-spec-switch="03-cashflow-control" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">03</button>
+              <button type="button" data-spec-switch="04-ownership-manifesto" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">04</button>
+              <button type="button" data-spec-switch="05-dark-telemetry" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">05</button>
+              <button type="button" data-spec-switch="06-swiss-ledger" class="px-2 py-1 rounded font-mono text-xs border border-hairline hover:border-ink tabular-nums">06</button>
+            </div>
+
+            <a
+              id="spec-raw-link"
+              href="/docs/CONCEPTS_OVERVIEW.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-hairline bg-canvas text-ink text-xs font-mono font-medium hover:border-ink transition-colors whitespace-nowrap"
+            >
+              Raw .md
+            </a>
+
+            <a
+              id="spec-download-link"
+              href="/docs/CONCEPTS_OVERVIEW.md"
+              download="CONCEPTS_OVERVIEW.md"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-ink text-surface text-xs font-mono font-medium hover:bg-muted transition-colors whitespace-nowrap"
+            >
+              Download .md
+            </a>
+
+            <button
+              type="button"
+              id="spec-close-btn"
+              aria-label="Close design specification modal"
+              class="inline-flex items-center justify-center px-3 py-1.5 rounded border border-hairline bg-canvas text-ink text-xs font-mono font-medium hover:border-ink transition-colors"
+            >
+              Close (Esc)
+            </button>
+          </div>
+        </div>
+
+        <!-- Spec Body -->
+        <div
+          id="spec-modal-scroll"
+          tabindex="0"
+          class="flex-1 overflow-y-auto studio-scroll bg-canvas p-4 sm:p-8"
+        >
+          <div class="max-w-4xl mx-auto bg-surface border border-hairline rounded-lg p-5 sm:p-8">
+            <div id="spec-loading" class="font-mono text-xs text-muted py-8 text-center">
+              Loading Markdown specification...
+            </div>
+            <div id="spec-error" hidden class="rounded-md border border-hairline bg-canvas p-4 text-sm text-ink">
+              <p class="font-semibold">Unable to load specification file.</p>
+              <p id="spec-error-detail" class="mt-1 text-xs text-muted font-mono"></p>
+            </div>
+            <article id="spec-markdown-body" class="md-prose"></article>
           </div>
         </div>
       </div>

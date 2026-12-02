@@ -15,7 +15,7 @@ module.exports = {
         active: '#1D2129',
         mercury: '#F4F6F8',
         secondary: '#B0B7C3',
-        tertiary: '#7B8494',
+        tertiary: '#8E97A8',
         cyan: {
           DEFAULT: '#38BDF8',
           hover: '#0EA5E9',

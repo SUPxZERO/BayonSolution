@@ -11,7 +11,7 @@
     --bg-active: #1D2129;
     --ink-primary: #F4F6F8;
     --ink-secondary: #B0B7C3;
-    --ink-tertiary: #7B8494;
+    --ink-tertiary: #8E97A8;
     --accent-cyan: #38BDF8;
     --accent-cyan-hover: #0EA5E9;
     --border-hairline: rgba(255, 255, 255, 0.08);
@@ -74,6 +74,10 @@
   select {
     caret-color: #38BDF8;
   }
+
+  [hidden] {
+    display: none !important;
+  }
 }
 
 @layer components {
@@ -90,6 +94,10 @@
     border-radius: 10px;
     box-shadow: none;
     transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .hairline-card:hover {
+    border-color: rgba(255, 255, 255, 0.14);
   }
 
   .hairline-panel {
@@ -113,6 +121,7 @@
     font-weight: 500;
     font-size: 15px;
     line-height: 1;
+    white-space: nowrap;
     transition: background-color 140ms ease, transform 100ms ease;
   }
 
@@ -139,6 +148,7 @@
     font-weight: 500;
     font-size: 15px;
     line-height: 1;
+    white-space: nowrap;
     transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
   }
 
@@ -149,6 +159,30 @@
 
   .btn-secondary:active {
     transform: translateY(1px);
+  }
+
+  .cmd-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background-color: #101216;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #B0B7C3;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .cmd-pill:hover {
+    background-color: #16191F;
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #F4F6F8;
   }
 
   .telemetry-input {
@@ -195,18 +229,106 @@
     background-color: #1D2129;
     box-shadow: inset 2px 0 0 #38BDF8;
   }
+
+  .cmd-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    text-align: left;
+    color: #B0B7C3;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+
+  .cmd-item:hover,
+  .cmd-item[aria-selected='true'] {
+    background-color: #1D2129;
+    color: #F4F6F8;
+    box-shadow: inset 2px 0 0 #38BDF8;
+  }
+
+  .scope-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background-color: #16191F;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #B0B7C3;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+  }
+
+  .scope-chip:hover {
+    background-color: #1D2129;
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #F4F6F8;
+  }
+
+  .scope-chip[aria-pressed='true'] {
+    background-color: rgba(56, 189, 248, 0.14);
+    border-color: #38BDF8;
+    color: #38BDF8;
+  }
+
+  .hero-console-stage {
+    position: relative;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-console-stage {
+      perspective: 1800px;
+    }
+
+    .hero-console-backplate {
+      position: absolute;
+      inset: 14px -10px -10px 10px;
+      border-radius: 10px;
+      background-color: #0D0F13;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-console-frame {
+      position: relative;
+      transform: rotateX(1.5deg);
+      transform-origin: top center;
+    }
+  }
 }
 
-/* Hero initial entrance (respects reduced motion) */
+/* Hero initial entrance & live row pulse (respects reduced motion) */
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter {
     animation: telemetryEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .stream-row-enter {
+    animation: streamFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   @keyframes telemetryEnter {
     from {
       opacity: 0;
       transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes streamFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
     }
     to {
       opacity: 1;

@@ -129,9 +129,38 @@
   animation: ledgerRowEnter 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.hero-arch-grid {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 72% 28%, rgba(235, 243, 255, 0.92) 0%, rgba(235, 243, 255, 0.45) 45%, rgba(255, 255, 255, 0) 78%),
+    linear-gradient(to right, rgba(10, 37, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 37, 64, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.hero-route-line {
+  transition: stroke 180ms ease, opacity 180ms ease, stroke-width 180ms ease;
+}
+
+.hero-route-active {
+  stroke-dasharray: 6 6;
+  animation: routeFlow 1.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ledger-row-new {
     animation: none;
     background-color: #ECFDF5;
+  }
+
+  .hero-route-active {
+    animation: none;
+    stroke-dasharray: none;
   }
 }

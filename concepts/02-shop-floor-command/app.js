@@ -8,6 +8,7 @@
   var PHONE_DISPLAY = cfg.phoneDisplay || '+855 12 888 999';
   var PHONE_HREF = cfg.phoneHref || 'tel:+85512888999';
   var LOCATION_TEXT = cfg.location || 'Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia';
+  var MANAGER_PIN = '4050';
 
   function formatUsd(amount) {
     return '$' + Number(amount).toFixed(2);
@@ -28,6 +29,13 @@
     var mm = String(d.getMinutes()).padStart(2, '0');
     var ss = String(d.getSeconds()).padStart(2, '0');
     return hh + ':' + mm + ':' + ss;
+  }
+
+  function triggerSlideAnimation(el) {
+    if (!el) return;
+    el.classList.remove('receipt-slide');
+    void el.offsetWidth;
+    el.classList.add('receipt-slide');
   }
 
   // 1. Hydrate global BayonSolution contact points from window.BAYON_CONFIG
@@ -87,10 +95,12 @@
     });
   }
 
-  // 3. Hero Vertical Industry Selector
-  function initHeroVerticalTabs() {
+  // 3. Hero Vertical Industry Selector + Matte-Black Counter Rig + Live 80mm Serrated Thermal Slot
+  function initHeroCounterRig() {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-vertical-tab]'));
-    if (!tabs.length) return;
+    var quickRingBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-ring]'));
+    var khqrPulseBtn = document.getElementById('hero-khqr-pulse-btn');
+    var khqrLabelEl = document.getElementById('hero-khqr-label');
 
     var panel = document.getElementById('hero-promise-panel');
     var headlineEl = document.getElementById('hero-pain-headline');
@@ -98,74 +108,43 @@
     var branchEl = document.getElementById('hero-terminal-branch');
     var subEl = document.getElementById('hero-terminal-sub');
     var badgeEl = document.getElementById('hero-terminal-badge');
-    var metricsEl = document.getElementById('hero-terminal-metrics');
     var auditEl = document.getElementById('hero-terminal-audit');
 
-    var DATA = {
+    var receiptEl = document.getElementById('hero-thermal-receipt');
+    var receiptLinesEl = document.getElementById('hero-receipt-lines');
+    var receiptTotalEl = document.getElementById('hero-receipt-total');
+    var receiptTenderedEl = document.getElementById('hero-receipt-tendered');
+    var receiptChangeEl = document.getElementById('hero-receipt-change');
+    var receiptStatusEl = document.getElementById('hero-receipt-status');
+
+    var VERTICALS = {
       retail: {
         tabId: 'tab-retail',
+        quickRing: 'milk',
         headline: 'Stop blind drawer variances and queue slowdowns during rush hour.',
         promise:
           'Scan barcodes, take split USD and Khmer Riel at 1 USD = ' +
           KHR_RATE.toLocaleString('en-US') +
-          ' ៛, verify KHQR payments, and keep ringing sales locally when shop Wi-Fi drops.',
+          ' ៛, verify Bakong KHQR payments, and keep printing receipts locally when shop Wi-Fi drops.',
         branch: 'TTP Flagship Counter · Register 01',
         sub: 'Shift #02 · Dual-Currency Drawer',
-        badge: 'LIVE SYNC',
-        audit: 'Zero-deletion audit active · Daily Telegram summary',
-        rows: [
-          {
-            title: 'Mixed-Tender Checkout',
-            desc: 'Accept USD + KHR bills, give Riel change',
-            tag: KHR_RATE.toLocaleString('en-US') + ' ៛',
-            tone: 'plain',
-          },
-          {
-            title: 'Void & Discount Control',
-            desc: 'Manager PIN required above 5%',
-            tag: 'PIN LOCKED',
-            tone: 'signal',
-          },
-          {
-            title: 'Wi-Fi Drop Protection',
-            desc: 'Local encrypted receipt queue',
-            tag: 'AUTO SYNC',
-            tone: 'safe',
-          },
-        ],
+        badge: '4S CHECKOUT',
+        audit: 'Zero-deletion void log · Daily Telegram summary',
       },
       pharmacy: {
         tabId: 'tab-pharmacy',
+        quickRing: 'amox',
         headline: 'Control batch expiry dates and box-to-strip unit pricing across branches.',
         promise:
-          'Sell full boxes, blister strips, or single tablets from one synced inventory count. Flag batches expiring within 60 days and print clear Khmer and English dosing labels.',
+          'Sell full boxes, blister strips, or single tablets from one synced inventory count. Flag batches expiring within 60 days and print Khmer and English dosing labels.',
         branch: 'Psar Kab Ko Pharmacy · Counter 02',
         sub: 'FEFO Batch Lock · Unit Conversion Active',
         badge: 'EXPIRY GUARD',
         audit: 'Batch #KH-4091 cleared · Branch stock synced',
-        rows: [
-          {
-            title: 'Box / Strip / Tablet Split',
-            desc: 'Auto-deduct base units from warehouse',
-            tag: '1 BOX = 10 STRIPS',
-            tone: 'plain',
-          },
-          {
-            title: '60-Day Expiry Alert',
-            desc: 'Blocks sale of expired medical stock',
-            tag: 'FEFO LOCKED',
-            tone: 'signal',
-          },
-          {
-            title: 'Khmer / English Labels',
-            desc: 'Dosage instructions printed on 80mm thermal',
-            tag: 'READY',
-            tone: 'safe',
-          },
-        ],
       },
       pawn: {
         tabId: 'tab-pawn',
+        quickRing: 'pawn',
         headline: 'Track pawn collateral photos, exact interest schedules, and collector reminders.',
         promise:
           'Store customer ID and collateral photos on every ticket, enforce flat or reducing-balance rules, and send automated Telegram or SMS payment reminders before due dates.',
@@ -173,31 +152,104 @@
         sub: 'Collateral Vault · Collector Ledger',
         badge: 'REMINDERS ON',
         audit: '14 due reminders scheduled · Zero missed contracts',
-        rows: [
-          {
-            title: 'Collateral Photo & Serial ID',
-            desc: 'Moto plates, gold weight, and phone IMEI',
-            tag: 'VERIFIED',
-            tone: 'safe',
-          },
-          {
-            title: 'Overdue Late-Fee Rule',
-            desc: 'Flagged for collector follow-up at day 1',
-            tag: 'ALERT DAY +1',
-            tone: 'signal',
-          },
-          {
-            title: 'Telegram Due Notifications',
-            desc: 'Scheduled 3 days prior to maturity',
-            tag: 'AUTO SEND',
-            tone: 'plain',
-          },
-        ],
       },
     };
 
-    function renderVertical(key) {
-      var item = DATA[key] || DATA.retail;
+    var QUICK_RINGS = {
+      milk: {
+        lines: [
+          { label: '1x Angkor Milk 1L', price: '$2.40' },
+          { label: '1x Amoxicillin Strip', price: '$1.60' },
+        ],
+        totalUsd: 4.0,
+        tenderedText: '$5.00 USD',
+        changeText: formatRielExact(KHR_RATE) + ' ($1.00)',
+        cashStatus: 'CASH SPLIT SETTLED · 80MM CUT',
+      },
+      amox: {
+        lines: [
+          { label: '1x Amoxicillin Strip (FEFO)', price: '$1.60' },
+          { label: '1x Oral Rehydration Pack', price: '$1.40' },
+        ],
+        totalUsd: 3.0,
+        tenderedText: '$2.00 + 8,100 ៛',
+        changeText: formatRielExact(KHR_RATE) + ' ($1.00)',
+        cashStatus: 'BATCH #KH-4091 LOGGED · 80MM CUT',
+      },
+      pawn: {
+        lines: [
+          { label: 'Pawn Ticket #PK-804 (Interest)', price: '$9.00' },
+        ],
+        totalUsd: 9.0,
+        tenderedText: '$10.00 USD',
+        changeText: formatRielExact(KHR_RATE) + ' ($1.00)',
+        cashStatus: 'COLLATERAL SCHEDULE UPDATED · 80MM CUT',
+      },
+    };
+
+    var rigState = {
+      vertical: 'retail',
+      quickKey: 'milk',
+      khqrVerified: false,
+      khqrSeq: 8841,
+    };
+
+    function renderReceipt(animate) {
+      var preset = QUICK_RINGS[rigState.quickKey] || QUICK_RINGS.milk;
+
+      quickRingBtns.forEach(function (btn) {
+        var active = btn.getAttribute('data-quick-ring') === rigState.quickKey;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('border-electric', active);
+        btn.classList.toggle('bg-electric/25', active);
+        btn.classList.toggle('border-white/15', !active);
+        btn.classList.toggle('bg-white/[0.06]', !active);
+        btn.classList.toggle('hover:bg-white/10', !active);
+      });
+
+      if (receiptLinesEl) {
+        receiptLinesEl.textContent = '';
+        preset.lines.forEach(function (line) {
+          var row = document.createElement('div');
+          row.className = 'flex items-baseline justify-between gap-2 text-ink';
+          var left = document.createElement('span');
+          left.textContent = line.label;
+          var right = document.createElement('span');
+          right.className = 'shrink-0';
+          right.textContent = line.price;
+          row.appendChild(left);
+          row.appendChild(right);
+          receiptLinesEl.appendChild(row);
+        });
+      }
+
+      if (receiptTotalEl) {
+        receiptTotalEl.textContent = formatUsd(preset.totalUsd) + ' · ' + formatKhr(preset.totalUsd);
+      }
+
+      if (rigState.khqrVerified) {
+        if (receiptTenderedEl) receiptTenderedEl.textContent = 'Bakong KHQR (Exact)';
+        if (receiptChangeEl) receiptChangeEl.textContent = '0 ៛ · Instant Match (' + formatRielExact(KHR_RATE) + '/$)';
+        if (receiptStatusEl) receiptStatusEl.textContent = 'BAKONG KHQR VERIFIED · #KHQR-' + rigState.khqrSeq;
+        if (khqrLabelEl) khqrLabelEl.textContent = 'KHQR Verified · #' + rigState.khqrSeq;
+      } else {
+        if (receiptTenderedEl) receiptTenderedEl.textContent = preset.tenderedText;
+        if (receiptChangeEl) receiptChangeEl.textContent = preset.changeText;
+        if (receiptStatusEl) receiptStatusEl.textContent = preset.cashStatus;
+        if (khqrLabelEl) khqrLabelEl.textContent = 'Bakong KHQR Verified';
+      }
+
+      if (animate) {
+        triggerSlideAnimation(receiptEl);
+      }
+    }
+
+    function renderVertical(key, animateReceipt) {
+      var item = VERTICALS[key] || VERTICALS.retail;
+      rigState.vertical = key;
+      rigState.quickKey = item.quickRing;
+      rigState.khqrVerified = false;
+
       tabs.forEach(function (tab) {
         var active = tab.getAttribute('data-vertical-tab') === key;
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -215,43 +267,12 @@
       if (badgeEl) badgeEl.textContent = item.badge;
       if (auditEl) auditEl.textContent = item.audit;
 
-      if (metricsEl) {
-        metricsEl.textContent = '';
-        item.rows.forEach(function (row) {
-          var rowEl = document.createElement('div');
-          rowEl.className = 'p-4 flex items-center justify-between gap-4';
-
-          var left = document.createElement('div');
-          var title = document.createElement('p');
-          title.className = 'text-sm font-medium text-ink';
-          title.textContent = row.title;
-          var desc = document.createElement('p');
-          desc.className = 'text-xs text-ink-secondary';
-          desc.textContent = row.desc;
-          left.appendChild(title);
-          left.appendChild(desc);
-
-          var badge = document.createElement('span');
-          badge.className = 'font-mono text-xs font-medium tabular-nums shrink-0';
-          if (row.tone === 'signal') {
-            badge.className += ' text-signal-ink bg-stone border border-rule px-2.5 py-1 rounded-full';
-          } else if (row.tone === 'safe') {
-            badge.className += ' text-safe bg-stone border border-rule px-2.5 py-1 rounded-full';
-          } else {
-            badge.className += ' text-ink';
-          }
-          badge.textContent = row.tag;
-
-          rowEl.appendChild(left);
-          rowEl.appendChild(badge);
-          metricsEl.appendChild(rowEl);
-        });
-      }
+      renderReceipt(animateReceipt);
     }
 
     tabs.forEach(function (tab, index) {
       tab.addEventListener('click', function () {
-        renderVertical(tab.getAttribute('data-vertical-tab'));
+        renderVertical(tab.getAttribute('data-vertical-tab'), true);
       });
 
       tab.addEventListener('keydown', function (event) {
@@ -264,15 +285,79 @@
         if (nextIndex !== null) {
           event.preventDefault();
           tabs[nextIndex].focus();
-          renderVertical(tabs[nextIndex].getAttribute('data-vertical-tab'));
+          renderVertical(tabs[nextIndex].getAttribute('data-vertical-tab'), true);
         }
       });
     });
 
-    renderVertical('retail');
+    quickRingBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        rigState.quickKey = btn.getAttribute('data-quick-ring') || 'milk';
+        rigState.khqrVerified = false;
+        renderReceipt(true);
+      });
+    });
+
+    if (khqrPulseBtn) {
+      khqrPulseBtn.addEventListener('click', function () {
+        rigState.khqrVerified = true;
+        rigState.khqrSeq += 1;
+        renderReceipt(true);
+      });
+    }
+
+    renderVertical('retail', false);
   }
 
-  // 4. Live Touch-POS Register + Thermal Receipt & Stock Deduction Simulator
+  // 4. Solutions: Interactive "Test the Enforced Rule" Micro-Actions
+  function initEnforcedRuleTests() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-rule-btn]'));
+    if (!buttons.length) return;
+
+    var RESULTS = {
+      discount: {
+        outputId: 'rule-output-discount',
+        text: 'Manager PIN Required: 15% exceeds the 5% cashier cap. Register locked discount field and logged attempt #402 to daily owner audit.',
+      },
+      overdue: {
+        outputId: 'rule-output-overdue',
+        text: 'Telegram Borrower Alert Preview -> @sophea_k: Ticket #PK-804 ($9.00 interest) is Day +1 overdue. Collector Vanna assigned.',
+      },
+      transfer: {
+        outputId: 'rule-output-transfer',
+        text: 'Branch Sign-Off Pending: Transfer #TR-209 (20 units, TTP Warehouse -> Olympic Branch) locked until branch receiver confirms count.',
+      },
+    };
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-rule-btn');
+        var spec = RESULTS[key];
+        if (!spec) return;
+
+        var box = document.getElementById(spec.outputId);
+        if (!box) return;
+
+        var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        var nextState = !isExpanded;
+        btn.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        btn.classList.toggle('bg-electric', nextState);
+        btn.classList.toggle('hover:bg-electric-hover', nextState);
+        btn.classList.toggle('bg-ink', !nextState);
+        btn.classList.toggle('hover:bg-hardware', !nextState);
+
+        if (nextState) {
+          box.textContent = spec.text;
+          box.classList.remove('hidden');
+        } else {
+          box.classList.add('hidden');
+          box.textContent = '';
+        }
+      });
+    });
+  }
+
+  // 5. Live Touch-POS Register + Manager PIN (4050) Guard + Thermal Receipt & Stock Deduction Simulator
   function initPosSimulator() {
     var skuGrid = document.getElementById('pos-sku-grid');
     if (!skuGrid) return;
@@ -292,6 +377,8 @@
       catalog: [],
       cart: [],
       discountKey: 'none',
+      pendingDiscount: null,
+      pinVerified: false,
       payMode: 'cash',
       tenderPreset: 'exact',
       tenderedUsd: 0,
@@ -314,6 +401,14 @@
     var ticketIdEl = document.getElementById('pos-ticket-id');
     var discountAuditEl = document.getElementById('pos-discount-audit');
     var discountBtns = Array.prototype.slice.call(document.querySelectorAll('[data-discount]'));
+    var pinGuardEl = document.getElementById('pos-pin-guard');
+    var pinTitleEl = document.getElementById('pos-pin-title');
+    var pinInputEl = document.getElementById('pos-pin-input');
+    var pinAutofillBtn = document.getElementById('pos-pin-autofill');
+    var pinVerifyBtn = document.getElementById('pos-pin-verify');
+    var pinCancelBtn = document.getElementById('pos-pin-cancel');
+    var pinErrorEl = document.getElementById('pos-pin-error');
+
     var payTabs = Array.prototype.slice.call(document.querySelectorAll('[data-pay-mode]'));
     var payPanelCash = document.getElementById('pay-panel-cash');
     var payPanelKhqr = document.getElementById('pay-panel-khqr');
@@ -360,6 +455,54 @@
       }
     }
 
+    function closePinGuard() {
+      state.pendingDiscount = null;
+      if (pinGuardEl) pinGuardEl.classList.add('hidden');
+      if (pinInputEl) pinInputEl.value = '';
+      if (pinErrorEl) {
+        pinErrorEl.classList.add('hidden');
+        pinErrorEl.textContent = '';
+      }
+    }
+
+    function openPinGuard(targetKey) {
+      state.pendingDiscount = targetKey;
+      var label = targetKey === 'pct10' ? '10%' : '-$1.00';
+      if (pinTitleEl) {
+        pinTitleEl.textContent = 'MANAGER PIN REQUIRED FOR ' + label + ' (DEMO: 4050)';
+      }
+      if (pinErrorEl) {
+        pinErrorEl.classList.add('hidden');
+        pinErrorEl.textContent = '';
+      }
+      if (pinGuardEl) {
+        pinGuardEl.classList.remove('hidden');
+      }
+      if (pinInputEl) {
+        pinInputEl.value = '';
+        pinInputEl.focus();
+      }
+    }
+
+    function verifyPinAndApply() {
+      var entered = pinInputEl ? pinInputEl.value.trim() : '';
+      if (entered === MANAGER_PIN) {
+        state.pinVerified = true;
+        if (state.pendingDiscount) {
+          state.discountKey = state.pendingDiscount;
+        }
+        closePinGuard();
+        showBanner('Manager PIN 4050 verified. Discount authorized for this ticket.', 'PIN LOGGED', 'safe');
+        renderAll();
+      } else {
+        if (pinErrorEl) {
+          pinErrorEl.textContent = 'Invalid PIN. Enter 4050 to authorize >5% discount.';
+          pinErrorEl.classList.remove('hidden');
+        }
+        if (pinInputEl) pinInputEl.focus();
+      }
+    }
+
     function getTotals() {
       var subtotal = state.cart.reduce(function (sum, item) {
         return sum + item.priceUsd * item.qty;
@@ -369,13 +512,13 @@
       var discountLabel = '0% applied';
       if (state.discountKey === 'pct5') {
         discountUsd = subtotal * 0.05;
-        discountLabel = '5% staff · PIN logged';
+        discountLabel = '5% staff · Counter cap';
       } else if (state.discountKey === 'pct10') {
         discountUsd = subtotal * 0.10;
-        discountLabel = '10% VIP · PIN logged';
+        discountLabel = '10% VIP · PIN 4050 verified';
       } else if (state.discountKey === 'usd1') {
         discountUsd = Math.min(subtotal, 1.0);
-        discountLabel = '-$1.00 promo · PIN logged';
+        discountLabel = '-$1.00 promo · PIN 4050 verified';
       }
 
       var netTotal = Math.max(0, subtotal - discountUsd);
@@ -431,6 +574,8 @@
       });
       state.cart = [];
       state.discountKey = 'none';
+      state.pinVerified = false;
+      closePinGuard();
       state.payMode = 'cash';
       state.tenderPreset = 'exact';
       state.tenderedUsd = 0;
@@ -448,7 +593,6 @@
         },
       ];
 
-      // Pre-load 2 realistic items so the register starts populated
       addSkuToCart('SKU-101');
       addSkuToCart('SKU-103');
       hideBanner();
@@ -531,6 +675,8 @@
       });
       state.cart = [];
       state.discountKey = 'none';
+      state.pinVerified = false;
+      closePinGuard();
       state.tenderPreset = 'exact';
       state.tenderedUsd = 0;
       state.tenderedKhr = 0;
@@ -613,6 +759,8 @@
       state.receiptSeq += 1;
       state.cart = [];
       state.discountKey = 'none';
+      state.pinVerified = false;
+      closePinGuard();
       state.tenderPreset = 'exact';
       state.tenderedUsd = 0;
       state.tenderedKhr = 0;
@@ -631,6 +779,7 @@
         );
       }
       renderAll();
+      triggerSlideAnimation(thermalReceiptEl);
     }
 
     function renderSkuGrid() {
@@ -1032,11 +1181,51 @@
 
     discountBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-discount');
         state.committedReceipt = null;
-        state.discountKey = btn.getAttribute('data-discount');
+        if ((key === 'pct10' || key === 'usd1') && !state.pinVerified) {
+          openPinGuard(key);
+          return;
+        }
+        closePinGuard();
+        state.discountKey = key;
         renderAll();
       });
     });
+
+    if (pinAutofillBtn) {
+      pinAutofillBtn.addEventListener('click', function () {
+        if (pinInputEl) {
+          pinInputEl.value = MANAGER_PIN;
+          pinInputEl.focus();
+        }
+        if (pinErrorEl) {
+          pinErrorEl.classList.add('hidden');
+          pinErrorEl.textContent = '';
+        }
+      });
+    }
+
+    if (pinVerifyBtn) {
+      pinVerifyBtn.addEventListener('click', verifyPinAndApply);
+    }
+
+    if (pinInputEl) {
+      pinInputEl.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          verifyPinAndApply();
+        } else if (event.key === 'Escape') {
+          closePinGuard();
+        }
+      });
+    }
+
+    if (pinCancelBtn) {
+      pinCancelBtn.addEventListener('click', function () {
+        closePinGuard();
+      });
+    }
 
     payTabs.forEach(function (tab, index) {
       tab.addEventListener('click', function () {
@@ -1134,14 +1323,160 @@
     renderAll();
   }
 
-  // 5. 4-Field Consultation Form Validation & Prefilled Telegram Link
+  // 6. Why-Us: Interactive "6 PM Rush-Hour Stress Test" 2-Pane Diagnostic Console
+  function initStressTestConsole() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-stress-scenario]'));
+    if (!tabs.length) return;
+
+    var panel = document.getElementById('stress-console-panel');
+    var kickerEl = document.getElementById('stress-output-kicker');
+    var titleEl = document.getElementById('stress-output-title');
+    var badgeEl = document.getElementById('stress-output-badge');
+    var logEl = document.getElementById('stress-output-log');
+    var guaranteeEl = document.getElementById('stress-output-guarantee');
+    var metricEl = document.getElementById('stress-output-metric');
+
+    var SCENARIOS = {
+      router: {
+        tabId: 'stress-tab-router',
+        kicker: 'DIAGNOSTIC TRACE · 18:12 ICT · REGISTER TTP-01',
+        title: 'Local Encrypted Queue Failover',
+        badge: 'ZERO LOST SALES',
+        badgeClass: 'rounded-full bg-safe px-3 py-1 font-mono text-xs font-medium text-white',
+        guarantee:
+          '80mm thermal receipts keep printing locally and encrypted tickets auto-sync within 3 seconds of router recovery.',
+        metric: '< 15 ms failover',
+        lines: [
+          { tag: 'TRIGGER', text: 'ISP fiber drop detected during 6-customer queue.' },
+          { tag: 'COUNTER', text: 'Register switched to local SQLite encrypted queue; 2D barcode HID stayed armed.' },
+          { tag: 'RECEIPT', text: 'Printed #OFF-1043 & kicked RJ11 cash drawer with 4,050 ៛ split change.' },
+          { tag: 'RECOVERY', text: '18:15 ICT link restored -> 4 queued receipts flushed & stock reconciled.' },
+        ],
+      },
+      void: {
+        tabId: 'stress-tab-void',
+        kicker: 'DIAGNOSTIC TRACE · 18:29 ICT · REGISTER TTP-02',
+        title: 'Manager PIN Void & Discount Guard',
+        badge: 'SHRINKAGE BLOCKED',
+        badgeClass: 'rounded-full bg-signal-fill px-3 py-1 font-mono text-xs font-medium text-white',
+        guarantee:
+          'Every line-item void and discount above 5% demands a 4-digit Manager PIN and pushes a zero-deletion alert.',
+        metric: '100% void trace',
+        lines: [
+          { tag: 'TRIGGER', text: 'Cashier attempted line deletion + 15% manual discount on #RCP-1048.' },
+          { tag: 'GUARD', text: 'Terminal blocked checkout and popped 4-digit Manager PIN modal.' },
+          { tag: 'AUDIT', text: 'Unverified attempt #402 recorded with cashier ID, SKU, and timestamp.' },
+          { tag: 'TELEGRAM', text: 'Owner digest flagged shift #02 PIN challenge at 18:29:14 ICT.' },
+        ],
+      },
+      drift: {
+        tabId: 'stress-tab-drift',
+        kicker: 'DIAGNOSTIC TRACE · 21:05 ICT · SHIFT CLOSE',
+        title: 'Blind Count & Bakong KHQR Reconciliation',
+        badge: 'DRAWER AUDITED',
+        badgeClass: 'rounded-full bg-electric px-3 py-1 font-mono text-xs font-medium text-white',
+        guarantee:
+          'Cashiers count USD bills and Riel notes blind before seeing expected totals, isolating KHQR vs cash variance.',
+        metric: '< 10 s closeout',
+        lines: [
+          { tag: 'TRIGGER', text: 'Cashier entered $312.00 + 240,000 ៛ without seeing register ledger.' },
+          { tag: 'CHECK', text: 'Bakong KHQR ($184.50) matched bank webhooks automatically.' },
+          { tag: 'VARIANCE', text: 'Cash drawer flagged -18,500 ៛ (-$4.57 @ 4,050 ៛) on shift #02 close.' },
+          { tag: 'OWNER', text: 'Signed PDF + Telegram closeout dispatched to owner at 21:05:42 ICT.' },
+        ],
+      },
+    };
+
+    function renderScenario(key) {
+      var data = SCENARIOS[key] || SCENARIOS.router;
+      tabs.forEach(function (tab) {
+        var active = tab.getAttribute('data-stress-scenario') === key;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.classList.toggle('border-electric', active);
+        tab.classList.toggle('bg-white/10', active);
+        tab.classList.toggle('border-white/15', !active);
+        tab.classList.toggle('bg-white/[0.04]', !active);
+      });
+
+      if (panel) panel.setAttribute('aria-labelledby', data.tabId);
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) {
+        badgeEl.className = data.badgeClass;
+        badgeEl.textContent = data.badge;
+      }
+      if (guaranteeEl) guaranteeEl.textContent = data.guarantee;
+      if (metricEl) metricEl.textContent = data.metric;
+
+      if (logEl) {
+        logEl.textContent = '';
+        data.lines.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'rounded-tile border border-white/15 bg-white/[0.04] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3';
+          var tag = document.createElement('span');
+          tag.className = 'text-electric-soft font-medium shrink-0 w-24';
+          tag.textContent = '[' + item.tag + ']';
+          var txt = document.createElement('span');
+          txt.className = 'text-white/90';
+          txt.textContent = item.text;
+          row.appendChild(tag);
+          row.appendChild(txt);
+          logEl.appendChild(row);
+        });
+      }
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () {
+        renderScenario(tab.getAttribute('data-stress-scenario'));
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (next !== null) {
+          event.preventDefault();
+          tabs[next].focus();
+          renderScenario(tabs[next].getAttribute('data-stress-scenario'));
+        }
+      });
+    });
+
+    renderScenario('router');
+  }
+
+  // 7. Contact: Counter Setup Quick-Chips + 4-Field Consultation Form + Prefilled Telegram Link
   function initConsultationForm() {
     var form = document.getElementById('consultation-form');
     var confirmation = document.getElementById('form-confirmation');
     var summaryBox = document.getElementById('form-summary-box');
     var telegramPrefillLink = document.getElementById('telegram-prefill-link');
     var resetBtn = document.getElementById('form-reset-btn');
+    var setupChips = Array.prototype.slice.call(document.querySelectorAll('[data-setup-chip]'));
     if (!form || !confirmation) return;
+
+    var selectedChips = [];
+
+    setupChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var label = chip.getAttribute('data-setup-chip');
+        var idx = selectedChips.indexOf(label);
+        var active = idx === -1;
+        if (active) {
+          selectedChips.push(label);
+        } else {
+          selectedChips.splice(idx, 1);
+        }
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        chip.classList.toggle('bg-ink', active);
+        chip.classList.toggle('text-white', active);
+        chip.classList.toggle('border-ink', active);
+        chip.classList.toggle('bg-stone', !active);
+        chip.classList.toggle('text-ink', !active);
+        chip.classList.toggle('border-rule', !active);
+        chip.classList.toggle('hover:bg-panel', !active);
+      });
+    });
 
     var fields = [
       {
@@ -1222,11 +1557,14 @@
         return;
       }
 
+      var setupText = selectedChips.length ? selectedChips.join(', ') : 'Standard counter walkthrough';
+
       if (summaryBox) {
         summaryBox.textContent = '';
         [
           ['Business', values.businessName],
           ['Type & Branches', values.branchScope],
+          ['Counter Setup', setupText],
           ['Workflow Focus', values.primaryPain],
           ['Reply Contact', values.contactChannel],
         ].forEach(function (pair) {
@@ -1238,9 +1576,10 @@
 
       if (telegramPrefillLink) {
         var message = [
-          'BayonSolution Consultation Request',
+          'BayonSolution Counter Demo Request',
           'Business: ' + values.businessName,
           'Scope: ' + values.branchScope,
+          'Counter Setup: ' + setupText,
           'Workflow: ' + values.primaryPain,
           'Contact: ' + values.contactChannel,
         ].join('\n');
@@ -1265,8 +1604,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     applyBayonConfig();
     initMobileNav();
-    initHeroVerticalTabs();
+    initHeroCounterRig();
+    initEnforcedRuleTests();
     initPosSimulator();
+    initStressTestConsole();
     initConsultationForm();
   });
 })();

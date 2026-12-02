@@ -33,6 +33,10 @@
     letter-spacing: -0.03em;
   }
 
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+
   :focus-visible {
     outline: 2px solid #0C0A08;
     outline-offset: 2px;

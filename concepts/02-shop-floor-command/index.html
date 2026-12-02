@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BayonSolution | Counter POS, Loan Ledger &amp; Multi-Branch ERP for Cambodia</title>
-  <meta name="description" content="Custom Point of Sale, Loan and Pawn Management, and multi-branch ERP software built in Phnom Penh with 4,050 KHR dual-currency checkout and offline queue continuity." />
+  <title>BayonSolution | Shop-Floor POS, Loan Ledger &amp; Branch Control for Cambodia</title>
+  <meta name="description" content="Ring up mixed USD and Riel at 4,050 KHR, lock voids behind a Manager PIN, verify Bakong KHQR, and keep ringing sales offline in Phnom Penh." />
   <meta name="page-type" content="software" />
   <meta name="site-kind" content="software" />
   <meta property="og:site_name" content="BayonSolution" />
   <meta property="og:title" content="BayonSolution — Shop-Floor Operational Command" />
-  <meta property="og:description" content="Fast counter checkout, offline encrypted queuing, dual-currency USD/KHR drawers, and custom loan ledgers for Cambodian SMEs." />
+  <meta property="og:description" content="Fast 80mm thermal checkout, PIN-locked voids, Bakong KHQR matching, and offline encrypted queuing for Cambodian retail, pharmacy, and pawn counters." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23141312'/%3E%3Crect x='6' y='6' width='7' height='7' rx='2' fill='%23FFFFFF'/%3E%3Crect x='15' y='6' width='7' height='7' rx='2' fill='%23006AFF'/%3E%3Crect x='6' y='15' width='7' height='7' rx='2' fill='%23FFFFFF'/%3E%3Crect x='15' y='15' width='7' height='7' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,49 +29,52 @@
     Skip to main content
   </a>
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation: Shop-Floor Utility Header -->
   <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-sm border-b border-rule">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#hero" class="inline-flex items-center gap-2.5 min-h-[44px] text-ink font-display font-bold text-lg tracking-tight">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
-          <rect x="6" y="6" width="7" height="7" rx="2" fill="#FFFFFF" />
-          <rect x="15" y="6" width="7" height="7" rx="2" fill="#006AFF" />
-          <rect x="6" y="15" width="7" height="7" rx="2" fill="#FFFFFF" />
-          <rect x="15" y="15" width="7" height="7" rx="2" fill="#FFFFFF" />
-        </svg>
-        <span class="brand-wordmark">BayonSolution</span>
-      </a>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="#hero" class="inline-flex items-center gap-2 min-h-[44px] text-ink font-display font-bold text-base sm:text-lg tracking-tight shrink-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
+            <rect x="6" y="6" width="7" height="7" rx="2" fill="#FFFFFF" />
+            <rect x="15" y="6" width="7" height="7" rx="2" fill="#006AFF" />
+            <rect x="6" y="15" width="7" height="7" rx="2" fill="#FFFFFF" />
+            <rect x="15" y="15" width="7" height="7" rx="2" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-wordmark">BayonSolution</span>
+        </a>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-stone border border-rule px-2.5 py-1 font-mono text-[11px] font-medium text-ink-secondary whitespace-nowrap shrink-0">
+          <span class="w-2 h-2 rounded-full bg-safe shrink-0" aria-hidden="true"></span>
+          <span>TTP Hardware Lab</span>
+        </span>
+      </div>
 
       <nav class="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
-        <a href="#solutions" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">Solutions</a>
-        <a href="#previews" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">POS Simulator</a>
-        <a href="#process" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">Process</a>
-        <a href="#why-us" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">Continuity</a>
-        <a href="#about" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">About</a>
-        <a href="#contact" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2">Contact</a>
+        <a href="#solutions" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2 whitespace-nowrap">Counter Rules</a>
+        <a href="#previews" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2 whitespace-nowrap">Touch POS</a>
+        <a href="#process" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2 whitespace-nowrap">Hardware &amp; Launch</a>
+        <a href="#contact" class="text-sm font-medium text-ink-secondary hover:text-ink transition-colors py-2 whitespace-nowrap">Book Demo</a>
       </nav>
 
-      <div class="hidden lg:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
         <a
-          href="tel:+85512888999"
-          data-bayon-phone-link
-          class="inline-flex items-center min-h-[44px] px-3 font-mono text-sm font-medium text-ink-secondary hover:text-ink tabular-nums transition-colors"
+          href="#previews"
+          class="inline-flex items-center justify-center min-h-[44px] rounded-full border border-rule bg-stone hover:bg-panel active:translate-y-px px-4 py-2 text-sm font-medium text-ink transition-colors whitespace-nowrap"
         >
-          <span data-bayon-phone>+855 12 888 999</span>
+          Try Live POS
         </a>
         <a
           href="#contact"
-          class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-electric hover:bg-electric-hover active:translate-y-px px-5 py-2.5 text-sm font-medium text-white transition-colors"
+          class="inline-flex items-center justify-center min-h-[44px] rounded-full bg-electric hover:bg-electric-hover active:translate-y-px px-5 py-2 text-sm font-medium text-white transition-colors whitespace-nowrap"
         >
-          Book Walkthrough
+          Book Counter Demo
         </a>
       </div>
 
       <button
         id="mobile-menu-btn"
         type="button"
-        class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-tile border border-rule bg-stone text-ink hover:bg-panel transition-colors"
+        class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] shrink-0 rounded-tile border border-rule bg-stone text-ink hover:bg-panel transition-colors"
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Open navigation menu"
@@ -88,48 +91,52 @@
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden border-t border-rule bg-canvas px-4 py-4">
       <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
-        <a href="#solutions" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Solutions</a>
-        <a href="#previews" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">POS Simulator</a>
-        <a href="#process" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Process</a>
-        <a href="#why-us" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Continuity</a>
-        <a href="#about" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">About</a>
-        <a href="#contact" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Contact</a>
+        <a href="#solutions" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Counter Rules</a>
+        <a href="#previews" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Touch POS</a>
+        <a href="#process" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Hardware &amp; Launch</a>
+        <a href="#contact" class="mobile-nav-link min-h-[44px] flex items-center px-3 rounded-tile text-base font-medium text-ink hover:bg-stone">Book Demo</a>
       </nav>
       <div class="mt-4 pt-4 border-t border-rule flex flex-col gap-2.5">
         <a
-          href="tel:+85512888999"
-          data-bayon-phone-link
-          class="min-h-[44px] inline-flex items-center justify-center rounded-full border border-rule bg-stone px-5 py-2.5 font-mono text-sm font-medium text-ink tabular-nums"
+          href="#previews"
+          class="mobile-nav-link min-h-[44px] inline-flex items-center justify-center rounded-full border border-rule bg-stone hover:bg-panel px-5 py-2.5 text-sm font-medium text-ink"
         >
-          Call <span class="ml-1.5" data-bayon-phone>+855 12 888 999</span>
+          Try Live POS
         </a>
         <a
           href="#contact"
           class="mobile-nav-link min-h-[44px] inline-flex items-center justify-center rounded-full bg-electric hover:bg-electric-hover px-5 py-2.5 text-sm font-medium text-white"
         >
-          Book Walkthrough
+          Book Counter Demo
+        </a>
+        <a
+          href="tel:+85512888999"
+          data-bayon-phone-link
+          class="min-h-[44px] inline-flex items-center justify-center rounded-full border border-rule bg-canvas px-5 py-2.5 font-mono text-sm font-medium text-ink tabular-nums"
+        >
+          Call <span class="ml-1.5" data-bayon-phone>+855 12 888 999</span>
         </a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 1. HERO -->
-    <section id="hero" class="bg-canvas border-b border-rule hero-enter">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <!-- Left: Headline, Industry Selector, Operational Promise, CTAs -->
-          <div class="lg:col-span-7 flex flex-col gap-6">
-            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.06] text-ink">
-              Counter POS, loan ledgers, and branch stock built for Cambodian shop floors.
+    <!-- 1. HERO: Warm Counter Stone Band + Matte-Black Hardware Rig + Live 80mm Serrated Thermal Slot -->
+    <section id="hero" class="bg-stone border-b border-rule hero-enter">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left: Persuasive H1, Vertical Selector Pills, Hook Panel, Dual Pill CTAs -->
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.06] text-ink">
+              Ring up mixed USD &amp; Riel in 4 seconds. Lock every void behind your PIN.
             </h1>
 
-            <div class="flex flex-col gap-3">
-              <p class="text-sm font-medium text-ink-secondary">Select your counter workflow:</p>
+            <div class="flex flex-col gap-2.5">
+              <p class="text-sm font-medium text-ink-secondary">Select your shop-floor counter:</p>
               <div
                 role="tablist"
                 aria-label="Shop floor industry vertical"
-                class="inline-flex flex-wrap gap-2 p-1.5 rounded-frame bg-stone border border-rule w-full sm:w-auto"
+                class="inline-flex flex-wrap gap-2 p-1.5 rounded-frame bg-canvas border border-rule w-full sm:w-auto"
               >
                 <button
                   type="button"
@@ -164,12 +171,12 @@
               </div>
             </div>
 
-            <div id="hero-promise-panel" class="rounded-frame bg-stone border border-rule p-5 max-w-2xl" role="tabpanel" aria-labelledby="tab-retail">
+            <div id="hero-promise-panel" class="rounded-frame bg-canvas border border-rule p-5 max-w-2xl" role="tabpanel" aria-labelledby="tab-retail">
               <p id="hero-pain-headline" class="font-display font-semibold text-xl text-ink mb-2">
                 Stop blind drawer variances and queue slowdowns during rush hour.
               </p>
               <p id="hero-pain-promise" class="text-base text-ink-secondary leading-relaxed">
-                Scan barcodes, take split USD and Khmer Riel at 1 USD = 4,050 ៛, verify KHQR payments, and keep ringing sales locally when shop Wi-Fi drops.
+                Scan barcodes, take split USD and Khmer Riel at 1 USD = 4,050 ៛, verify Bakong KHQR payments, and keep printing receipts locally when shop Wi-Fi drops.
               </p>
             </div>
 
@@ -179,14 +186,14 @@
                 href="#contact"
                 class="min-h-[48px] inline-flex items-center justify-center rounded-full bg-electric hover:bg-electric-hover active:translate-y-px px-7 py-3 text-base font-medium text-white transition-colors"
               >
-                Book System Walkthrough
+                Book Counter Demo
               </a>
               <a
                 href="https://t.me/BayonSolution"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-bayon-telegram-link
-                class="min-h-[48px] inline-flex items-center justify-center rounded-full border border-rule bg-stone hover:bg-panel active:translate-y-px px-7 py-3 text-base font-medium text-ink transition-colors"
+                class="min-h-[48px] inline-flex items-center justify-center rounded-full border border-rule bg-canvas hover:bg-panel active:translate-y-px px-7 py-3 text-base font-medium text-ink transition-colors"
               >
                 Message on Telegram
               </a>
@@ -204,48 +211,134 @@
             </div>
           </div>
 
-          <!-- Right: Live Shop-Floor Counter Command Preview -->
-          <div class="lg:col-span-5">
-            <div data-ui="hero-preview" class="rounded-frame bg-hardware p-3 sm:p-4 border border-rule">
-              <div class="rounded-[14px] bg-canvas border border-rule overflow-hidden">
-                <div class="px-4 py-3 bg-stone border-b border-rule flex items-center justify-between gap-2">
-                  <div>
-                    <p id="hero-terminal-branch" class="font-display font-semibold text-sm text-ink">TTP Flagship Counter · Register 01</p>
-                    <p id="hero-terminal-sub" class="font-mono text-xs text-ink-secondary tabular-nums">Shift #02 · Dual-Currency Drawer</p>
-                  </div>
-                  <span id="hero-terminal-badge" class="inline-flex items-center gap-1.5 rounded-full bg-electric-soft px-3 py-1 font-mono text-xs font-medium text-electric-ink tabular-nums">
-                    LIVE SYNC
+          <!-- Right: Matte-Black Hardware Counter Rig (#161514) + 1-Tap Quick-Ring + Live Serrated 80mm Thermal Receipt Slot -->
+          <div class="lg:col-span-6">
+            <div data-ui="hero-preview" class="rounded-frame bg-hardware p-4 sm:p-5 border border-ink text-white">
+              <!-- Rig Top Bezel -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/15">
+                <div>
+                  <p id="hero-terminal-branch" class="font-display font-semibold text-sm text-white">
+                    TTP Flagship Counter · Register 01
+                  </p>
+                  <p id="hero-terminal-sub" class="font-mono text-xs text-white/75 tabular-nums">
+                    Shift #02 · Dual-Currency Drawer
+                  </p>
+                </div>
+
+                <!-- Animated Bakong KHQR Verified Pulse -->
+                <button
+                  id="hero-khqr-pulse-btn"
+                  type="button"
+                  class="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors"
+                >
+                  <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                    <span class="khqr-pulse-ring absolute inline-flex h-full w-full rounded-full bg-safe"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-safe border border-white/80"></span>
+                  </span>
+                  <span id="hero-khqr-label">Bakong KHQR Verified</span>
+                </button>
+              </div>
+
+              <!-- 1-Tap Quick-Ring Counter Keys -->
+              <div class="mb-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-white/70">
+                    1-Tap Quick-Ring Counter Keys
+                  </span>
+                  <span id="hero-terminal-badge" class="font-mono text-[11px] text-white bg-electric px-2.5 py-0.5 rounded-full">
+                    4S CHECKOUT
                   </span>
                 </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-quick-ring="milk"
+                    aria-pressed="true"
+                    class="min-h-[48px] rounded-tile border border-electric bg-electric/25 px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-xs text-white">Angkor Milk $2.40</span>
+                    <span class="block font-mono text-[11px] text-white/80 tabular-nums">9,700 ៛ · Cash Split</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-quick-ring="amox"
+                    aria-pressed="false"
+                    class="min-h-[48px] rounded-tile border border-white/15 bg-white/[0.06] hover:bg-white/10 px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-xs text-white">Amoxicillin Strip</span>
+                    <span class="block font-mono text-[11px] text-white/80 tabular-nums">$1.60 · Batch FEFO</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-quick-ring="pawn"
+                    aria-pressed="false"
+                    class="min-h-[48px] rounded-tile border border-white/15 bg-white/[0.06] hover:bg-white/10 px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-xs text-white">Pawn Ticket #PK-804</span>
+                    <span class="block font-mono text-[11px] text-white/80 tabular-nums">$9.00 · Interest Due</span>
+                  </button>
+                </div>
+              </div>
 
-                <div id="hero-terminal-metrics" class="divide-y divide-rule">
-                  <div class="p-4 flex items-center justify-between gap-4">
-                    <div>
-                      <p class="text-sm font-medium text-ink">Mixed-Tender Checkout</p>
-                      <p class="text-xs text-ink-secondary">Accept USD + KHR bills, give Riel change</p>
-                    </div>
-                    <span class="font-mono text-sm font-medium text-ink tabular-nums">4,050 ៛</span>
-                  </div>
-                  <div class="p-4 flex items-center justify-between gap-4">
-                    <div>
-                      <p class="text-sm font-medium text-ink">Void &amp; Discount Control</p>
-                      <p class="text-xs text-ink-secondary">Manager PIN required above 5%</p>
-                    </div>
-                    <span class="font-mono text-xs font-medium text-signal-ink bg-stone border border-rule px-2.5 py-1 rounded-full">PIN LOCKED</span>
-                  </div>
-                  <div class="p-4 flex items-center justify-between gap-4">
-                    <div>
-                      <p class="text-sm font-medium text-ink">Wi-Fi Drop Protection</p>
-                      <p class="text-xs text-ink-secondary">Local encrypted receipt queue</p>
-                    </div>
-                    <span class="font-mono text-xs font-medium text-safe bg-stone border border-rule px-2.5 py-1 rounded-full">AUTO SYNC</span>
-                  </div>
+              <!-- Recessed 80mm Printer Slot & Live Serrated Thermal Receipt -->
+              <div class="rounded-[14px] bg-black/55 border border-white/15 p-3">
+                <div class="h-2.5 rounded-full bg-black border border-white/15 mb-2 flex items-center justify-center">
+                  <span class="w-24 h-0.5 rounded-full bg-white/30"></span>
                 </div>
 
-                <div class="px-4 py-3 bg-stone border-t border-rule flex items-center justify-between gap-2 text-xs text-ink-secondary">
-                  <span id="hero-terminal-audit" class="font-mono tabular-nums">Zero-deletion audit active · Daily Telegram summary</span>
-                  <a href="#previews" class="font-medium text-electric-ink hover:underline underline-offset-4 shrink-0">Try Live POS</a>
+                <div
+                  id="hero-thermal-receipt"
+                  class="bg-canvas text-ink rounded-t-tile px-4 pt-3.5 pb-6 font-mono text-xs tabular-nums thermal-edge-bottom-hardware"
+                  aria-live="polite"
+                >
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-rule">
+                    <span class="font-medium text-ink">80MM THERMAL · #RCP-4051</span>
+                    <span id="hero-void-badge" class="rounded-full bg-signal-fill text-white px-2.5 py-0.5 text-[10px] font-medium">
+                      PIN-LOCKED VOID
+                    </span>
+                  </div>
+
+                  <div id="hero-receipt-lines" class="py-2 border-b border-dashed border-rule space-y-1">
+                    <div class="flex items-baseline justify-between gap-2 text-ink">
+                      <span>1x Angkor Milk 1L</span>
+                      <span>$2.40</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-ink">
+                      <span>1x Amoxicillin Strip</span>
+                      <span>$1.60</span>
+                    </div>
+                  </div>
+
+                  <div class="py-2 space-y-1">
+                    <div class="flex items-baseline justify-between gap-2 font-medium text-ink">
+                      <span>TOTAL (USD / KHR)</span>
+                      <span id="hero-receipt-total">$4.00 · 16,200 ៛</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-ink-secondary">
+                      <span>Tendered</span>
+                      <span id="hero-receipt-tendered">$5.00 USD</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 font-medium text-safe">
+                      <span>Split Change Due</span>
+                      <span id="hero-receipt-change">4,050 ៛ ($1.00)</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 border-t border-dashed border-rule flex items-center justify-between gap-2 text-[11px] text-ink-secondary">
+                    <span id="hero-receipt-status">BAKONG KHQR MATCHED · SYNCED</span>
+                    <span>1 USD = 4,050 ៛</span>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Rig Footer Bar -->
+              <div class="pt-3.5 mt-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-white/80">
+                <span id="hero-terminal-audit" class="font-mono tabular-nums">
+                  Zero-deletion void log · Daily Telegram summary
+                </span>
+                <a href="#previews" class="font-medium text-white underline underline-offset-4 hover:text-electric-soft shrink-0">
+                  Open Full Touch POS →
+                </a>
               </div>
             </div>
           </div>
@@ -253,23 +346,23 @@
       </div>
     </section>
 
-    <!-- 2. SOLUTIONS (Problem-Solution Comparison Blocks) -->
-    <section id="solutions" class="bg-stone border-b border-rule">
+    <!-- 2. SOLUTIONS: Interactive "Test the Enforced Rule" Cards -->
+    <section id="solutions" class="bg-canvas border-b border-rule">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="max-w-2xl mb-10">
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mb-3">
             Shop-floor problems replaced with enforced counter rules
           </h2>
           <p class="text-base text-ink-secondary leading-relaxed">
-            Spreadsheets and chat screenshots fail when two cashiers run a busy branch. Every rule below is built into your counter terminals and back-office ledger.
+            Spreadsheets and chat screenshots fail when two cashiers run a busy branch. Test each counter guard below to see what happens at the terminal.
           </p>
         </div>
 
         <div class="flex flex-col gap-5">
-          <!-- Block 1 -->
-          <article class="rounded-frame bg-canvas border border-rule overflow-hidden">
+          <!-- Rule Card 1 -->
+          <article class="rounded-frame bg-stone border border-rule overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-              <div class="lg:col-span-4 p-6 bg-panel/40 flex flex-col justify-between gap-4">
+              <div class="lg:col-span-4 p-6 bg-panel/50 flex flex-col justify-between gap-4">
                 <div>
                   <span class="inline-block font-mono text-xs font-medium text-electric-ink bg-electric-soft px-3 py-1 rounded-full mb-3">
                     01 · POINT OF SALE
@@ -278,29 +371,47 @@
                     Counter Checkout &amp; Theft Control
                   </h3>
                 </div>
-                <p class="font-mono text-xs text-ink-secondary tabular-nums">
-                  Blind shift close · Tamper-evident void log
-                </p>
+                <div class="flex flex-col gap-2.5">
+                  <p class="font-mono text-xs text-ink-secondary tabular-nums">
+                    Blind shift close · Tamper-evident void log
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="discount"
+                    aria-expanded="false"
+                    class="min-h-[44px] self-start rounded-full bg-ink hover:bg-hardware text-white px-4 py-2 text-xs font-mono font-medium transition-colors"
+                  >
+                    Try 15% Discount
+                  </button>
+                </div>
               </div>
-              <div class="lg:col-span-4 p-6">
+              <div class="lg:col-span-4 p-6 bg-canvas">
                 <p class="font-mono text-xs font-medium text-signal-ink mb-2">BEFORE: EXCEL &amp; PAPER LEAKAGE</p>
                 <p class="text-base text-ink-secondary leading-relaxed">
                   Cashiers delete line items or give unapproved discounts before closing, while mixed USD and Riel change calculations slow down queues.
                 </p>
               </div>
-              <div class="lg:col-span-4 p-6">
-                <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
-                <p class="text-base text-ink leading-relaxed">
-                  Voids and custom discounts lock behind a manager PIN, split USD/KHR change computes automatically at 4,050 ៛, and cashiers submit blind drawer counts before logging off.
-                </p>
+              <div class="lg:col-span-4 p-6 bg-canvas flex flex-col justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-base text-ink leading-relaxed">
+                    Voids and custom discounts lock behind a manager PIN, split USD/KHR change computes automatically at 4,050 ៛, and cashiers submit blind drawer counts before logging off.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-discount"
+                  class="hidden rounded-tile border border-signal-fill bg-stone px-3.5 py-2.5 font-mono text-xs text-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
               </div>
             </div>
           </article>
 
-          <!-- Block 2 -->
-          <article class="rounded-frame bg-canvas border border-rule overflow-hidden">
+          <!-- Rule Card 2 -->
+          <article class="rounded-frame bg-stone border border-rule overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-              <div class="lg:col-span-4 p-6 bg-panel/40 flex flex-col justify-between gap-4">
+              <div class="lg:col-span-4 p-6 bg-panel/50 flex flex-col justify-between gap-4">
                 <div>
                   <span class="inline-block font-mono text-xs font-medium text-electric-ink bg-electric-soft px-3 py-1 rounded-full mb-3">
                     02 · LOAN &amp; PAWN LEDGER
@@ -309,29 +420,47 @@
                     Pawn Collateral &amp; Reminders
                   </h3>
                 </div>
-                <p class="font-mono text-xs text-ink-secondary tabular-nums">
-                  Photo ID log · Automated Telegram &amp; SMS alerts
-                </p>
+                <div class="flex flex-col gap-2.5">
+                  <p class="font-mono text-xs text-ink-secondary tabular-nums">
+                    Photo ID log · Automated Telegram &amp; SMS alerts
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="overdue"
+                    aria-expanded="false"
+                    class="min-h-[44px] self-start rounded-full bg-ink hover:bg-hardware text-white px-4 py-2 text-xs font-mono font-medium transition-colors"
+                  >
+                    Simulate Day +1 Overdue
+                  </button>
+                </div>
               </div>
-              <div class="lg:col-span-4 p-6">
+              <div class="lg:col-span-4 p-6 bg-canvas">
                 <p class="font-mono text-xs font-medium text-signal-ink mb-2">BEFORE: PAPER TICKET BLIND SPOTS</p>
                 <p class="text-base text-ink-secondary leading-relaxed">
                   Handwritten pawn tickets smudge, staff miscalculate daily or monthly interest accruals, and late payments surface weeks after due dates pass.
                 </p>
               </div>
-              <div class="lg:col-span-4 p-6">
-                <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
-                <p class="text-base text-ink leading-relaxed">
-                  Each contract stores item photos, principal, exact flat or reducing-balance schedules, late-fee triggers, and automated Telegram reminders assigned to named collectors.
-                </p>
+              <div class="lg:col-span-4 p-6 bg-canvas flex flex-col justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-base text-ink leading-relaxed">
+                    Each contract stores item photos, principal, exact flat or reducing-balance schedules, late-fee triggers, and automated Telegram reminders assigned to named collectors.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-overdue"
+                  class="hidden rounded-tile border border-electric bg-electric-soft px-3.5 py-2.5 font-mono text-xs text-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
               </div>
             </div>
           </article>
 
-          <!-- Block 3 -->
-          <article class="rounded-frame bg-canvas border border-rule overflow-hidden">
+          <!-- Rule Card 3 -->
+          <article class="rounded-frame bg-stone border border-rule overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-              <div class="lg:col-span-4 p-6 bg-panel/40 flex flex-col justify-between gap-4">
+              <div class="lg:col-span-4 p-6 bg-panel/50 flex flex-col justify-between gap-4">
                 <div>
                   <span class="inline-block font-mono text-xs font-medium text-electric-ink bg-electric-soft px-3 py-1 rounded-full mb-3">
                     03 · MULTI-BRANCH ERP
@@ -340,21 +469,39 @@
                     Stock &amp; Multi-Branch Sync
                   </h3>
                 </div>
-                <p class="font-mono text-xs text-ink-secondary tabular-nums">
-                  Branch P&amp;L in under 10 seconds · Supplier POs
-                </p>
+                <div class="flex flex-col gap-2.5">
+                  <p class="font-mono text-xs text-ink-secondary tabular-nums">
+                    Branch P&amp;L in under 10 seconds · Supplier POs
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="transfer"
+                    aria-expanded="false"
+                    class="min-h-[44px] self-start rounded-full bg-ink hover:bg-hardware text-white px-4 py-2 text-xs font-mono font-medium transition-colors"
+                  >
+                    Transfer 20 Units
+                  </button>
+                </div>
               </div>
-              <div class="lg:col-span-4 p-6">
+              <div class="lg:col-span-4 p-6 bg-canvas">
                 <p class="font-mono text-xs font-medium text-signal-ink mb-2">BEFORE: SILOED BRANCH FILES</p>
                 <p class="text-base text-ink-secondary leading-relaxed">
                   Managers phone the warehouse to guess shelf quantities, while owners wait until the weekend to merge branch Excel sheets and spot shrinkage.
                 </p>
               </div>
-              <div class="lg:col-span-4 p-6">
-                <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
-                <p class="text-base text-ink leading-relaxed">
-                  Warehouse transfers require branch receiving sign-off, supplier purchase orders match incoming boxes, and owners inspect reconciled branch P&amp;L in under 10 seconds.
-                </p>
+              <div class="lg:col-span-4 p-6 bg-canvas flex flex-col justify-between gap-4">
+                <div>
+                  <p class="font-mono text-xs font-medium text-safe mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-base text-ink leading-relaxed">
+                    Warehouse transfers require branch receiving sign-off, supplier purchase orders match incoming boxes, and owners inspect reconciled branch P&amp;L in under 10 seconds.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-transfer"
+                  class="hidden rounded-tile border border-amber bg-stone px-3.5 py-2.5 font-mono text-xs text-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
               </div>
             </div>
           </article>
@@ -362,8 +509,8 @@
       </div>
     </section>
 
-    <!-- 3. PREVIEWS (Signature Interactive Simulator) -->
-    <section id="previews" class="bg-canvas border-b border-rule">
+    <!-- 3. PREVIEWS: Touch-POS Simulator + Hardware Readiness Bar + 4-Digit Manager PIN (4050) Guard -->
+    <section id="previews" class="bg-stone border-b border-rule">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div class="max-w-2xl">
@@ -371,22 +518,22 @@
               Touch-POS register, receipt printer, and offline queue simulator
             </h2>
             <p class="text-base text-ink-secondary leading-relaxed">
-              Tap Phnom Penh store items to deduct live warehouse stock, apply discounts, switch between split USD/KHR cash change and KHQR Scan, or drop Wi-Fi to test encrypted offline queuing.
+              Tap Phnom Penh store items to deduct live warehouse stock, test the 4-digit Manager PIN (4050) discount lock, switch between split USD/KHR cash change and KHQR Scan, or drop Wi-Fi to test encrypted offline queuing.
             </p>
           </div>
           <button
             id="pos-reset-btn"
             type="button"
-            class="min-h-[44px] self-start lg:self-auto inline-flex items-center justify-center rounded-full border border-rule bg-stone hover:bg-panel px-5 py-2.5 text-sm font-medium text-ink transition-colors"
+            class="min-h-[44px] self-start lg:self-auto inline-flex items-center justify-center rounded-full border border-rule bg-canvas hover:bg-panel px-5 py-2.5 text-sm font-medium text-ink transition-colors"
           >
             Reset Simulator Stock
           </button>
         </div>
 
         <!-- Hardware Bezel -->
-        <div data-ui="pos-simulator" class="rounded-frame bg-hardware p-3 sm:p-5 border border-rule">
+        <div data-ui="pos-simulator" class="rounded-frame bg-hardware p-3 sm:p-5 border border-ink">
           <!-- Hardware Top Status Bar -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/15">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-white/15">
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs font-medium text-white tracking-wide">
                 BAYON REGISTER · TTP-01
@@ -422,6 +569,23 @@
                 Sync Queued (<span id="pos-queue-count-btn">0</span>)
               </button>
             </div>
+          </div>
+
+          <!-- (a) Hardware Readiness Bar -->
+          <div class="flex flex-wrap items-center gap-2 py-3 mb-4 border-b border-white/15 font-mono text-xs">
+            <span class="text-white/65 mr-1 uppercase tracking-wider text-[11px]">Hardware Bus:</span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/15 px-3 py-1 text-white">
+              <span class="w-2 h-2 rounded-full bg-safe" aria-hidden="true"></span>
+              Barcode HID: Armed
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/15 px-3 py-1 text-white">
+              <span class="w-2 h-2 rounded-full bg-safe" aria-hidden="true"></span>
+              80mm Thermal: Ready
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full bg-white/[0.07] border border-white/15 px-3 py-1 text-white">
+              <span class="w-2 h-2 rounded-full bg-safe" aria-hidden="true"></span>
+              Cash Drawer Kick: Enabled
+            </span>
           </div>
 
           <!-- Offline/Sync Notification Banner -->
@@ -464,7 +628,7 @@
               </div>
             </div>
 
-            <!-- Right Pane: Active Ticket, Payment Mode Switcher, & Thermal Receipt -->
+            <!-- Right Pane: Active Ticket, PIN-Guarded Discount, Payment Mode Switcher, & Thermal Receipt -->
             <div class="lg:col-span-5 flex flex-col gap-4">
               <div class="rounded-[14px] bg-canvas border border-rule p-4 flex flex-col gap-4">
                 <!-- Ticket Header -->
@@ -491,17 +655,65 @@
                   <!-- Populated by app.js -->
                 </div>
 
-                <!-- Discount Switcher -->
+                <!-- (b) Discount Switcher + Live 4-Digit Manager PIN (4050) Guard -->
                 <div class="pt-3 border-t border-rule">
                   <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-medium text-ink-secondary">Order Discount (Audit Logged)</span>
+                    <span class="text-xs font-medium text-ink-secondary">Order Discount (PIN &gt; 5%)</span>
                     <span id="pos-discount-audit" class="font-mono text-xs text-ink-secondary tabular-nums">0% applied</span>
                   </div>
                   <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="Order discount options">
                     <button type="button" data-discount="none" class="min-h-[44px] rounded-tile border border-rule bg-ink text-white text-xs font-mono font-medium transition-colors">0%</button>
                     <button type="button" data-discount="pct5" class="min-h-[44px] rounded-tile border border-rule bg-stone hover:bg-panel text-ink text-xs font-mono font-medium transition-colors">5%</button>
-                    <button type="button" data-discount="pct10" class="min-h-[44px] rounded-tile border border-rule bg-stone hover:bg-panel text-ink text-xs font-mono font-medium transition-colors">10%</button>
-                    <button type="button" data-discount="usd1" class="min-h-[44px] rounded-tile border border-rule bg-stone hover:bg-panel text-ink text-xs font-mono font-medium transition-colors">-$1.00</button>
+                    <button type="button" data-discount="pct10" class="min-h-[44px] rounded-tile border border-rule bg-stone hover:bg-panel text-ink text-xs font-mono font-medium transition-colors">10% PIN</button>
+                    <button type="button" data-discount="usd1" class="min-h-[44px] rounded-tile border border-rule bg-stone hover:bg-panel text-ink text-xs font-mono font-medium transition-colors">-$1 PIN</button>
+                  </div>
+
+                  <!-- Inline Manager PIN (4050) Prompt -->
+                  <div
+                    id="pos-pin-guard"
+                    class="hidden mt-3 rounded-tile border border-signal-fill bg-stone p-3 flex flex-col gap-2.5"
+                    role="region"
+                    aria-label="Manager PIN authorization"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span id="pos-pin-title" class="font-mono text-xs font-medium text-signal-ink">
+                        MANAGER PIN REQUIRED (4050)
+                      </span>
+                      <button
+                        id="pos-pin-autofill"
+                        type="button"
+                        class="min-h-[36px] px-2.5 rounded-full border border-rule bg-canvas hover:bg-panel font-mono text-[11px] font-medium text-electric-ink transition-colors"
+                      >
+                        Fill 4050
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <label for="pos-pin-input" class="sr-only">Enter 4-digit Manager PIN</label>
+                      <input
+                        id="pos-pin-input"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="4"
+                        autocomplete="off"
+                        placeholder="4-digit PIN"
+                        class="w-full min-h-[44px] rounded-tile border border-rule bg-canvas px-3 py-2 font-mono text-sm text-ink tracking-widest tabular-nums focus:border-electric focus:outline-none"
+                      />
+                      <button
+                        id="pos-pin-verify"
+                        type="button"
+                        class="min-h-[44px] shrink-0 rounded-full bg-electric hover:bg-electric-hover px-4 py-2 text-xs font-medium text-white transition-colors"
+                      >
+                        Verify PIN
+                      </button>
+                      <button
+                        id="pos-pin-cancel"
+                        type="button"
+                        class="min-h-[44px] shrink-0 rounded-full border border-rule bg-canvas hover:bg-panel px-3 py-2 text-xs font-medium text-ink transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <p id="pos-pin-error" class="hidden font-mono text-xs text-signal-ink" role="alert"></p>
                   </div>
                 </div>
 
@@ -589,7 +801,7 @@
                 </button>
               </div>
 
-              <!-- Live Thermal Receipt -->
+              <!-- (c) Live 80mm Thermal Receipt with Slide Animation -->
               <div class="rounded-[14px] bg-stone border border-rule overflow-hidden">
                 <div class="px-4 py-2.5 bg-panel border-b border-rule flex items-center justify-between">
                   <span class="font-mono text-xs font-medium text-ink">THERMAL RECEIPT (80MM)</span>
@@ -597,8 +809,13 @@
                     LIVE DRAFT
                   </span>
                 </div>
-                <div id="pos-thermal-receipt" class="p-4 pb-6 font-mono text-xs text-ink space-y-2 tabular-nums thermal-edge-bottom">
-                  <!-- Populated by app.js -->
+                <div class="p-3 pt-2 bg-stone">
+                  <div
+                    id="pos-thermal-receipt"
+                    class="bg-canvas border-x border-t border-rule rounded-t-tile p-4 pb-6 font-mono text-xs text-ink space-y-2 tabular-nums thermal-edge-bottom"
+                  >
+                    <!-- Populated by app.js -->
+                  </div>
                 </div>
               </div>
             </div>
@@ -607,119 +824,217 @@
       </div>
     </section>
 
-    <!-- 4. PROCESS (4-Step Predictable Workflow) -->
-    <section id="process" class="bg-stone border-b border-rule">
+    <!-- 4. PROCESS: 4-Stage Counter Rollout Timeline + Verified Hardware Strip -->
+    <section id="process" class="bg-canvas border-b border-rule">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="max-w-2xl mb-10">
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mb-3">
-            Four steps from messy spreadsheets to branch launch
+            Four-stage counter rollout from messy spreadsheets to branch launch
           </h2>
           <p class="text-base text-ink-secondary leading-relaxed">
-            Every engagement follows a fixed delivery path so your team knows what happens each week before cashiers touch the new register.
+            Every rollout follows a clear schedule so your staff practice with real scanners, receipt printers, and PIN locks before opening day.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-frame bg-canvas border border-rule p-6 flex flex-col gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-ink text-white font-mono text-sm font-medium tabular-nums">
-              1
-            </span>
-            <h3 class="font-display font-bold text-xl text-ink">Requirement Discussion</h3>
-            <p class="text-base text-ink-secondary leading-relaxed">
-              Review your branch count, cashier permissions, Khmer and English receipt layout, and loan or pricing formulas in Phnom Penh or on Telegram.
-            </p>
-          </div>
+        <!-- 4-Stage Horizontal Counter Rollout Timeline -->
+        <div class="relative">
+          <div class="hidden lg:block absolute top-11 left-12 right-12 h-px bg-rule" aria-hidden="true"></div>
+          <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+            <li class="rounded-frame bg-stone border border-rule p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-full bg-ink text-white font-mono text-xs font-medium px-3 py-1.5 tabular-nums">
+                  DAY 1
+                </span>
+                <span class="font-mono text-xs text-ink-secondary">STAGE 01</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Counter Walk</h3>
+              <p class="text-base text-ink-secondary leading-relaxed">
+                Map your register count, cashier PIN limits, Khmer/English receipt layout, and loan or pricing formulas in Phnom Penh or on Telegram.
+              </p>
+            </li>
 
-          <div class="rounded-frame bg-canvas border border-rule p-6 flex flex-col gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-ink text-white font-mono text-sm font-medium tabular-nums">
-              2
-            </span>
-            <h3 class="font-display font-bold text-xl text-ink">System Design</h3>
-            <p class="text-base text-ink-secondary leading-relaxed">
-              Sign off on interactive counter screens, USD/KHR rounding rules, KHQR matching flows, and Excel data import templates prior to build.
-            </p>
-          </div>
+            <li class="rounded-frame bg-stone border border-rule p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-full bg-ink text-white font-mono text-xs font-medium px-3 py-1.5 tabular-nums">
+                  DAY 4
+                </span>
+                <span class="font-mono text-xs text-ink-secondary">STAGE 02</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">SKU &amp; Receipt Setup</h3>
+              <p class="text-base text-ink-secondary leading-relaxed">
+                Configure 4,050 ៛ rounding rules, Bakong KHQR matching, and clean Excel import for your product catalog or active pawn ledger.
+              </p>
+            </li>
 
-          <div class="rounded-frame bg-canvas border border-rule p-6 flex flex-col gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-ink text-white font-mono text-sm font-medium tabular-nums">
-              3
-            </span>
-            <h3 class="font-display font-bold text-xl text-ink">Build &amp; Test</h3>
-            <p class="text-base text-ink-secondary leading-relaxed">
-              We build your custom modules, migrate existing SKU catalogs or active loan books, and test offline checkout queuing and receipt printers.
-            </p>
-          </div>
+            <li class="rounded-frame bg-stone border border-rule p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-full bg-ink text-white font-mono text-xs font-medium px-3 py-1.5 tabular-nums">
+                  DAY 8
+                </span>
+                <span class="font-mono text-xs text-ink-secondary">STAGE 03</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">Cashier Dry Run</h3>
+              <p class="text-base text-ink-secondary leading-relaxed">
+                Test barcode scanning, offline Wi-Fi drop queuing, drawer kicks, and Manager PIN void prompts with your cashiers before cutover.
+              </p>
+            </li>
 
-          <div class="rounded-frame bg-canvas border border-rule p-6 flex flex-col gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-electric text-white font-mono text-sm font-medium tabular-nums">
-              4
+            <li class="rounded-frame bg-stone border border-electric p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-full bg-electric text-white font-mono text-xs font-medium px-3 py-1.5 tabular-nums">
+                  GO-LIVE
+                </span>
+                <span class="font-mono text-xs text-electric-ink">STAGE 04</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-ink">On-Site Stand-By</h3>
+              <p class="text-base text-ink-secondary leading-relaxed">
+                Engineers install counter hardware at your branch and stand beside cashiers and supervisors through opening-day shift close.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Verified Hardware Strip -->
+        <div class="mt-8 rounded-frame bg-panel/60 border border-rule p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-rule">
+            <h3 class="font-display font-bold text-lg text-ink">
+              Verified Counter Hardware Strip
+            </h3>
+            <span class="font-mono text-xs text-ink-secondary">
+              Pre-tested at our Toul Tom Poung bench
             </span>
-            <h3 class="font-display font-bold text-xl text-ink">Staff Training &amp; Launch</h3>
-            <p class="text-base text-ink-secondary leading-relaxed">
-              Engineers install hardware at your counter and train cashiers, stock clerks, and branch supervisors on site through opening day.
-            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-tile bg-canvas border border-rule p-3.5">
+              <p class="font-display font-semibold text-sm text-ink">Xprinter/Epson 80mm</p>
+              <p class="font-mono text-xs text-ink-secondary mt-1">USB/LAN ESC/POS + RJ11 drawer kick</p>
+            </div>
+            <div class="rounded-tile bg-canvas border border-rule p-3.5">
+              <p class="font-display font-semibold text-sm text-ink">2D Scanners</p>
+              <p class="font-mono text-xs text-ink-secondary mt-1">USB HID instant barcode &amp; QR read</p>
+            </div>
+            <div class="rounded-tile bg-canvas border border-rule p-3.5">
+              <p class="font-display font-semibold text-sm text-ink">Bakong KHQR Stand</p>
+              <p class="font-mono text-xs text-ink-secondary mt-1">ABA, ACLEDA, Wing &amp; Bakong match</p>
+            </div>
+            <div class="rounded-tile bg-canvas border border-rule p-3.5">
+              <p class="font-display font-semibold text-sm text-ink">Windows/Android Touch</p>
+              <p class="font-mono text-xs text-ink-secondary mt-1">15-inch dual counter &amp; tablet rigs</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. WHY CHOOSE US (Dark Hardware Band — Risk Reversal) -->
+    <!-- 5. WHY CHOOSE US: Interactive "6 PM Rush-Hour Stress Test" 2-Pane Console -->
     <section id="why-us" class="bg-hardware text-white border-b border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="max-w-2xl mb-10">
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mb-3">
-            Built to keep counters running when conditions fail
+            6 PM Rush-Hour Stress Test
           </h2>
-          <p class="text-base text-white/75 leading-relaxed">
-            Shop-floor software only earns trust on busy afternoons when routers drop, shifts change, and cashiers need direct answers.
+          <p class="text-base text-white/80 leading-relaxed">
+            Shop-floor software only earns trust when routers drop or staff test your limits during the evening rush. Select a failure scenario to inspect the counter recovery output.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-frame border border-white/15 bg-white/[0.04] p-6 flex flex-col gap-2.5">
-            <span class="inline-block self-start font-mono text-xs font-medium text-white bg-signal-fill px-3 py-1 rounded-full">
-              OFFLINE CONTINUITY
-            </span>
-            <h3 class="font-display font-bold text-xl text-white">Local Encrypted Checkout Queue</h3>
-            <p class="text-base text-white/80 leading-relaxed">
-              When internet drops mid-rush, registers keep scanning barcodes, printing receipts, and queuing encrypted transactions locally until the connection returns.
-            </p>
+        <div data-ui="stress-test-console" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left Pane: 3 Clickable Failure Scenarios -->
+          <div class="lg:col-span-5 flex flex-col gap-3" role="tablist" aria-label="Rush-hour failure scenarios">
+            <button
+              type="button"
+              role="tab"
+              id="stress-tab-router"
+              data-stress-scenario="router"
+              aria-selected="true"
+              class="min-h-[84px] rounded-frame border border-electric bg-white/10 p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-mono text-xs text-electric-soft">SCENARIO 01 · 18:12 ICT</span>
+                <span class="font-mono text-[11px] rounded-full bg-signal-fill text-white px-2.5 py-0.5">LINK LOSS</span>
+              </div>
+              <span class="font-display font-bold text-lg text-white">Router Drops Mid-Queue</span>
+              <span class="text-sm text-white/75">Branch fiber cuts out with 6 customers waiting at checkout.</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="stress-tab-void"
+              data-stress-scenario="void"
+              aria-selected="false"
+              class="min-h-[84px] rounded-frame border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-mono text-xs text-white/70">SCENARIO 02 · 18:29 ICT</span>
+                <span class="font-mono text-[11px] rounded-full bg-white/15 text-white px-2.5 py-0.5">PIN GUARD</span>
+              </div>
+              <span class="font-display font-bold text-lg text-white">Cashier Tries Blind Void</span>
+              <span class="text-sm text-white/75">Staff attempts to delete a scanned item and apply 15% off.</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="stress-tab-drift"
+              data-stress-scenario="drift"
+              aria-selected="false"
+              class="min-h-[84px] rounded-frame border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="font-mono text-xs text-white/70">SCENARIO 03 · 21:05 ICT</span>
+                <span class="font-mono text-[11px] rounded-full bg-white/15 text-white px-2.5 py-0.5">SHIFT CLOSE</span>
+              </div>
+              <span class="font-display font-bold text-lg text-white">Shift Close Drawer Drift</span>
+              <span class="text-sm text-white/75">Physical USD and Riel drawer differs from digital shift ledger.</span>
+            </button>
           </div>
 
-          <div class="rounded-frame border border-white/15 bg-white/[0.04] p-6 flex flex-col gap-2.5">
-            <span class="inline-block self-start font-mono text-xs font-medium text-white bg-safe px-3 py-1 rounded-full">
-              DAILY BACKUPS
-            </span>
-            <h3 class="font-display font-bold text-xl text-white">Automated Encrypted Snapshots</h3>
-            <p class="text-base text-white/80 leading-relaxed">
-              Sales ledgers, stock movements, and loan collateral schedules back up automatically every day with zero-deletion audit trails on voids.
-            </p>
-          </div>
+          <!-- Right Pane: Live Diagnostic Recovery Output -->
+          <div
+            id="stress-console-panel"
+            role="tabpanel"
+            aria-labelledby="stress-tab-router"
+            aria-live="polite"
+            class="lg:col-span-7 rounded-frame border border-white/20 bg-black/50 p-5 sm:p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/15">
+              <div>
+                <p id="stress-output-kicker" class="font-mono text-xs text-white/70 tabular-nums">
+                  DIAGNOSTIC TRACE · REGISTER TTP-01
+                </p>
+                <h3 id="stress-output-title" class="font-display font-bold text-2xl text-white mt-1">
+                  Local Encrypted Queue Failover
+                </h3>
+              </div>
+              <span id="stress-output-badge" class="rounded-full bg-safe px-3 py-1 font-mono text-xs font-medium text-white">
+                ZERO LOST SALES
+              </span>
+            </div>
 
-          <div class="rounded-frame border border-white/15 bg-white/[0.04] p-6 flex flex-col gap-2.5">
-            <span class="inline-block self-start font-mono text-xs font-medium text-white bg-electric px-3 py-1 rounded-full">
-              ON-SITE TRAINING
-            </span>
-            <h3 class="font-display font-bold text-xl text-white">Phnom Penh Counter Walkthroughs</h3>
-            <p class="text-base text-white/80 leading-relaxed">
-              Our team stands beside your cashiers and branch managers at the actual counter to practice shift close, mixed-currency change, and stock receiving.
-            </p>
-          </div>
+            <div id="stress-output-log" class="space-y-2.5 font-mono text-xs tabular-nums">
+              <!-- Populated by app.js -->
+            </div>
 
-          <div class="rounded-frame border border-white/15 bg-white/[0.04] p-6 flex flex-col gap-2.5">
-            <span class="inline-block self-start font-mono text-xs font-medium text-ink bg-white px-3 py-1 rounded-full">
-              LOCAL SUPPORT
-            </span>
-            <h3 class="font-display font-bold text-xl text-white">Direct Telegram &amp; Phone Response</h3>
-            <p class="text-base text-white/80 leading-relaxed">
-              Message @BayonSolution on Telegram or call +855 12 888 999 to reach the engineers maintaining your rules directly from Toul Tom Poung.
-            </p>
+            <div class="rounded-tile border border-white/15 bg-white/[0.05] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-white/70">
+                  Recovery Guarantee
+                </p>
+                <p id="stress-output-guarantee" class="text-sm text-white mt-1">
+                  80mm thermal receipts continue printing locally; encrypted tickets auto-sync within 3 seconds of reconnect.
+                </p>
+              </div>
+              <span id="stress-output-metric" class="font-mono text-sm font-medium text-electric-soft shrink-0 tabular-nums">
+                &lt; 15 ms failover
+              </span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. ABOUT US (Human Trust) -->
+    <!-- 6. ABOUT US: Toul Tom Poung Counter Lab Card -->
     <section id="about" class="bg-canvas border-b border-rule">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -737,7 +1052,16 @@
 
           <div class="lg:col-span-5">
             <div class="rounded-frame bg-stone border border-rule p-6 flex flex-col gap-4">
-              <h3 class="font-display font-bold text-xl text-ink">Studio Profile</h3>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-xl text-ink">Toul Tom Poung Counter Lab</h3>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-canvas border border-rule px-3 py-1 font-mono text-xs font-medium text-safe">
+                  <span class="w-2 h-2 rounded-full bg-safe" aria-hidden="true"></span>
+                  Live Test Bench
+                </span>
+              </div>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                Bring sample receipts, barcodes, or pawn tickets to our Chamkarmon lab to test live 80mm printing, cash drawer kicks, and Bakong KHQR matching on real hardware.
+              </p>
               <dl class="divide-y divide-rule text-sm">
                 <div class="py-3 flex justify-between gap-4">
                   <dt class="text-ink-secondary">Studio</dt>
@@ -748,8 +1072,8 @@
                   <dd class="font-medium text-ink text-right" data-bayon-location>Toul Tom Poung, Chamkarmon, Phnom Penh</dd>
                 </div>
                 <div class="py-3 flex justify-between gap-4">
-                  <dt class="text-ink-secondary">Core Systems</dt>
-                  <dd class="font-medium text-ink text-right">POS, Loan &amp; Pawn, Custom ERP</dd>
+                  <dt class="text-ink-secondary">Lab Hardware</dt>
+                  <dd class="font-medium text-ink text-right">Xprinter/Epson 80mm, 2D HID, Touch POS</dd>
                 </div>
                 <div class="py-3 flex justify-between gap-4">
                   <dt class="text-ink-secondary">Payment Rails</dt>
@@ -766,7 +1090,7 @@
       </div>
     </section>
 
-    <!-- 7. CONTACT (Direct Channels + Hybrid Model + 4-Field Consultation Form) -->
+    <!-- 7. CONTACT: Counter Setup Quick-Chips + 4-Field Consultation Form + Direct Channels -->
     <section id="contact" class="bg-panel border-b border-rule">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -774,7 +1098,7 @@
           <div class="lg:col-span-5 flex flex-col gap-6">
             <div>
               <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mb-3">
-                Request a system walkthrough for your branches
+                Request a counter demo for your branches
               </h2>
               <p class="text-base text-ink-secondary leading-relaxed">
                 Tell us how many counters or loan desks you run and which spreadsheet or workflow slows your staff down. We respond directly on Telegram or by phone.
@@ -812,15 +1136,56 @@
             </div>
           </div>
 
-          <!-- Right: 4-Field Consultation Form -->
+          <!-- Right: Counter Setup Quick-Chips + 4-Field Consultation Form -->
           <div class="lg:col-span-7">
             <div class="rounded-frame bg-canvas border border-rule p-6 sm:p-8">
               <h3 class="font-display font-bold text-2xl text-ink mb-1">
                 4-Field Consultation Brief
               </h3>
-              <p class="text-sm text-ink-secondary mb-6">
-                Fill in your branch details below to generate an instant confirmation and prefilled Telegram brief.
+              <p class="text-sm text-ink-secondary mb-5">
+                Tap your counter hardware or branch setup below, then fill in your details to generate a prefilled Telegram brief.
               </p>
+
+              <!-- Tappable Counter Setup Quick-Chips -->
+              <div class="mb-6 pb-5 border-b border-rule">
+                <p class="text-xs font-medium text-ink-secondary mb-2.5">
+                  Counter Setup Quick-Chips (optional, select all that apply):
+                </p>
+                <div id="setup-chips-group" class="flex flex-wrap gap-2" role="group" aria-label="Counter setup options">
+                  <button
+                    type="button"
+                    data-setup-chip="Have 80mm Printer"
+                    aria-pressed="false"
+                    class="min-h-[44px] rounded-full border border-rule bg-stone hover:bg-panel px-4 py-2 text-xs sm:text-sm font-medium text-ink transition-colors"
+                  >
+                    Have 80mm Printer
+                  </button>
+                  <button
+                    type="button"
+                    data-setup-chip="Need Scanners"
+                    aria-pressed="false"
+                    class="min-h-[44px] rounded-full border border-rule bg-stone hover:bg-panel px-4 py-2 text-xs sm:text-sm font-medium text-ink transition-colors"
+                  >
+                    Need Scanners
+                  </button>
+                  <button
+                    type="button"
+                    data-setup-chip="2+ Branches"
+                    aria-pressed="false"
+                    class="min-h-[44px] rounded-full border border-rule bg-stone hover:bg-panel px-4 py-2 text-xs sm:text-sm font-medium text-ink transition-colors"
+                  >
+                    2+ Branches
+                  </button>
+                  <button
+                    type="button"
+                    data-setup-chip="Pawn/Loan Desk"
+                    aria-pressed="false"
+                    class="min-h-[44px] rounded-full border border-rule bg-stone hover:bg-panel px-4 py-2 text-xs sm:text-sm font-medium text-ink transition-colors"
+                  >
+                    Pawn/Loan Desk
+                  </button>
+                </div>
+              </div>
 
               <form id="consultation-form" novalidate class="flex flex-col gap-4">
                 <div>
@@ -932,21 +1297,22 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-hardware text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+  <footer class="bg-hardware text-white pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="flex flex-col gap-1.5">
         <p class="font-display font-bold text-lg text-white">BayonSolution</p>
         <p class="text-sm text-white/75" data-bayon-location>Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia</p>
-        <p class="font-mono text-xs text-white/60 tabular-nums">
+        <p class="font-mono text-xs text-white/65 tabular-nums">
           © 2026 BayonSolution · <span data-bayon-telegram>@BayonSolution</span> · <span data-bayon-phone>+855 12 888 999</span>
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80">
-        <a href="#solutions" class="hover:text-white transition-colors py-1">Solutions</a>
-        <a href="#previews" class="hover:text-white transition-colors py-1">POS Simulator</a>
-        <a href="#process" class="hover:text-white transition-colors py-1">Process</a>
-        <a href="#why-us" class="hover:text-white transition-colors py-1">Continuity</a>
-        <a href="#contact" class="hover:text-white transition-colors py-1">Contact</a>
+        <a href="#solutions" class="hover:text-white transition-colors py-1">Counter Rules</a>
+        <a href="#previews" class="hover:text-white transition-colors py-1">Touch POS</a>
+        <a href="#process" class="hover:text-white transition-colors py-1">Hardware &amp; Launch</a>
+        <a href="#why-us" class="hover:text-white transition-colors py-1">Stress Test</a>
+        <a href="#about" class="hover:text-white transition-colors py-1">Counter Lab</a>
+        <a href="#contact" class="hover:text-white transition-colors py-1">Book Demo</a>
       </div>
     </div>
   </footer>

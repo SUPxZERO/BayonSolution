@@ -9,6 +9,7 @@
   <meta property="og:site_name" content="BayonSolution">
   <title>BayonSolution | Dark Precision Telemetry POS, Loan &amp; ERP</title>
   <meta name="description" content="Custom multi-branch POS, collateral loan management, and ERP software built in Phnom Penh with 4,050 KHR dual-currency accounting and immutable audit logs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%23090A0C'/%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='4' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Cpath d='M2.5 9.5H21.5M9.5 9.5V21.5' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Crect x='13' y='13' width='5' height='5' rx='1' fill='%2338BDF8'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +21,10 @@
     Skip to main content
   </a>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Command Header -->
   <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-floor/95 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-      <a href="#hero" class="brand-wordmark inline-flex min-h-[44px] items-center gap-2.5 text-mercury hover:text-cyan transition-colors">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 lg:px-8">
+      <a href="#hero" class="brand-wordmark inline-flex min-h-[44px] shrink-0 items-center gap-2 text-mercury hover:text-cyan transition-colors">
         <svg class="h-6 w-6 shrink-0 text-cyan" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="4" stroke="currentColor" stroke-width="1.5"/>
           <path d="M2.5 9.5H21.5M9.5 9.5V21.5" stroke="currentColor" stroke-width="1.5"/>
@@ -32,22 +33,49 @@
         <span class="font-display text-base font-semibold tracking-tight">BayonSolution</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
-        <a href="#solutions" class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-secondary hover:text-mercury transition-colors">Solutions</a>
-        <a href="#previews" class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-secondary hover:text-mercury transition-colors">Inspector</a>
-        <a href="#process" class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-secondary hover:text-mercury transition-colors">Workflow</a>
-        <a href="#why-us" class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-secondary hover:text-mercury transition-colors">Guarantees</a>
-        <a href="#about" class="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-secondary hover:text-mercury transition-colors">Studio</a>
+      <nav aria-label="Primary navigation" class="hidden items-center gap-0.5 lg:flex">
+        <a href="#solutions" class="inline-flex min-h-[44px] items-center px-2.5 text-sm font-medium text-secondary hover:text-mercury transition-colors">Solutions</a>
+        <a href="#previews" class="inline-flex min-h-[44px] items-center px-2.5 text-sm font-medium text-secondary hover:text-mercury transition-colors">Inspector</a>
+        <a href="#process" class="inline-flex min-h-[44px] items-center px-2.5 text-sm font-medium text-secondary hover:text-mercury transition-colors">Workflow</a>
+        <a href="#why-us" class="inline-flex min-h-[44px] items-center px-2.5 text-sm font-medium text-secondary hover:text-mercury transition-colors">Guarantees</a>
+        <a href="#about" class="inline-flex min-h-[44px] items-center px-2.5 text-sm font-medium text-secondary hover:text-mercury transition-colors">Studio</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="#contact" class="btn-primary hidden sm:inline-flex">
+      <div class="flex items-center gap-2 shrink-0">
+        <div
+          data-ui="true"
+          class="hidden items-center gap-2 whitespace-nowrap shrink-0 rounded-btn border border-white/[0.08] bg-surface px-2.5 py-2 font-mono text-xs text-secondary tabular-nums xl:inline-flex"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+          <span>4,050 ៛ · 4 Nodes</span>
+        </div>
+
+        <button
+          id="nav-cmd-trigger"
+          type="button"
+          class="cmd-pill shrink-0"
+          aria-haspopup="dialog"
+          aria-controls="cmd-palette-modal"
+          aria-label="Open command palette (Ctrl+K)"
+        >
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-3.5 w-3.5 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+            </svg>
+            <span class="hidden sm:inline">Command</span>
+          </span>
+          <kbd class="rounded border border-white/[0.14] bg-panel px-1.5 py-0.5 font-mono text-[11px] text-mercury">Ctrl+K</kbd>
+        </button>
+
+        <a href="#contact" class="btn-primary hidden shrink-0 sm:inline-flex">
           Book Consultation
         </a>
+
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-btn border border-white/[0.14] bg-panel text-mercury hover:bg-active md:hidden"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-btn border border-white/[0.14] bg-panel text-mercury hover:bg-active lg:hidden"
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Open navigation menu"
@@ -63,8 +91,15 @@
     </div>
 
     <!-- Mobile Navigation Panel -->
-    <div id="mobile-menu" class="hidden border-t border-white/[0.08] bg-surface md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-white/[0.08] bg-surface lg:hidden">
       <nav aria-label="Mobile navigation" class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-3">
+        <div class="mb-1 flex items-center justify-between rounded-btn border border-white/[0.08] bg-panel px-3 py-2 font-mono text-xs text-secondary tabular-nums">
+          <span class="inline-flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+            4,050 ៛ · 4 Nodes Live
+          </span>
+          <button type="button" id="mobile-cmd-trigger" class="text-cyan underline-offset-2 hover:underline">Ctrl+K</button>
+        </div>
         <a href="#solutions" class="mobile-nav-link flex min-h-[44px] items-center rounded-btn px-3 text-base font-medium text-secondary hover:bg-active hover:text-mercury">Solutions</a>
         <a href="#previews" class="mobile-nav-link flex min-h-[44px] items-center rounded-btn px-3 text-base font-medium text-secondary hover:bg-active hover:text-mercury">Inspector</a>
         <a href="#process" class="mobile-nav-link flex min-h-[44px] items-center rounded-btn px-3 text-base font-medium text-secondary hover:bg-active hover:text-mercury">Workflow</a>
@@ -78,17 +113,25 @@
   </header>
 
   <main id="main-content">
-    <!-- Section 1: #hero -->
-    <section id="hero" class="telemetry-grid-bg border-b border-white/[0.08] py-14 sm:py-20 lg:py-24">
+    <!-- Section 1: #hero (Command-First Header + Layered Perspective ERP Telemetry Console) -->
+    <section id="hero" class="telemetry-grid-bg border-b border-white/[0.08] py-8 sm:py-10 lg:py-10">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="hero-enter max-w-3xl">
-          <h1 class="font-display text-3xl font-semibold tracking-tight text-mercury sm:text-5xl sm:leading-[1.12]">
-            POS, loan, and ERP software for Phnom Penh operations
-          </h1>
-          <p class="mt-5 max-w-[65ch] text-base text-secondary sm:text-lg">
-            Custom counter terminals, collateral loan schedules, and multi-warehouse inventory controls built in Toul Tom Poung for Cambodian retail, pawn, and wholesale operators replacing Excel spreadsheets.
-          </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <!-- Upper Command Header -->
+        <div class="hero-enter flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 rounded-btn border border-white/[0.10] bg-surface px-3 py-1 font-mono text-xs text-secondary tabular-nums">
+              <span class="h-2 w-2 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+              <span>LIVE · 4 BRANCHES · 4,050 ៛</span>
+            </div>
+            <h1 class="mt-3 font-display text-3xl font-semibold tracking-tight text-mercury sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              Command every branch drawer, loan ledger, and stock bay in real time.
+            </h1>
+            <p class="mt-3 max-w-[66ch] text-base text-secondary">
+              Custom counter terminals, collateral loan schedules, and multi-warehouse inventory controls built in Toul Tom Poung for Phnom Penh retail, pawn, and wholesale operators.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0">
             <a href="#contact" class="btn-primary w-full sm:w-auto">
               Book Consultation
             </a>
@@ -99,34 +142,97 @@
               data-bayon-telegram
               class="btn-secondary w-full sm:w-auto"
             >
-              Message on Telegram
+              Telegram
             </a>
+            <button
+              id="hero-cmd-trigger"
+              type="button"
+              class="btn-secondary w-full sm:w-auto"
+              aria-haspopup="dialog"
+              aria-controls="cmd-palette-modal"
+            >
+              <span>Ctrl+K Palette</span>
+            </button>
           </div>
         </div>
 
-        <!-- Compact Telemetry Summary Bar -->
-        <div class="mt-10 overflow-hidden rounded-bento border border-white/[0.08] bg-white/[0.08]">
-          <dl class="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
-            <div class="bg-surface px-4 py-3.5 sm:px-5">
-              <dt class="font-mono text-xs text-tertiary">Dual-Currency Rate</dt>
-              <dd class="mt-1 font-mono text-sm font-medium text-mercury tabular-nums">1 USD = 4,050 ៛</dd>
+        <!-- Layered Perspective Dark ERP Telemetry Console (Visible Above the Fold) -->
+        <div class="hero-console-stage mt-7" data-ui="true">
+          <div class="hero-console-backplate hidden lg:block" aria-hidden="true"></div>
+          <div class="hero-console-frame overflow-hidden rounded-bento border border-white/[0.12] bg-surface">
+            <!-- Console Control Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-panel px-4 py-2.5 sm:px-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-medium text-mercury">Phnom Penh Mesh</span>
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Branch telemetry filter">
+                  <button type="button" data-branch-filter="all" aria-pressed="true" class="min-h-[30px] rounded border border-cyan bg-cyan/15 px-2 font-mono text-[11px] font-medium text-cyan transition-colors">All 4 Nodes</button>
+                  <button type="button" data-branch-filter="Toul Tom Poung HQ" aria-pressed="false" class="min-h-[30px] rounded border border-white/[0.10] bg-surface px-2 font-mono text-[11px] text-secondary hover:text-mercury transition-colors">Toul Tom Poung HQ</button>
+                  <button type="button" data-branch-filter="Daun Penh" aria-pressed="false" class="min-h-[30px] rounded border border-white/[0.10] bg-surface px-2 font-mono text-[11px] text-secondary hover:text-mercury transition-colors">Daun Penh</button>
+                  <button type="button" data-branch-filter="Sen Sok" aria-pressed="false" class="min-h-[30px] rounded border border-white/[0.10] bg-surface px-2 font-mono text-[11px] text-secondary hover:text-mercury transition-colors">Sen Sok</button>
+                  <button type="button" data-branch-filter="Tuol Kork" aria-pressed="false" class="min-h-[30px] rounded border border-white/[0.10] bg-surface px-2 font-mono text-[11px] text-secondary hover:text-mercury transition-colors">Tuol Kork</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="stream-pause-btn"
+                  type="button"
+                  aria-pressed="false"
+                  class="inline-flex min-h-[34px] items-center gap-1.5 rounded-btn border border-emerald-telemetry/35 bg-emerald-telemetry/10 px-2.5 font-mono text-xs font-medium text-emerald-telemetry hover:bg-emerald-telemetry/20 transition-colors"
+                >
+                  <span id="stream-live-dot" class="h-1.5 w-1.5 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+                  <span id="stream-pause-label">Live</span>
+                </button>
+                <button
+                  id="sim-void-btn"
+                  type="button"
+                  class="inline-flex min-h-[34px] items-center rounded-btn border border-amber-telemetry/35 bg-amber-telemetry/10 px-2.5 font-mono text-xs font-medium text-amber-telemetry hover:bg-amber-telemetry/20 transition-colors"
+                >
+                  Simulate Void PIN
+                </button>
+                <button
+                  id="sim-offline-btn"
+                  type="button"
+                  class="inline-flex min-h-[34px] items-center rounded-btn border border-cyan/35 bg-cyan/10 px-2.5 font-mono text-xs font-medium text-cyan hover:bg-cyan/20 transition-colors"
+                >
+                  Simulate Offline Sync
+                </button>
+              </div>
             </div>
-            <div class="bg-surface px-4 py-3.5 sm:px-5">
-              <dt class="font-mono text-xs text-tertiary">Offline Failover</dt>
-              <dd class="mt-1 flex items-center gap-2 font-mono text-sm font-medium text-mercury tabular-nums">
-                <span class="inline-block h-2 w-2 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
-                <span>3-second local queue</span>
-              </dd>
+
+            <!-- Live KPI Counters -->
+            <dl class="grid grid-cols-1 gap-px border-b border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
+              <div class="bg-surface px-4 py-3 sm:px-5">
+                <dt class="font-mono text-xs text-tertiary">Today Settled</dt>
+                <dd id="kpi-settled" class="mt-0.5 font-mono text-base font-medium text-mercury tabular-nums">$4,892.50 · 19,814,600 ៛</dd>
+              </div>
+              <div class="bg-surface px-4 py-3 sm:px-5">
+                <dt class="font-mono text-xs text-tertiary">Pending Overdue</dt>
+                <dd id="kpi-overdue" class="mt-0.5 font-mono text-base font-medium text-amber-telemetry tabular-nums">2 loans · $2,150.00</dd>
+              </div>
+              <div class="bg-surface px-4 py-3 sm:px-5">
+                <dt class="font-mono text-xs text-tertiary">Local Queue</dt>
+                <dd id="kpi-queue" class="mt-0.5 flex items-center gap-2 font-mono text-base font-medium text-emerald-telemetry tabular-nums">
+                  <span id="kpi-queue-dot" class="h-2 w-2 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+                  <span id="kpi-queue-text">0 queued · Mesh Synced</span>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Live Branch Event Stream -->
+            <div class="bg-floor/70">
+              <div class="grid grid-cols-12 gap-2 border-b border-white/[0.08] px-4 py-2 font-mono text-[11px] text-tertiary sm:px-5">
+                <div class="col-span-3 sm:col-span-2">Time (ICT)</div>
+                <div class="col-span-4 sm:col-span-3">Branch Node</div>
+                <div class="col-span-5 sm:col-span-4">Event</div>
+                <div class="hidden sm:col-span-2 sm:block text-right">Amount</div>
+                <div class="hidden sm:col-span-1 sm:block text-right">State</div>
+              </div>
+              <div id="hero-event-stream" aria-live="polite" class="divide-y divide-white/[0.06]">
+                <!-- Populated by app.js -->
+              </div>
             </div>
-            <div class="bg-surface px-4 py-3.5 sm:px-5">
-              <dt class="font-mono text-xs text-tertiary">Audit Enforcement</dt>
-              <dd class="mt-1 font-mono text-sm font-medium text-mercury tabular-nums">Zero-delete PIN log</dd>
-            </div>
-            <div class="bg-surface px-4 py-3.5 sm:px-5">
-              <dt class="font-mono text-xs text-tertiary">Local Studio</dt>
-              <dd class="mt-1 font-mono text-sm font-medium text-mercury">Toul Tom Poung, Phnom Penh</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
     </section>
@@ -144,9 +250,9 @@
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <!-- Panel 1: Wide POS & Anti-Theft -->
+          <!-- Panel 1: Wide POS & Anti-Theft with Interactive Telegram Void Alert Toggle -->
           <article class="hairline-card p-6 sm:p-7 lg:col-span-12">
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
               <div class="lg:col-span-7">
                 <div class="inline-flex items-center gap-2 font-mono text-xs text-cyan">
                   <span class="inline-block h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden="true"></span>
@@ -158,57 +264,144 @@
                 <p class="mt-2.5 max-w-[65ch] text-base text-secondary">
                   Cashiers accept part USD, part KHR at 4,050 ៛ per dollar, verify Bakong KHQR and ABA transfers, and print exact Riel change. Every price override, voided item, or manual discount requires a manager PIN and writes a permanent staff timestamp.
                 </p>
+                <div class="mt-5">
+                  <button
+                    id="toggle-void-alert-btn"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="void-alert-preview"
+                    class="btn-secondary min-h-[44px] font-mono text-xs"
+                  >
+                    Preview PIN Void Telegram Alert
+                  </button>
+                </div>
               </div>
-              <div class="rounded-bento border border-white/[0.08] bg-panel p-4 lg:col-span-5">
-                <dl class="space-y-3 text-sm">
-                  <div class="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-2.5">
-                    <dt class="text-secondary">Shift Close Method</dt>
-                    <dd class="font-mono text-mercury tabular-nums">Blind drawer count</dd>
+
+              <div class="space-y-3 lg:col-span-5">
+                <div class="rounded-bento border border-white/[0.08] bg-panel p-4">
+                  <dl class="space-y-3 text-sm">
+                    <div class="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-2.5">
+                      <dt class="text-secondary">Shift Close Method</dt>
+                      <dd class="font-mono text-mercury tabular-nums">Blind drawer count</dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-2.5">
+                      <dt class="text-secondary">Payment Verification</dt>
+                      <dd class="font-mono text-mercury">KHQR, ABA, ACLEDA, Wing</dd>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-4">
+                      <dt class="text-secondary">Owner Evening Report</dt>
+                      <dd class="font-mono text-emerald-telemetry">Auto-sent to Telegram</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- Collapsible Immutable Void Payload -->
+                <div
+                  id="void-alert-preview"
+                  hidden
+                  data-ui="true"
+                  class="rounded-bento border border-amber-telemetry/35 bg-floor p-4 font-mono text-xs"
+                >
+                  <div class="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                    <span class="font-medium text-amber-telemetry">TELEGRAM BOT · IMMUTABLE VOID ALERT</span>
+                    <span class="text-tertiary tabular-nums">13:58:12 ICT</span>
                   </div>
-                  <div class="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-2.5">
-                    <dt class="text-secondary">Payment Verification</dt>
-                    <dd class="font-mono text-mercury">KHQR, ABA, ACLEDA, Wing</dd>
+                  <div class="mt-2.5 space-y-1 text-secondary tabular-nums">
+                    <div>Branch: <span class="text-mercury">Sen Sok Counter 01 (TERM-SS-01)</span></div>
+                    <div>Cashier: <span class="text-mercury">Dara Kim (PIN #1084)</span></div>
+                    <div>Override Auth: <span class="text-cyan">Vanna Meas (Manager PIN #0102)</span></div>
+                    <div>Voided Line: <span class="text-mercury">2x Water Pump Switch (-$38.00 / -153,900 ៛)</span></div>
+                    <div>Reason Code: <span class="text-amber-telemetry">[WRONG_SPEC]</span> · Hash: <span class="text-emerald-telemetry">sha256:9f4a8c...e12b</span></div>
                   </div>
-                  <div class="flex items-baseline justify-between gap-4">
-                    <dt class="text-secondary">Owner Evening Report</dt>
-                    <dd class="font-mono text-emerald-telemetry">Auto-sent to Telegram</dd>
-                  </div>
-                </dl>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Panel 2: Loan & Delinquency -->
-          <article class="hairline-card p-6 sm:p-7 lg:col-span-6">
-            <div class="inline-flex items-center gap-2 font-mono text-xs text-amber-telemetry">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-telemetry" aria-hidden="true"></span>
-              <span>Automated Loan and Delinquency Telemetry</span>
+          <!-- Panel 2: Loan & Delinquency with Inline SVG Loan-Aging Sparkline/Bar -->
+          <article class="hairline-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-amber-telemetry">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-amber-telemetry" aria-hidden="true"></span>
+                <span>Automated Loan and Delinquency Telemetry</span>
+              </div>
+              <h3 class="mt-2 font-display text-xl font-medium text-mercury">
+                Collateral schedules and overdue collector alerts
+              </h3>
+              <p class="mt-2.5 text-base text-secondary">
+                Track motorbike titles, gold weight, and inventory collateral with your exact flat or reducing-balance interest formula. Late-fee accruals calculate automatically and send Telegram or SMS payment reminders to borrowers and collectors.
+              </p>
             </div>
-            <h3 class="mt-2 font-display text-xl font-medium text-mercury">
-              Collateral schedules and overdue collector alerts
-            </h3>
-            <p class="mt-2.5 text-base text-secondary">
-              Track motorbike titles, gold weight, and inventory collateral with your exact flat or reducing-balance interest formula. Late-fee accruals calculate automatically and send Telegram or SMS payment reminders to borrowers and collectors.
-            </p>
-            <div class="mt-5 rounded-bento border border-white/[0.08] bg-panel px-4 py-3 font-mono text-xs text-secondary tabular-nums">
-              Accrual checks: Daily / Weekly / Monthly · Penalty rule locked by contract
+
+            <div class="mt-5 rounded-bento border border-white/[0.08] bg-panel p-4" data-ui="true">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="text-secondary">Loan Book Aging ($23,000 active)</span>
+                <span id="loan-aging-readout" class="text-emerald-telemetry tabular-nums">Current: 80% · $18,450</span>
+              </div>
+
+              <!-- Stacked Aging Bar + Crisp SVG Trend Sparkline -->
+              <div class="mt-3 flex items-center gap-3">
+                <svg class="h-8 w-full flex-1" viewBox="0 0 300 28" fill="none" role="img" aria-label="Loan book aging distribution: 80 percent current, 11 percent due today, 9 percent overdue 3 days plus">
+                  <rect x="0" y="6" width="236" height="14" rx="2" fill="#22C55E"/>
+                  <rect x="239" y="6" width="33" height="14" rx="2" fill="#F59E0B"/>
+                  <rect x="275" y="6" width="25" height="14" rx="2" fill="#EF4444"/>
+                </svg>
+                <svg class="h-8 w-24 shrink-0" viewBox="0 0 96 28" fill="none" role="img" aria-label="7-day overdue collection trend improving">
+                  <polyline points="2,22 18,19 34,20 50,14 66,12 82,8 94,6" stroke="#38BDF8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="94" cy="6" r="2.5" fill="#22C55E"/>
+                </svg>
+              </div>
+
+              <div class="mt-3 grid grid-cols-3 gap-2 font-mono text-[11px]">
+                <button type="button" data-aging-bucket="current" aria-pressed="true" class="rounded border border-emerald-telemetry/35 bg-emerald-telemetry/10 px-2 py-1.5 text-left text-emerald-telemetry transition-colors">
+                  Current · 80%
+                </button>
+                <button type="button" data-aging-bucket="due" aria-pressed="false" class="rounded border border-white/[0.10] bg-surface px-2 py-1.5 text-left text-secondary hover:text-mercury transition-colors">
+                  Due Today · 11%
+                </button>
+                <button type="button" data-aging-bucket="overdue" aria-pressed="false" class="rounded border border-white/[0.10] bg-surface px-2 py-1.5 text-left text-secondary hover:text-mercury transition-colors">
+                  Overdue 3d+ · 9%
+                </button>
+              </div>
             </div>
           </article>
 
-          <!-- Panel 3: Multi-Warehouse ERP -->
-          <article class="hairline-card p-6 sm:p-7 lg:col-span-6">
-            <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-telemetry">
-              <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
-              <span>Multi-Warehouse ERP Control</span>
+          <!-- Panel 3: Multi-Warehouse ERP with Clickable 3-State Stock Transfer Stepper -->
+          <article class="hairline-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
+            <div>
+              <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-telemetry">
+                <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-telemetry" aria-hidden="true"></span>
+                <span>Multi-Warehouse ERP Control</span>
+              </div>
+              <h3 class="mt-2 font-display text-xl font-medium text-mercury">
+                Branch stock transfers and 10-second profit reporting
+              </h3>
+              <p class="mt-2.5 text-base text-secondary">
+                Approve supplier purchase orders, log inter-branch warehouse transfers with receiving sign-off, and inspect gross margin across Phnom Penh and provincial outlets in under 10 seconds with Khmer and English invoice templates.
+              </p>
             </div>
-            <h3 class="mt-2 font-display text-xl font-medium text-mercury">
-              Branch stock transfers and 10-second profit reporting
-            </h3>
-            <p class="mt-2.5 text-base text-secondary">
-              Approve supplier purchase orders, log inter-branch warehouse transfers with receiving sign-off, and inspect gross margin across Phnom Penh and provincial outlets in under 10 seconds with Khmer and English invoice templates.
-            </p>
-            <div class="mt-5 rounded-bento border border-white/[0.08] bg-panel px-4 py-3 font-mono text-xs text-secondary tabular-nums">
-              Transfer workflow: Request -> Dispatch scan -> Branch receive lock
+
+            <div class="mt-5 rounded-bento border border-white/[0.08] bg-panel p-4" data-ui="true">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="text-secondary">Transfer #TR-508 · HQ Bay -> Sen Sok</span>
+                <span id="transfer-step-badge" class="text-cyan tabular-nums">Step 1 of 3</span>
+              </div>
+
+              <div class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Stock transfer workflow steps">
+                <button type="button" data-transfer-step="0" aria-current="step" class="min-h-[38px] rounded-btn border border-cyan bg-cyan/15 px-2.5 font-mono text-xs font-medium text-cyan transition-colors">
+                  1. Request
+                </button>
+                <button type="button" data-transfer-step="1" class="min-h-[38px] rounded-btn border border-white/[0.10] bg-surface px-2.5 font-mono text-xs font-medium text-secondary hover:text-mercury transition-colors">
+                  2. Dispatch Scan
+                </button>
+                <button type="button" data-transfer-step="2" class="min-h-[38px] rounded-btn border border-white/[0.10] bg-surface px-2.5 font-mono text-xs font-medium text-secondary hover:text-mercury transition-colors">
+                  3. Branch Lock
+                </button>
+              </div>
+
+              <div id="transfer-step-detail" class="mt-3 rounded border border-white/[0.08] bg-surface px-3 py-2 font-mono text-xs text-secondary tabular-nums">
+                13:52:00 ICT · Transfer request #TR-508 created for 24 units; awaiting HQ dispatch scan.
+              </div>
             </div>
           </article>
         </div>
@@ -224,11 +417,14 @@
               Keyboard and tab-driven ERP and loan inspector
             </h2>
             <p class="mt-3 text-base text-secondary">
-              Switch feeds below and select any record by clicking or pressing the Up and Down arrow keys to inspect USD and KHR splits, repayment schedules, and staff PIN audit trails.
+              Filter records, switch feeds, or simulate a fresh counter sale. Click any row or use arrow keys and J / K shortcuts to inspect USD and KHR splits, repayment schedules, and staff PIN logs.
             </p>
           </div>
           <div class="font-mono text-xs text-secondary">
             <span>Controls: </span>
+            <kbd class="rounded border border-white/[0.16] bg-panel px-1.5 py-0.5 text-mercury">J</kbd>
+            <kbd class="rounded border border-white/[0.16] bg-panel px-1.5 py-0.5 text-mercury">K</kbd>
+            <span> or </span>
             <kbd class="rounded border border-white/[0.16] bg-panel px-1.5 py-0.5 text-mercury">↑</kbd>
             <kbd class="rounded border border-white/[0.16] bg-panel px-1.5 py-0.5 text-mercury">↓</kbd>
             <span> Row · </span>
@@ -252,69 +448,97 @@
               </span>
             </div>
 
-            <div class="flex items-center gap-2" role="group" aria-label="Currency display format">
-              <span class="hidden font-mono text-xs text-secondary sm:inline">Ledger Display:</span>
+            <div class="flex flex-wrap items-center gap-2">
               <button
-                id="currency-dual-btn"
+                id="sim-new-sale-btn"
                 type="button"
-                aria-pressed="true"
-                class="min-h-[36px] rounded-btn border border-cyan bg-cyan/15 px-3 font-mono text-xs font-medium text-cyan transition-colors"
+                class="min-h-[36px] rounded-btn border border-emerald-telemetry/40 bg-emerald-telemetry/10 px-3 font-mono text-xs font-medium text-emerald-telemetry hover:bg-emerald-telemetry/20 transition-colors"
               >
-                Dual $ + ៛
+                + Simulate New POS Sale
               </button>
-              <button
-                id="currency-usd-btn"
-                type="button"
-                aria-pressed="false"
-                class="min-h-[36px] rounded-btn border border-white/[0.12] bg-floor px-3 font-mono text-xs font-medium text-secondary hover:bg-active hover:text-mercury transition-colors"
-              >
-                USD $
-              </button>
+              <div class="flex items-center gap-1.5" role="group" aria-label="Currency display format">
+                <span class="hidden font-mono text-xs text-secondary sm:inline">Display:</span>
+                <button
+                  id="currency-dual-btn"
+                  type="button"
+                  aria-pressed="true"
+                  class="min-h-[36px] rounded-btn border border-cyan bg-cyan/15 px-3 font-mono text-xs font-medium text-cyan transition-colors"
+                >
+                  Dual $ + ៛
+                </button>
+                <button
+                  id="currency-usd-btn"
+                  type="button"
+                  aria-pressed="false"
+                  class="min-h-[36px] rounded-btn border border-white/[0.12] bg-floor px-3 font-mono text-xs font-medium text-secondary hover:bg-active hover:text-mercury transition-colors"
+                >
+                  USD $
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Accessible Tablist -->
-          <div
-            role="tablist"
-            aria-label="Operational telemetry views"
-            class="flex flex-wrap gap-1 border-b border-white/[0.08] bg-surface px-3 py-2 sm:px-5"
-          >
-            <button
-              id="tab-pos"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="inspector-panel"
-              tabindex="0"
-              data-feed-tab="pos"
-              class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
+          <!-- Accessible Tablist + Live Search Filter -->
+          <div class="flex flex-col gap-2.5 border-b border-white/[0.08] bg-surface px-3 py-2.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              role="tablist"
+              aria-label="Operational telemetry views"
+              class="flex flex-wrap gap-1"
             >
-              Branch POS Feed
-            </button>
-            <button
-              id="tab-loans"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="inspector-panel"
-              tabindex="-1"
-              data-feed-tab="loans"
-              class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
-            >
-              Loan Portfolio &amp; Overdue Watch
-            </button>
-            <button
-              id="tab-audit"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="inspector-panel"
-              tabindex="-1"
-              data-feed-tab="audit"
-              class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
-            >
-              Inventory &amp; Staff Audit Log
-            </button>
+              <button
+                id="tab-pos"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="inspector-panel"
+                tabindex="0"
+                data-feed-tab="pos"
+                class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
+              >
+                Branch POS Feed
+              </button>
+              <button
+                id="tab-loans"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="inspector-panel"
+                tabindex="-1"
+                data-feed-tab="loans"
+                class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
+              >
+                Loan Portfolio &amp; Overdue Watch
+              </button>
+              <button
+                id="tab-audit"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="inspector-panel"
+                tabindex="-1"
+                data-feed-tab="audit"
+                class="min-h-[44px] rounded-btn px-3.5 text-sm font-medium transition-colors"
+              >
+                Inventory &amp; Staff Audit Log
+              </button>
+            </div>
+
+            <div class="relative flex w-full items-center lg:w-72">
+              <label for="inspector-filter" class="sr-only">Filter records by ID, branch, or PIN</label>
+              <input
+                id="inspector-filter"
+                type="search"
+                placeholder="Filter ID, branch, or PIN..."
+                class="w-full min-h-[40px] rounded-btn border border-white/[0.12] bg-floor pl-3 pr-16 font-mono text-xs text-mercury placeholder:text-tertiary focus:border-cyan focus:outline-none"
+              >
+              <button
+                id="inspector-filter-clear"
+                type="button"
+                class="hidden absolute right-2 rounded px-2 py-1 font-mono text-[11px] text-secondary hover:bg-active hover:text-mercury"
+              >
+                Clear
+              </button>
+            </div>
           </div>
 
           <!-- Split Master-Detail Workspace -->
@@ -351,54 +575,111 @@
       </div>
     </section>
 
-    <!-- Section 4: #process -->
+    <!-- Section 4: #process (Interactive Linear-Style 4-Phase Cycle Bar) -->
     <section id="process" class="border-b border-white/[0.08] py-14 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <h2 class="font-display text-2xl font-semibold text-mercury sm:text-3xl">
-            Four-step delivery from rule audit to launch
-          </h2>
-          <p class="mt-3 text-base text-secondary">
-            Each stage produces a reviewable deliverable with your Phnom Penh team before live branch cutover.
-          </p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-2xl font-semibold text-mercury sm:text-3xl">
+              Four-step delivery from rule audit to launch
+            </h2>
+            <p class="mt-3 text-base text-secondary">
+              Each stage produces a reviewable deliverable with your Phnom Penh team before live branch cutover. Select any phase below to inspect its sign-off gate.
+            </p>
+          </div>
+          <div class="font-mono text-xs text-cyan tabular-nums" id="cycle-progress-label">
+            Phase 01 / 04 Active
+          </div>
         </div>
 
-        <div class="mt-10 overflow-hidden rounded-bento border border-white/[0.08] bg-white/[0.08]">
-          <ol class="grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-4">
-            <li class="bg-surface p-6">
-              <div class="font-mono text-xs font-medium text-cyan tabular-nums">01</div>
-              <h3 class="mt-3 font-display text-lg font-medium text-mercury">Requirement Discussion</h3>
-              <p class="mt-2 text-sm text-secondary">
-                Map your branch hierarchy, loan interest formulas, discount rules, and Excel files on site or over Telegram.
-              </p>
+        <!-- Linear-Style Interactive 4-Phase Cycle Bar -->
+        <div class="mt-8 overflow-hidden rounded-bento border border-white/[0.08] bg-surface">
+          <div class="h-1 w-full bg-panel" aria-hidden="true">
+            <div id="cycle-progress-bar" class="h-full w-1/4 bg-cyan transition-all duration-200"></div>
+          </div>
+
+          <ol class="grid grid-cols-1 gap-px bg-white/[0.08] md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Delivery cycle phases">
+            <li class="bg-surface">
+              <button
+                type="button"
+                role="tab"
+                data-cycle-phase="0"
+                aria-selected="true"
+                class="flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-panel/80 bg-panel"
+              >
+                <span class="font-mono text-xs font-medium text-cyan tabular-nums">01 · Discovery</span>
+                <h3 class="mt-2.5 font-display text-lg font-medium text-mercury">Requirement Discussion</h3>
+                <p class="mt-2 text-sm text-secondary">
+                  Map your branch hierarchy, loan interest formulas, discount rules, and Excel files on site or over Telegram.
+                </p>
+              </button>
             </li>
-            <li class="bg-surface p-6">
-              <div class="font-mono text-xs font-medium text-cyan tabular-nums">02</div>
-              <h3 class="mt-3 font-display text-lg font-medium text-mercury">System Design</h3>
-              <p class="mt-2 text-sm text-secondary">
-                Verify screen layouts, Khmer and English thermal receipt structures, and role permission trees prior to coding.
-              </p>
+            <li class="bg-surface">
+              <button
+                type="button"
+                role="tab"
+                data-cycle-phase="1"
+                aria-selected="false"
+                class="flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-panel/80"
+              >
+                <span class="font-mono text-xs font-medium text-tertiary tabular-nums">02 · Blueprint</span>
+                <h3 class="mt-2.5 font-display text-lg font-medium text-mercury">System Design</h3>
+                <p class="mt-2 text-sm text-secondary">
+                  Verify screen layouts, Khmer and English thermal receipt structures, and role permission trees prior to coding.
+                </p>
+              </button>
             </li>
-            <li class="bg-surface p-6">
-              <div class="font-mono text-xs font-medium text-cyan tabular-nums">03</div>
-              <h3 class="mt-3 font-display text-lg font-medium text-mercury">Build and Test</h3>
-              <p class="mt-2 text-sm text-secondary">
-                Engineer your custom software, migrate clean opening balances, and test offline queueing and 4,050 ៛ rounding.
-              </p>
+            <li class="bg-surface">
+              <button
+                type="button"
+                role="tab"
+                data-cycle-phase="2"
+                aria-selected="false"
+                class="flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-panel/80"
+              >
+                <span class="font-mono text-xs font-medium text-tertiary tabular-nums">03 · Engineering</span>
+                <h3 class="mt-2.5 font-display text-lg font-medium text-mercury">Build and Test</h3>
+                <p class="mt-2 text-sm text-secondary">
+                  Engineer your custom software, migrate clean opening balances, and test offline queueing and 4,050 ៛ rounding.
+                </p>
+              </button>
             </li>
-            <li class="bg-surface p-6">
-              <div class="font-mono text-xs font-medium text-cyan tabular-nums">04</div>
-              <h3 class="mt-3 font-display text-lg font-medium text-mercury">Staff Training and Launch</h3>
-              <p class="mt-2 text-sm text-secondary">
-                Train cashiers, loan collectors, and managers at your Phnom Penh branches with parallel closing checks and live support.
-              </p>
+            <li class="bg-surface">
+              <button
+                type="button"
+                role="tab"
+                data-cycle-phase="3"
+                aria-selected="false"
+                class="flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-panel/80"
+              >
+                <span class="font-mono text-xs font-medium text-tertiary tabular-nums">04 · Cutover</span>
+                <h3 class="mt-2.5 font-display text-lg font-medium text-mercury">Staff Training and Launch</h3>
+                <p class="mt-2 text-sm text-secondary">
+                  Train cashiers, loan collectors, and managers at your Phnom Penh branches with parallel closing checks and live support.
+                </p>
+              </button>
             </li>
           </ol>
+
+          <!-- Selected Phase Deliverable Readout -->
+          <div id="process-deliverable-panel" aria-live="polite" class="border-t border-white/[0.08] bg-panel px-5 py-4 sm:px-6" data-ui="true">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div class="font-mono text-xs text-cyan">Phase 01 Deliverable · Signed Rule Matrix</div>
+                <p class="mt-1 text-sm text-mercury">
+                  Complete inventory of branch roles, 4,050 ៛ rounding rules, collateral interest math, and Excel column mapping before build begins.
+                </p>
+              </div>
+              <div class="shrink-0 rounded border border-white/[0.10] bg-surface px-3 py-1.5 font-mono text-xs text-emerald-telemetry">
+                Gate: Owner Rule Sign-Off
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: #why-us -->
+    <!-- Section 5: #why-us (Operational Continuity with Live Micro-Controls) -->
     <section id="why-us" class="border-b border-white/[0.08] py-14 sm:py-20">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
@@ -411,24 +692,52 @@
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div class="hairline-card p-6">
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="font-display text-lg font-medium text-mercury">Real-time cloud and local backups</h3>
-              <span class="font-mono text-xs text-emerald-telemetry">Hourly + Local</span>
+          <div class="hairline-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-display text-lg font-medium text-mercury">Real-time cloud and local backups</h3>
+                <span class="font-mono text-xs text-emerald-telemetry">Hourly + Local</span>
+              </div>
+              <p class="mt-2.5 text-base text-secondary">
+                Encrypted cloud snapshots run continuously alongside local branch database backups, preserving every invoice, collateral record, and shift log if a counter PC is damaged.
+              </p>
             </div>
-            <p class="mt-2.5 text-base text-secondary">
-              Encrypted cloud snapshots run continuously alongside local branch database backups, preserving every invoice, collateral record, and shift log if a counter PC is damaged.
-            </p>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4" data-ui="true">
+              <button
+                id="verify-backup-btn"
+                type="button"
+                class="min-h-[38px] rounded-btn border border-white/[0.14] bg-panel px-3 font-mono text-xs font-medium text-mercury hover:border-cyan hover:bg-active transition-colors"
+              >
+                Verify Backup Hash
+              </button>
+              <span id="backup-hash-output" class="font-mono text-xs text-tertiary tabular-nums">
+                AES-256 NAS + Cloud Mirror ready
+              </span>
+            </div>
           </div>
 
-          <div class="hairline-card p-6">
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="font-display text-lg font-medium text-mercury">Offline counter resilience</h3>
-              <span class="font-mono text-xs text-cyan">Local Queue</span>
+          <div class="hairline-card flex flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-display text-lg font-medium text-mercury">Offline counter resilience</h3>
+                <span class="font-mono text-xs text-cyan">Local Queue</span>
+              </div>
+              <p class="mt-2.5 text-base text-secondary">
+                Counters continue scanning barcodes, printing dual-currency receipts, and recording stock deductions during shop Wi-Fi outages, syncing queued sales automatically once online.
+              </p>
             </div>
-            <p class="mt-2.5 text-base text-secondary">
-              Counters continue scanning barcodes, printing dual-currency receipts, and recording stock deductions during shop Wi-Fi outages, syncing queued sales automatically once online.
-            </p>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4" data-ui="true">
+              <button
+                id="test-offline-queue-btn"
+                type="button"
+                class="min-h-[38px] rounded-btn border border-cyan/40 bg-cyan/10 px-3 font-mono text-xs font-medium text-cyan hover:bg-cyan/20 transition-colors"
+              >
+                Test 3s Offline Queue
+              </button>
+              <span id="offline-queue-output" class="font-mono text-xs text-tertiary tabular-nums">
+                Failover trigger: &lt; 3s local SQLite write
+              </span>
+            </div>
           </div>
 
           <div class="hairline-card p-6">
@@ -530,6 +839,17 @@
           </div>
 
           <div class="hairline-card p-6 sm:p-7 lg:col-span-7">
+            <!-- 1-Click Scope Chips -->
+            <div class="mb-5 border-b border-white/[0.08] pb-4">
+              <div class="font-mono text-xs text-secondary">Quick-select target modules (optional):</div>
+              <div class="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="Target software scope modules">
+                <button type="button" class="scope-chip" data-scope-chip="Multi-Branch POS" aria-pressed="false">Multi-Branch POS</button>
+                <button type="button" class="scope-chip" data-scope-chip="Loan &amp; Pawn" aria-pressed="false">Loan &amp; Pawn</button>
+                <button type="button" class="scope-chip" data-scope-chip="Warehouse ERP" aria-pressed="false">Warehouse ERP</button>
+                <button type="button" class="scope-chip" data-scope-chip="Excel Migration" aria-pressed="false">Excel Migration</button>
+              </div>
+            </div>
+
             <form id="consultation-form" novalidate class="space-y-4">
               <div>
                 <label for="field-business" class="block text-sm font-medium text-mercury">
@@ -639,7 +959,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-white/[0.08] bg-surface py-8">
+  <footer class="border-t border-white/[0.08] bg-surface pt-8 pb-24 sm:pb-14">
     <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 text-sm text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
       <div class="space-y-1">
         <p class="font-display font-medium text-mercury">BayonSolution</p>
@@ -656,6 +976,56 @@
       </div>
     </div>
   </footer>
+
+  <!-- Global Ctrl+K / Slash Command Palette Modal -->
+  <div
+    id="cmd-palette-modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cmd-palette-title"
+    class="hidden fixed inset-0 z-50 flex items-start justify-center bg-floor/80 px-4 pt-16 sm:pt-24"
+  >
+    <div id="cmd-palette-dialog" class="w-full max-w-xl overflow-hidden rounded-bento border border-white/[0.14] bg-surface">
+      <div class="flex items-center gap-3 border-b border-white/[0.08] bg-panel px-4 py-3">
+        <svg class="h-4 w-4 shrink-0 text-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+        </svg>
+        <h2 id="cmd-palette-title" class="sr-only">BayonSolution Command Palette</h2>
+        <input
+          id="cmd-palette-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Type a command, section, tab, or simulation..."
+          aria-label="Search commands"
+          aria-controls="cmd-palette-list"
+          class="w-full bg-transparent font-sans text-sm text-mercury placeholder:text-tertiary focus:outline-none"
+        >
+        <button
+          id="cmd-palette-close"
+          type="button"
+          class="rounded border border-white/[0.14] bg-surface px-2 py-1 font-mono text-[11px] text-secondary hover:text-mercury"
+        >
+          Esc
+        </button>
+      </div>
+
+      <div
+        id="cmd-palette-list"
+        role="listbox"
+        aria-label="Available commands"
+        class="max-h-80 overflow-y-auto p-2"
+      >
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-panel px-4 py-2 font-mono text-[11px] text-tertiary">
+        <span><kbd class="text-mercury">↑</kbd> <kbd class="text-mercury">↓</kbd> Navigate · <kbd class="text-mercury">Enter</kbd> Run</span>
+        <span>Shortcut: <kbd class="text-mercury">Ctrl+K</kbd> or <kbd class="text-mercury">/</kbd></span>
+      </div>
+    </div>
+  </div>
 
   <script src="../../shared/bayon-config.js"></script>
   <script src="../../shared/concept-switcher.js" defer></script>

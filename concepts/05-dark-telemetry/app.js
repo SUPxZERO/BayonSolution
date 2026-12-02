@@ -13,6 +13,15 @@
 
   var KHR_RATE = Number(config.khrRate) || 4050;
 
+  var sharedApi = {
+    currencyMode: 'dual',
+    setCurrencyMode: null,
+    switchInspectorTab: null,
+    simulateVoidPin: null,
+    simulateOfflineSync: null,
+    selectScopeModule: null,
+  };
+
   function hydrateBayonConfig() {
     document.querySelectorAll('[data-bayon-telegram]').forEach(function (el) {
       el.setAttribute('href', config.telegramUrl);
@@ -29,6 +38,51 @@
     document.querySelectorAll('[data-bayon-location]').forEach(function (el) {
       el.textContent = config.location;
     });
+  }
+
+  function formatUsd(amount) {
+    return '$' + Number(amount).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  }
+
+  function formatKhr(usdAmount) {
+    var riel = Math.round((Number(usdAmount) * KHR_RATE) / 100) * 100;
+    return riel.toLocaleString('en-US') + ' ៛';
+  }
+
+  function formatAmount(usdAmount, currencyMode) {
+    if (currencyMode === 'usd') {
+      return formatUsd(usdAmount);
+    }
+    return formatUsd(usdAmount) + ' / ' + formatKhr(usdAmount);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function getTimeNow() {
+    return new Date().toTimeString().slice(0, 8);
+  }
+
+  function getToneClasses(tone) {
+    if (tone === 'emerald') {
+      return 'border-emerald-telemetry/30 bg-emerald-telemetry/10 text-emerald-telemetry';
+    }
+    if (tone === 'amber') {
+      return 'border-amber-telemetry/30 bg-amber-telemetry/10 text-amber-telemetry';
+    }
+    if (tone === 'alert') {
+      return 'border-alert-telemetry/35 bg-alert-telemetry/10 text-alert-telemetry';
+    }
+    return 'border-cyan/35 bg-cyan/10 text-cyan';
   }
 
   function initMobileNav() {
@@ -65,34 +119,390 @@
     });
   }
 
-  function formatUsd(amount) {
-    return '$' + Number(amount).toLocaleString('en-US', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+  // ---------------------------------------------------------------------------
+  // Hero: Live Branch Event Stream & KPI Telemetry Console
+  // ---------------------------------------------------------------------------
+  function initHeroConsole() {
+    var streamEl = document.getElementById('hero-event-stream');
+    var settledEl = document.getElementById('kpi-settled');
+    var overdueEl = document.getElementById('kpi-overdue');
+    var queueTextEl = document.getElementById('kpi-queue-text');
+    var queueWrapEl = document.getElementById('kpi-queue');
+    var queueDotEl = document.getElementById('kpi-queue-dot');
+    var pauseBtn = document.getElementById('stream-pause-btn');
+    var pauseLabel = document.getElementById('stream-pause-label');
+    var liveDot = document.getElementById('stream-live-dot');
+    var simVoidBtn = document.getElementById('sim-void-btn');
+    var simOfflineBtn = document.getElementById('sim-offline-btn');
+    var branchButtons = Array.prototype.slice.call(document.querySelectorAll('[data-branch-filter]'));
+
+    if (!streamEl) return;
+
+    var heroState = {
+      paused: false,
+      branchFilter: 'all',
+      settledUsd: 4892.50,
+      overdueCount: 2,
+      overdueUsd: 2150.00,
+      queueCount: 0,
+      queueTone: 'emerald',
+      queueLabel: '0 queued · Mesh Synced',
+      offlineTimer: null,
+      tickCursor: 0,
+      events: [
+        {
+          time: '14:22:08',
+          branch: 'Toul Tom Poung HQ',
+          event: 'POS-8891 · Bakong KHQR + KHR change (3,700 ៛)',
+          amountUsd: 148.50,
+          status: 'Settled',
+          tone: 'emerald',
+        },
+        {
+          time: '14:15:40',
+          branch: 'Daun Penh',
+          event: 'POS-8890 · Cash USD ($70) -> 23,300 ៛ change',
+          amountUsd: 64.25,
+          status: 'Settled',
+          tone: 'emerald',
+        },
+        {
+          time: '13:58:12',
+          branch: 'Sen Sok',
+          event: 'POS-8889 · Void override authorized by PIN #0102',
+          amountUsd: 38.00,
+          status: 'PIN Log',
+          tone: 'amber',
+        },
+        {
+          time: '13:44:29',
+          branch: 'Tuol Kork',
+          event: 'POS-8888 · Offline queue #Q-19 checksum reconciled',
+          amountUsd: 215.00,
+          status: 'Synced',
+          tone: 'cyan',
+        },
+      ],
+    };
+
+    var STREAM_ROTATION = [
+      {
+        branch: 'Daun Penh',
+        event: 'ABA PayWay QR verified · PVC conduit order',
+        amountUsd: 92.00,
+        status: 'Settled',
+        tone: 'emerald',
+        addSettled: true,
+      },
+      {
+        branch: 'Tuol Kork',
+        event: 'LN-1039 · Gold pawn interest receipt posted',
+        amountUsd: 483.31,
+        status: 'Paid',
+        tone: 'emerald',
+        addSettled: true,
+      },
+      {
+        branch: 'Sen Sok',
+        event: 'TR-508 · 24 barcode scans verified at receiving bay',
+        amountUsd: 310.00,
+        status: 'Synced',
+        tone: 'cyan',
+        addSettled: false,
+      },
+      {
+        branch: 'Toul Tom Poung HQ',
+        event: 'Wholesale batch POS · Mixed $200 + 202,500 ៛',
+        amountUsd: 250.00,
+        status: 'Settled',
+        tone: 'emerald',
+        addSettled: true,
+      },
+    ];
+
+    function renderKpis() {
+      if (settledEl) {
+        settledEl.textContent =
+          sharedApi.currencyMode === 'usd'
+            ? formatUsd(heroState.settledUsd)
+            : formatUsd(heroState.settledUsd) + ' · ' + formatKhr(heroState.settledUsd);
+      }
+      if (overdueEl) {
+        overdueEl.textContent =
+          heroState.overdueCount + ' loans · ' + formatUsd(heroState.overdueUsd);
+      }
+      if (queueTextEl && queueWrapEl && queueDotEl) {
+        queueTextEl.textContent = heroState.queueLabel;
+        if (heroState.queueTone === 'amber') {
+          queueWrapEl.className = 'mt-0.5 flex items-center gap-2 font-mono text-base font-medium text-amber-telemetry tabular-nums';
+          queueDotEl.className = 'h-2 w-2 rounded-full bg-amber-telemetry';
+        } else {
+          queueWrapEl.className = 'mt-0.5 flex items-center gap-2 font-mono text-base font-medium text-emerald-telemetry tabular-nums';
+          queueDotEl.className = 'h-2 w-2 rounded-full bg-emerald-telemetry';
+        }
+      }
+    }
+
+    function renderStream(animateFirst) {
+      var list = heroState.events.filter(function (item) {
+        return heroState.branchFilter === 'all' || item.branch === heroState.branchFilter;
+      }).slice(0, 4);
+
+      if (!list.length) {
+        streamEl.innerHTML =
+          '<div class="px-4 py-5 font-mono text-xs text-secondary sm:px-5">No recent events for ' +
+          escapeHtml(heroState.branchFilter) +
+          '.</div>';
+        return;
+      }
+
+      streamEl.innerHTML = list.map(function (row, idx) {
+        var amountStr =
+          sharedApi.currencyMode === 'usd'
+            ? formatUsd(row.amountUsd)
+            : formatUsd(row.amountUsd) + ' · ' + formatKhr(row.amountUsd);
+        var enterClass = animateFirst && idx === 0 ? ' stream-row-enter' : '';
+        return (
+          '<div class="grid grid-cols-12 items-center gap-2 px-4 py-2.5 text-xs sm:px-5' + enterClass + '">' +
+            '<div class="col-span-3 sm:col-span-2 font-mono text-tertiary tabular-nums">' + escapeHtml(row.time) + '</div>' +
+            '<div class="col-span-4 sm:col-span-3 truncate font-mono text-mercury">' + escapeHtml(row.branch) + '</div>' +
+            '<div class="col-span-5 sm:col-span-4 truncate text-secondary">' + escapeHtml(row.event) + '</div>' +
+            '<div class="hidden sm:col-span-2 sm:block text-right font-mono text-mercury tabular-nums">' + escapeHtml(amountStr) + '</div>' +
+            '<div class="hidden sm:col-span-1 sm:flex sm:justify-end">' +
+              '<span class="rounded border px-1.5 py-0.5 font-mono text-[10px] ' + getToneClasses(row.tone) + '">' + escapeHtml(row.status) + '</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function prependEvent(entry) {
+      heroState.events.unshift(entry);
+      if (heroState.events.length > 24) {
+        heroState.events.length = 24;
+      }
+      renderKpis();
+      renderStream(true);
+    }
+
+    function updatePauseButton() {
+      if (!pauseBtn || !pauseLabel || !liveDot) return;
+      pauseBtn.setAttribute('aria-pressed', heroState.paused ? 'true' : 'false');
+      if (heroState.paused) {
+        pauseLabel.textContent = 'Paused';
+        pauseBtn.className = 'inline-flex min-h-[34px] items-center gap-1.5 rounded-btn border border-white/[0.14] bg-surface px-2.5 font-mono text-xs font-medium text-secondary hover:text-mercury transition-colors';
+        liveDot.className = 'h-1.5 w-1.5 rounded-full bg-tertiary';
+      } else {
+        pauseLabel.textContent = 'Live';
+        pauseBtn.className = 'inline-flex min-h-[34px] items-center gap-1.5 rounded-btn border border-emerald-telemetry/35 bg-emerald-telemetry/10 px-2.5 font-mono text-xs font-medium text-emerald-telemetry hover:bg-emerald-telemetry/20 transition-colors';
+        liveDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-telemetry';
+      }
+    }
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function () {
+        heroState.paused = !heroState.paused;
+        updatePauseButton();
+      });
+    }
+
+    branchButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        heroState.branchFilter = btn.getAttribute('data-branch-filter') || 'all';
+        branchButtons.forEach(function (other) {
+          var active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          other.className = active
+            ? 'min-h-[30px] rounded border border-cyan bg-cyan/15 px-2 font-mono text-[11px] font-medium text-cyan transition-colors'
+            : 'min-h-[30px] rounded border border-white/[0.10] bg-surface px-2 font-mono text-[11px] text-secondary hover:text-mercury transition-colors';
+        });
+        renderStream(false);
+      });
+    });
+
+    function runVoidSimulation() {
+      prependEvent({
+        time: getTimeNow(),
+        branch: 'Sen Sok',
+        event: 'VOID PIN #0102 · Line item removed + Telegram alert sent',
+        amountUsd: 42.50,
+        status: 'PIN Log',
+        tone: 'amber',
+      });
+    }
+
+    function runOfflineSyncSimulation() {
+      if (heroState.offlineTimer) {
+        clearTimeout(heroState.offlineTimer);
+      }
+      heroState.queueCount = 3;
+      heroState.queueTone = 'amber';
+      heroState.queueLabel = '3 queued · Local SQLite';
+      prependEvent({
+        time: getTimeNow(),
+        branch: 'Tuol Kork',
+        event: 'ISP Drop detected · 3 POS receipts buffered locally',
+        amountUsd: 164.00,
+        status: 'Queued',
+        tone: 'amber',
+      });
+
+      heroState.offlineTimer = setTimeout(function () {
+        heroState.queueCount = 0;
+        heroState.queueTone = 'emerald';
+        heroState.queueLabel = '0 queued · Mesh Synced';
+        heroState.settledUsd += 164.00;
+        prependEvent({
+          time: getTimeNow(),
+          branch: 'Tuol Kork',
+          event: 'Reconnected · 3 queued receipts reconciled to HQ',
+          amountUsd: 164.00,
+          status: 'Synced',
+          tone: 'cyan',
+        });
+      }, 3000);
+    }
+
+    if (simVoidBtn) {
+      simVoidBtn.addEventListener('click', runVoidSimulation);
+    }
+    if (simOfflineBtn) {
+      simOfflineBtn.addEventListener('click', runOfflineSyncSimulation);
+    }
+
+    setInterval(function () {
+      if (heroState.paused || heroState.queueCount > 0) return;
+      var next = STREAM_ROTATION[heroState.tickCursor % STREAM_ROTATION.length];
+      heroState.tickCursor += 1;
+      if (next.addSettled) {
+        heroState.settledUsd += next.amountUsd;
+      }
+      prependEvent({
+        time: getTimeNow(),
+        branch: next.branch,
+        event: next.event,
+        amountUsd: next.amountUsd,
+        status: next.status,
+        tone: next.tone,
+      });
+    }, 4500);
+
+    sharedApi.simulateVoidPin = runVoidSimulation;
+    sharedApi.simulateOfflineSync = runOfflineSyncSimulation;
+    sharedApi.refreshHeroCurrency = function () {
+      renderKpis();
+      renderStream(false);
+    };
+    sharedApi.addHeroSale = function (branch, amountUsd, label) {
+      heroState.settledUsd += amountUsd;
+      prependEvent({
+        time: getTimeNow(),
+        branch: branch,
+        event: label,
+        amountUsd: amountUsd,
+        status: 'Settled',
+        tone: 'emerald',
+      });
+    };
+
+    renderKpis();
+    renderStream(false);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Section 2 (#solutions): Interactive Bento Controls
+  // ---------------------------------------------------------------------------
+  function initSolutionsBento() {
+    // Panel 1: PIN Void Telegram Alert toggle
+    var voidBtn = document.getElementById('toggle-void-alert-btn');
+    var voidPreview = document.getElementById('void-alert-preview');
+    if (voidBtn && voidPreview) {
+      voidBtn.addEventListener('click', function () {
+        var isHidden = voidPreview.hasAttribute('hidden');
+        if (isHidden) {
+          voidPreview.removeAttribute('hidden');
+          voidBtn.setAttribute('aria-expanded', 'true');
+          voidBtn.textContent = 'Hide PIN Void Telegram Alert';
+        } else {
+          voidPreview.setAttribute('hidden', '');
+          voidBtn.setAttribute('aria-expanded', 'false');
+          voidBtn.textContent = 'Preview PIN Void Telegram Alert';
+        }
+      });
+    }
+
+    // Panel 2: Loan-aging bucket readout
+    var agingReadout = document.getElementById('loan-aging-readout');
+    var agingButtons = Array.prototype.slice.call(document.querySelectorAll('[data-aging-bucket]'));
+    var AGING_COPY = {
+      current: { text: 'Current: 80% · $18,450 (24 active contracts)', tone: 'text-emerald-telemetry' },
+      due: { text: 'Due Today: 11% · $2,400 (Telegram reminders sent)', tone: 'text-amber-telemetry' },
+      overdue: { text: 'Overdue 3d+: 9% · $2,150 (Collector escalated)', tone: 'text-alert-telemetry' },
+    };
+
+    agingButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var bucket = btn.getAttribute('data-aging-bucket');
+        var info = AGING_COPY[bucket];
+        if (!info || !agingReadout) return;
+
+        agingReadout.textContent = info.text;
+        agingReadout.className = 'tabular-nums ' + info.tone;
+
+        agingButtons.forEach(function (other) {
+          var active = other === btn;
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+          var ob = other.getAttribute('data-aging-bucket');
+          if (active) {
+            var activeStyle =
+              ob === 'current'
+                ? 'border-emerald-telemetry/35 bg-emerald-telemetry/10 text-emerald-telemetry'
+                : ob === 'due'
+                  ? 'border-amber-telemetry/35 bg-amber-telemetry/10 text-amber-telemetry'
+                  : 'border-alert-telemetry/35 bg-alert-telemetry/10 text-alert-telemetry';
+            other.className = 'rounded border px-2 py-1.5 text-left transition-colors ' + activeStyle;
+          } else {
+            other.className = 'rounded border border-white/[0.10] bg-surface px-2 py-1.5 text-left text-secondary hover:text-mercury transition-colors';
+          }
+        });
+      });
+    });
+
+    // Panel 3: 3-state stock transfer stepper
+    var stepButtons = Array.prototype.slice.call(document.querySelectorAll('[data-transfer-step]'));
+    var stepBadge = document.getElementById('transfer-step-badge');
+    var stepDetail = document.getElementById('transfer-step-detail');
+    var TRANSFER_STEPS = [
+      '13:52:00 ICT · Transfer request #TR-508 created for 24 units; awaiting HQ dispatch scan.',
+      '13:58:44 ICT · 24/24 SKU barcodes scanned onto van by Sokha Chan (HQ Warehouse Bay).',
+      '14:05:19 ICT · Received & locked at Sen Sok (+24 units) with Vanna Meas PIN #0102 sign-off.',
+    ];
+
+    stepButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-transfer-step')) || 0;
+        if (stepBadge) {
+          stepBadge.textContent = 'Step ' + (idx + 1) + ' of 3';
+        }
+        if (stepDetail) {
+          stepDetail.textContent = TRANSFER_STEPS[idx] || TRANSFER_STEPS[0];
+        }
+        stepButtons.forEach(function (other, oIdx) {
+          if (oIdx === idx) {
+            other.setAttribute('aria-current', 'step');
+            other.className = 'min-h-[38px] rounded-btn border border-cyan bg-cyan/15 px-2.5 font-mono text-xs font-medium text-cyan transition-colors';
+          } else {
+            other.removeAttribute('aria-current');
+            other.className = 'min-h-[38px] rounded-btn border border-white/[0.10] bg-surface px-2.5 font-mono text-xs font-medium text-secondary hover:text-mercury transition-colors';
+          }
+        });
+      });
     });
   }
 
-  function formatKhr(usdAmount) {
-    var riel = Math.round((Number(usdAmount) * KHR_RATE) / 100) * 100;
-    return riel.toLocaleString('en-US') + ' ៛';
-  }
-
-  function formatAmount(usdAmount, currencyMode) {
-    if (currencyMode === 'usd') {
-      return formatUsd(usdAmount);
-    }
-    return formatUsd(usdAmount) + ' / ' + formatKhr(usdAmount);
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
+  // ---------------------------------------------------------------------------
+  // Section 3 (#previews): Keyboard & Tab-Driven ERP Inspector
+  // ---------------------------------------------------------------------------
   var TELEMETRY_DATA = {
     pos: [
       {
@@ -405,26 +815,59 @@
     ],
   };
 
-  function getToneClasses(tone) {
-    if (tone === 'emerald') {
-      return 'border-emerald-telemetry/30 bg-emerald-telemetry/10 text-emerald-telemetry';
-    }
-    if (tone === 'amber') {
-      return 'border-amber-telemetry/30 bg-amber-telemetry/10 text-amber-telemetry';
-    }
-    if (tone === 'alert') {
-      return 'border-alert-telemetry/35 bg-alert-telemetry/10 text-alert-telemetry';
-    }
-    return 'border-cyan/35 bg-cyan/10 text-cyan';
-  }
+  var SIM_SALE_TEMPLATES = [
+    {
+      branch: 'Toul Tom Poung HQ · Counter 02',
+      heroBranch: 'Toul Tom Poung HQ',
+      subtitle: 'Bakong KHQR + KHR Change',
+      amountUsd: 86.50,
+      cashier: 'Sokha Chan (PIN #4412)',
+      rail: 'Bakong KHQR ($60.00) + Cash KHR (120,000 ៛)',
+      changeIssued: '12,700 ៛ returned from drawer',
+      items: [
+        { sku: 'SKU-6210', name: 'Schneider Breaker 32A 2P', qty: 4, totalUsd: 62.00 },
+        { sku: 'SKU-1044', name: 'Insulated Pliers Set', qty: 1, totalUsd: 24.50 },
+      ],
+    },
+    {
+      branch: 'Daun Penh Branch · Counter 01',
+      heroBranch: 'Daun Penh',
+      subtitle: 'ABA Transfer + Barcode Print',
+      amountUsd: 134.00,
+      cashier: 'Bopha Lim (PIN #2190)',
+      rail: 'ABA Instant QR ($134.00 exact)',
+      changeIssued: '0 ៛ (Exact digital match)',
+      items: [
+        { sku: 'SKU-3190', name: 'Submersible Water Pump 0.5HP', qty: 1, totalUsd: 118.00 },
+        { sku: 'SKU-2219', name: 'Check Valve Brass 1in', qty: 2, totalUsd: 16.00 },
+      ],
+    },
+    {
+      branch: 'Sen Sok Counter · Counter 02',
+      heroBranch: 'Sen Sok',
+      subtitle: 'Mixed USD Cash + Riel Tender',
+      amountUsd: 49.75,
+      cashier: 'Dara Kim (PIN #1084)',
+      rail: 'Cash USD ($40.00) + Cash KHR (40,000 ៛)',
+      changeIssued: '500 ៛ returned from drawer',
+      items: [
+        { sku: 'SKU-4402', name: 'Ceramic Tile Blade 110mm', qty: 5, totalUsd: 35.00 },
+        { sku: 'SKU-1018', name: 'Safety Goggles Anti-Fog', qty: 3, totalUsd: 14.75 },
+      ],
+    },
+  ];
 
   function initInspector() {
+    var previewsSection = document.getElementById('previews');
     var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-feed-tab]'));
     var panelEl = document.getElementById('inspector-panel');
     var rowsContainer = document.getElementById('inspector-rows');
     var detailContainer = document.getElementById('inspector-detail');
     var dualBtn = document.getElementById('currency-dual-btn');
     var usdBtn = document.getElementById('currency-usd-btn');
+    var filterInput = document.getElementById('inspector-filter');
+    var filterClearBtn = document.getElementById('inspector-filter-clear');
+    var simNewSaleBtn = document.getElementById('sim-new-sale-btn');
 
     if (!tabButtons.length || !panelEl || !rowsContainer || !detailContainer) return;
 
@@ -432,8 +875,33 @@
       activeTab: 'pos',
       selectedIndex: 0,
       currencyMode: 'dual',
+      filterQuery: '',
+      saleSeq: 8892,
+      saleCursor: 0,
       actionNotes: {},
     };
+
+    function getFilteredList() {
+      var list = TELEMETRY_DATA[state.activeTab] || [];
+      var q = state.filterQuery.trim().toLowerCase();
+      if (!q) return list;
+
+      return list.filter(function (row) {
+        var haystack = [
+          row.id,
+          row.title,
+          row.subtitle,
+          row.status,
+          row.cashier || '',
+          row.borrower || '',
+          row.actor || '',
+          row.rail || '',
+          row.collateral || '',
+          row.beforeAfter || '',
+        ].join(' ').toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
 
     function updateCurrencyButtons() {
       var isDual = state.currencyMode === 'dual';
@@ -466,11 +934,17 @@
     }
 
     function renderDetail(record) {
-      if (!record) return;
+      if (!record) {
+        detailContainer.innerHTML =
+          '<div class="rounded-bento border border-white/[0.08] bg-surface p-5 font-mono text-xs text-secondary">' +
+            'No matching record selected. Adjust or clear the filter to inspect branch telemetry.' +
+          '</div>';
+        return;
+      }
+
       var badgeClass = getToneClasses(record.tone);
       var noteKey = state.activeTab + ':' + record.id;
       var actionNote = state.actionNotes[noteKey] || '';
-
       var bodyHtml = '';
 
       if (state.activeTab === 'pos') {
@@ -615,8 +1089,7 @@
       var actionBtn = document.getElementById('inspector-action-btn');
       if (actionBtn) {
         actionBtn.addEventListener('click', function () {
-          var now = new Date();
-          var timeStr = now.toTimeString().slice(0, 8);
+          var timeStr = getTimeNow();
           state.actionNotes[noteKey] =
             state.activeTab === 'loans'
               ? 'Telegram payment reminder queued for ' + record.id + ' at ' + timeStr + ' ICT.'
@@ -627,12 +1100,33 @@
     }
 
     function renderRows(focusSelected) {
-      var list = TELEMETRY_DATA[state.activeTab] || [];
+      var list = getFilteredList();
       if (state.selectedIndex >= list.length) {
         state.selectedIndex = 0;
       }
 
       rowsContainer.innerHTML = '';
+
+      if (!list.length) {
+        rowsContainer.innerHTML =
+          '<div class="px-4 py-8 text-center">' +
+            '<p class="font-mono text-xs text-secondary">No telemetry rows match "' + escapeHtml(state.filterQuery) + '".</p>' +
+            '<button id="inspector-empty-reset" type="button" class="mt-3 min-h-[36px] rounded-btn border border-white/[0.14] bg-panel px-3 font-mono text-xs text-cyan hover:bg-active">Reset filter</button>' +
+          '</div>';
+        var emptyReset = document.getElementById('inspector-empty-reset');
+        if (emptyReset && filterInput) {
+          emptyReset.addEventListener('click', function () {
+            state.filterQuery = '';
+            filterInput.value = '';
+            if (filterClearBtn) filterClearBtn.classList.add('hidden');
+            state.selectedIndex = 0;
+            renderRows(false);
+            filterInput.focus();
+          });
+        }
+        renderDetail(null);
+        return;
+      }
 
       list.forEach(function (row, idx) {
         var isSelected = idx === state.selectedIndex;
@@ -683,12 +1177,26 @@
       renderDetail(list[state.selectedIndex]);
     }
 
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      state.selectedIndex = 0;
+      renderTabs();
+      renderRows(false);
+    }
+
+    function setCurrencyMode(mode) {
+      state.currencyMode = mode === 'usd' ? 'usd' : 'dual';
+      sharedApi.currencyMode = state.currencyMode;
+      updateCurrencyButtons();
+      renderRows(false);
+      if (sharedApi.refreshHeroCurrency) {
+        sharedApi.refreshHeroCurrency();
+      }
+    }
+
     tabButtons.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
-        state.activeTab = btn.getAttribute('data-feed-tab');
-        state.selectedIndex = 0;
-        renderTabs();
-        renderRows(false);
+        switchTab(btn.getAttribute('data-feed-tab'));
       });
 
       btn.addEventListener('keydown', function (event) {
@@ -701,65 +1209,337 @@
         if (nextIdx !== null) {
           event.preventDefault();
           var targetTab = tabButtons[nextIdx];
-          state.activeTab = targetTab.getAttribute('data-feed-tab');
-          state.selectedIndex = 0;
-          renderTabs();
-          renderRows(false);
+          switchTab(targetTab.getAttribute('data-feed-tab'));
           targetTab.focus();
         }
       });
     });
 
+    function moveSelection(delta, focusRow) {
+      var list = getFilteredList();
+      if (!list.length) return;
+      state.selectedIndex = (state.selectedIndex + delta + list.length) % list.length;
+      renderRows(focusRow);
+    }
+
     rowsContainer.addEventListener('keydown', function (event) {
-      var list = TELEMETRY_DATA[state.activeTab] || [];
+      var list = getFilteredList();
       if (!list.length) return;
 
-      var nextIndex = null;
-      if (event.key === 'ArrowDown') {
-        nextIndex = (state.selectedIndex + 1) % list.length;
-      } else if (event.key === 'ArrowUp') {
-        nextIndex = (state.selectedIndex - 1 + list.length) % list.length;
+      var handled = true;
+      if (event.key === 'ArrowDown' || event.key === 'j' || event.key === 'J') {
+        moveSelection(1, true);
+      } else if (event.key === 'ArrowUp' || event.key === 'k' || event.key === 'K') {
+        moveSelection(-1, true);
       } else if (event.key === 'Home') {
-        nextIndex = 0;
+        state.selectedIndex = 0;
+        renderRows(true);
       } else if (event.key === 'End') {
-        nextIndex = list.length - 1;
+        state.selectedIndex = list.length - 1;
+        renderRows(true);
+      } else {
+        handled = false;
       }
 
-      if (nextIndex !== null) {
+      if (handled) {
         event.preventDefault();
-        state.selectedIndex = nextIndex;
-        renderRows(true);
       }
     });
 
+    // Allow J / K row navigation anywhere inside #previews when not typing in filter input
+    if (previewsSection) {
+      previewsSection.addEventListener('keydown', function (event) {
+        var tag = event.target && event.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (rowsContainer.contains(event.target)) return;
+        if (event.key === 'j' || event.key === 'J') {
+          event.preventDefault();
+          moveSelection(1, false);
+        } else if (event.key === 'k' || event.key === 'K') {
+          event.preventDefault();
+          moveSelection(-1, false);
+        }
+      });
+    }
+
+    if (filterInput) {
+      filterInput.addEventListener('input', function () {
+        state.filterQuery = filterInput.value;
+        state.selectedIndex = 0;
+        if (filterClearBtn) {
+          filterClearBtn.classList.toggle('hidden', !state.filterQuery.trim());
+        }
+        renderRows(false);
+      });
+    }
+
+    if (filterClearBtn && filterInput) {
+      filterClearBtn.addEventListener('click', function () {
+        state.filterQuery = '';
+        filterInput.value = '';
+        filterClearBtn.classList.add('hidden');
+        state.selectedIndex = 0;
+        renderRows(false);
+        filterInput.focus();
+      });
+    }
+
+    if (simNewSaleBtn) {
+      simNewSaleBtn.addEventListener('click', function () {
+        var tpl = SIM_SALE_TEMPLATES[state.saleCursor % SIM_SALE_TEMPLATES.length];
+        var saleId = 'POS-' + state.saleSeq;
+        var timeNow = getTimeNow();
+        state.saleSeq += 1;
+        state.saleCursor += 1;
+
+        var newSale = {
+          id: saleId,
+          title: tpl.branch,
+          subtitle: tpl.subtitle,
+          amountUsd: tpl.amountUsd,
+          status: 'Settled',
+          tone: 'emerald',
+          timestamp: '2026-12-01 ' + timeNow + ' ICT',
+          cashier: tpl.cashier,
+          rail: tpl.rail,
+          changeIssued: tpl.changeIssued,
+          backupSync: 'Cloud + Local NAS · ' + timeNow + ' ICT',
+          items: tpl.items,
+          auditTrail: [
+            timeNow + ' · Barcode basket totaled at 4,050 ៛ rate',
+            timeNow + ' · Payment verified and drawer reconciled',
+            timeNow + ' · Thermal receipt printed + backup mirrored',
+          ],
+        };
+
+        TELEMETRY_DATA.pos.unshift(newSale);
+        state.filterQuery = '';
+        if (filterInput) filterInput.value = '';
+        if (filterClearBtn) filterClearBtn.classList.add('hidden');
+        state.activeTab = 'pos';
+        state.selectedIndex = 0;
+        renderTabs();
+        renderRows(false);
+
+        if (sharedApi.addHeroSale) {
+          sharedApi.addHeroSale(tpl.heroBranch, tpl.amountUsd, saleId + ' · ' + tpl.subtitle);
+        }
+      });
+    }
+
     if (dualBtn) {
       dualBtn.addEventListener('click', function () {
-        state.currencyMode = 'dual';
-        updateCurrencyButtons();
-        renderRows(false);
+        setCurrencyMode('dual');
       });
     }
 
     if (usdBtn) {
       usdBtn.addEventListener('click', function () {
-        state.currencyMode = 'usd';
-        updateCurrencyButtons();
-        renderRows(false);
+        setCurrencyMode('usd');
       });
     }
+
+    sharedApi.switchInspectorTab = switchTab;
+    sharedApi.setCurrencyMode = setCurrencyMode;
 
     renderTabs();
     updateCurrencyButtons();
     renderRows(false);
   }
 
+  // ---------------------------------------------------------------------------
+  // Section 4 (#process): Interactive 4-Phase Cycle Bar
+  // ---------------------------------------------------------------------------
+  function initProcessCycle() {
+    var phaseButtons = Array.prototype.slice.call(document.querySelectorAll('[data-cycle-phase]'));
+    var progressBar = document.getElementById('cycle-progress-bar');
+    var progressLabel = document.getElementById('cycle-progress-label');
+    var deliverablePanel = document.getElementById('process-deliverable-panel');
+    if (!phaseButtons.length || !deliverablePanel) return;
+
+    var PHASES = [
+      {
+        title: 'Phase 01 Deliverable · Signed Rule Matrix',
+        desc: 'Complete inventory of branch roles, 4,050 ៛ rounding rules, collateral interest math, and Excel column mapping before build begins.',
+        gate: 'Gate: Owner Rule Sign-Off',
+        width: '25%',
+        counter: 'Phase 01 / 04 Active',
+      },
+      {
+        title: 'Phase 02 Deliverable · Screen & Receipt Blueprint',
+        desc: 'Approved Khmer and English 80mm thermal receipt layout, cashier void PIN prompts, and branch warehouse permission tree.',
+        gate: 'Gate: Layout & PIN Tree Approval',
+        width: '50%',
+        counter: 'Phase 02 / 04 Active',
+      },
+      {
+        title: 'Phase 03 Deliverable · Staging Build & Clean Migration',
+        desc: 'Working software loaded with your cleaned opening balances, verified against offline LAN queueing and dual-currency drawer math.',
+        gate: 'Gate: Parallel Balance Check',
+        width: '75%',
+        counter: 'Phase 03 / 04 Active',
+      },
+      {
+        title: 'Phase 04 Deliverable · Branch Cutover & Direct SLA',
+        desc: 'On-site cashier and collector training across your Phnom Penh outlets, live evening Telegram closeouts, and direct engineer support.',
+        gate: 'Gate: Live Drawer Reconciliation',
+        width: '100%',
+        counter: 'Phase 04 / 04 Active',
+      },
+    ];
+
+    function selectPhase(index) {
+      var phase = PHASES[index] || PHASES[0];
+      if (progressBar) progressBar.style.width = phase.width;
+      if (progressLabel) progressLabel.textContent = phase.counter;
+
+      phaseButtons.forEach(function (btn, idx) {
+        var active = idx === index;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'flex h-full w-full flex-col items-start bg-panel p-6 text-left transition-colors'
+          : 'flex h-full w-full flex-col items-start p-6 text-left transition-colors hover:bg-panel/80';
+        var labelSpan = btn.querySelector('span');
+        if (labelSpan) {
+          labelSpan.className = active
+            ? 'font-mono text-xs font-medium text-cyan tabular-nums'
+            : 'font-mono text-xs font-medium text-tertiary tabular-nums';
+        }
+      });
+
+      deliverablePanel.innerHTML =
+        '<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">' +
+          '<div>' +
+            '<div class="font-mono text-xs text-cyan">' + escapeHtml(phase.title) + '</div>' +
+            '<p class="mt-1 text-sm text-mercury">' + escapeHtml(phase.desc) + '</p>' +
+          '</div>' +
+          '<div class="shrink-0 rounded border border-white/[0.10] bg-surface px-3 py-1.5 font-mono text-xs text-emerald-telemetry">' +
+            escapeHtml(phase.gate) +
+          '</div>' +
+        '</div>';
+    }
+
+    phaseButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-cycle-phase')) || 0;
+        selectPhase(idx);
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Section 5 (#why-us): Continuity Micro-Controls
+  // ---------------------------------------------------------------------------
+  function initContinuityControls() {
+    var verifyBtn = document.getElementById('verify-backup-btn');
+    var backupOut = document.getElementById('backup-hash-output');
+    var offlineBtn = document.getElementById('test-offline-queue-btn');
+    var offlineOut = document.getElementById('offline-queue-output');
+    var offlineCountdownTimer = null;
+
+    if (verifyBtn && backupOut) {
+      verifyBtn.addEventListener('click', function () {
+        var timeNow = getTimeNow();
+        backupOut.className = 'font-mono text-xs text-emerald-telemetry tabular-nums';
+        backupOut.textContent = 'Verified sha256:4c8e...91a0 · Match 100% (' + timeNow + ' ICT)';
+      });
+    }
+
+    if (offlineBtn && offlineOut) {
+      offlineBtn.addEventListener('click', function () {
+        if (offlineCountdownTimer) {
+          clearInterval(offlineCountdownTimer);
+        }
+        var remaining = 3;
+        offlineBtn.disabled = true;
+        offlineOut.className = 'font-mono text-xs text-amber-telemetry tabular-nums';
+        offlineOut.textContent = 'ISP Offline · Queued 3 receipts locally (' + remaining + 's)...';
+
+        if (sharedApi.simulateOfflineSync) {
+          sharedApi.simulateOfflineSync();
+        }
+
+        offlineCountdownTimer = setInterval(function () {
+          remaining -= 1;
+          if (remaining > 0) {
+            offlineOut.textContent = 'ISP Offline · Queued 3 receipts locally (' + remaining + 's)...';
+          } else {
+            clearInterval(offlineCountdownTimer);
+            offlineCountdownTimer = null;
+            offlineBtn.disabled = false;
+            offlineOut.className = 'font-mono text-xs text-emerald-telemetry tabular-nums';
+            offlineOut.textContent = 'Reconnected · 3/3 queued receipts synced with 0 drift';
+          }
+        }, 1000);
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Section 7 (#contact): Scope Chips & Consultation Form
+  // ---------------------------------------------------------------------------
   function initConsultationForm() {
     var form = document.getElementById('consultation-form');
     var confirmation = document.getElementById('form-confirmation');
     var summaryList = document.getElementById('confirmation-summary');
     var telegramBtn = document.getElementById('prefilled-telegram-link');
     var resetBtn = document.getElementById('reset-form-btn');
+    var scopeChips = Array.prototype.slice.call(document.querySelectorAll('[data-scope-chip]'));
+    var workflowInput = document.getElementById('field-workflow');
     if (!form || !confirmation || !summaryList) return;
+
+    var selectedModules = [];
+
+    function syncWorkflowModules() {
+      if (!workflowInput) return;
+      var current = workflowInput.value.replace(/^Selected modules:[^\n]*\n?/i, '').trim();
+      if (selectedModules.length) {
+        var prefix = 'Selected modules: ' + selectedModules.join(', ');
+        workflowInput.value = current ? prefix + '\n' + current : prefix;
+      } else {
+        workflowInput.value = current;
+      }
+      workflowInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function toggleScopeChip(chipName, forceOn) {
+      var targetChip = scopeChips.find(function (el) {
+        return el.getAttribute('data-scope-chip') === chipName;
+      });
+      if (!targetChip) return;
+
+      var idx = selectedModules.indexOf(chipName);
+      var shouldSelect = typeof forceOn === 'boolean' ? forceOn : idx === -1;
+
+      if (shouldSelect && idx === -1) {
+        selectedModules.push(chipName);
+        targetChip.setAttribute('aria-pressed', 'true');
+      } else if (!shouldSelect && idx !== -1) {
+        selectedModules.splice(idx, 1);
+        targetChip.setAttribute('aria-pressed', 'false');
+      }
+      syncWorkflowModules();
+    }
+
+    scopeChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        toggleScopeChip(chip.getAttribute('data-scope-chip'));
+      });
+    });
+
+    sharedApi.selectScopeModule = function (moduleName) {
+      toggleScopeChip(moduleName, true);
+      var contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      var businessInput = document.getElementById('field-business');
+      if (businessInput) {
+        setTimeout(function () {
+          businessInput.focus();
+        }, 250);
+      }
+    };
 
     var fields = [
       {
@@ -846,7 +1626,7 @@
         '</div>' +
         '<div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-white/[0.08] pb-2">' +
           '<dt class="font-mono text-xs text-secondary">Primary Workflow</dt>' +
-          '<dd class="font-medium text-mercury">' + escapeHtml(workflowPain) + '</dd>' +
+          '<dd class="font-medium text-mercury whitespace-pre-line">' + escapeHtml(workflowPain) + '</dd>' +
         '</div>' +
         '<div class="flex flex-col sm:flex-row sm:justify-between gap-1">' +
           '<dt class="font-mono text-xs text-secondary">Reply Contact</dt>' +
@@ -875,6 +1655,10 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         form.reset();
+        selectedModules = [];
+        scopeChips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', 'false');
+        });
         fields.forEach(function (fieldObj) {
           setFieldError(fieldObj, '');
         });
@@ -887,10 +1671,312 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Global Ctrl+K / '/' Command Palette Modal
+  // ---------------------------------------------------------------------------
+  function initCommandPalette() {
+    var modal = document.getElementById('cmd-palette-modal');
+    var dialog = document.getElementById('cmd-palette-dialog');
+    var input = document.getElementById('cmd-palette-input');
+    var listEl = document.getElementById('cmd-palette-list');
+    var closeBtn = document.getElementById('cmd-palette-close');
+    var triggers = [
+      document.getElementById('nav-cmd-trigger'),
+      document.getElementById('hero-cmd-trigger'),
+      document.getElementById('mobile-cmd-trigger'),
+    ].filter(Boolean);
+
+    if (!modal || !dialog || !input || !listEl) return;
+
+    var lastFocusEl = null;
+    var activeIndex = 0;
+
+    function scrollToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    var COMMANDS = [
+      {
+        id: 'sim-offline',
+        group: 'Simulate',
+        label: 'Simulate ISP Drop (3s Local Queue)',
+        hint: 'Hero + Sync',
+        run: function () {
+          scrollToSection('hero');
+          if (sharedApi.simulateOfflineSync) sharedApi.simulateOfflineSync();
+        },
+      },
+      {
+        id: 'sim-void',
+        group: 'Simulate',
+        label: 'Inject Void Override (Manager PIN #0102)',
+        hint: 'Audit Alert',
+        run: function () {
+          scrollToSection('hero');
+          if (sharedApi.simulateVoidPin) sharedApi.simulateVoidPin();
+        },
+      },
+      {
+        id: 'tab-pos',
+        group: 'Inspector',
+        label: 'Switch Inspector to Branch POS Feed',
+        hint: '#previews · POS',
+        run: function () {
+          if (sharedApi.switchInspectorTab) sharedApi.switchInspectorTab('pos');
+          scrollToSection('previews');
+        },
+      },
+      {
+        id: 'tab-loans',
+        group: 'Inspector',
+        label: 'Switch Inspector to Loan Portfolio & Overdue Watch',
+        hint: '#previews · Loans',
+        run: function () {
+          if (sharedApi.switchInspectorTab) sharedApi.switchInspectorTab('loans');
+          scrollToSection('previews');
+        },
+      },
+      {
+        id: 'tab-audit',
+        group: 'Inspector',
+        label: 'Switch Inspector to Inventory & Staff Audit Log',
+        hint: '#previews · Audit',
+        run: function () {
+          if (sharedApi.switchInspectorTab) sharedApi.switchInspectorTab('audit');
+          scrollToSection('previews');
+        },
+      },
+      {
+        id: 'fx-toggle',
+        group: 'Currency',
+        label: 'Toggle Dual $ + ៛ vs USD $ Display',
+        hint: '4,050 ៛ Rate',
+        run: function () {
+          var nextMode = sharedApi.currencyMode === 'dual' ? 'usd' : 'dual';
+          if (sharedApi.setCurrencyMode) sharedApi.setCurrencyMode(nextMode);
+        },
+      },
+      {
+        id: 'scope-pos',
+        group: 'Scope',
+        label: 'Book Consultation: Multi-Branch POS',
+        hint: '#contact',
+        run: function () {
+          if (sharedApi.selectScopeModule) sharedApi.selectScopeModule('Multi-Branch POS');
+        },
+      },
+      {
+        id: 'scope-loan',
+        group: 'Scope',
+        label: 'Book Consultation: Loan & Pawn Ledger',
+        hint: '#contact',
+        run: function () {
+          if (sharedApi.selectScopeModule) sharedApi.selectScopeModule('Loan & Pawn');
+        },
+      },
+      {
+        id: 'scope-erp',
+        group: 'Scope',
+        label: 'Book Consultation: Warehouse ERP',
+        hint: '#contact',
+        run: function () {
+          if (sharedApi.selectScopeModule) sharedApi.selectScopeModule('Warehouse ERP');
+        },
+      },
+      {
+        id: 'jump-solutions',
+        group: 'Navigate',
+        label: 'Jump to Operational Modules (#solutions)',
+        hint: 'Section 02',
+        run: function () { scrollToSection('solutions'); },
+      },
+      {
+        id: 'jump-process',
+        group: 'Navigate',
+        label: 'Jump to 4-Phase Delivery Cycle (#process)',
+        hint: 'Section 04',
+        run: function () { scrollToSection('process'); },
+      },
+      {
+        id: 'jump-why',
+        group: 'Navigate',
+        label: 'Jump to Offline & Backup Guarantees (#why-us)',
+        hint: 'Section 05',
+        run: function () { scrollToSection('why-us'); },
+      },
+      {
+        id: 'jump-about',
+        group: 'Navigate',
+        label: 'Jump to Toul Tom Poung Studio (#about)',
+        hint: 'Section 06',
+        run: function () { scrollToSection('about'); },
+      },
+    ];
+
+    function getMatches() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) return COMMANDS;
+      return COMMANDS.filter(function (cmd) {
+        return (cmd.label + ' ' + cmd.group + ' ' + cmd.hint).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    function renderCommands() {
+      var matches = getMatches();
+      if (activeIndex >= matches.length) {
+        activeIndex = 0;
+      }
+
+      if (!matches.length) {
+        listEl.innerHTML =
+          '<div class="px-3 py-6 text-center font-mono text-xs text-secondary">No commands match "' +
+          escapeHtml(input.value) +
+          '".</div>';
+        return;
+      }
+
+      listEl.innerHTML = matches.map(function (cmd, idx) {
+        var selected = idx === activeIndex;
+        return (
+          '<button type="button" role="option" data-cmd-idx="' + idx + '" aria-selected="' + (selected ? 'true' : 'false') + '" class="cmd-item">' +
+            '<span class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="rounded border border-white/[0.10] bg-panel px-1.5 py-0.5 font-mono text-[10px] text-cyan shrink-0">' + escapeHtml(cmd.group) + '</span>' +
+              '<span class="truncate text-sm font-medium">' + escapeHtml(cmd.label) + '</span>' +
+            '</span>' +
+            '<span class="font-mono text-xs text-tertiary shrink-0">' + escapeHtml(cmd.hint) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      listEl.querySelectorAll('[data-cmd-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-cmd-idx'));
+          executeCommand(matches[idx]);
+        });
+      });
+    }
+
+    function closePalette(restoreFocus) {
+      if (modal.hasAttribute('hidden')) return;
+      modal.setAttribute('hidden', '');
+      modal.classList.add('hidden');
+      if (restoreFocus && lastFocusEl && typeof lastFocusEl.focus === 'function') {
+        lastFocusEl.focus();
+      }
+    }
+
+    function executeCommand(cmd) {
+      if (!cmd) return;
+      closePalette(false);
+      cmd.run();
+    }
+
+    function openPalette() {
+      lastFocusEl = document.activeElement;
+      input.value = '';
+      activeIndex = 0;
+      modal.removeAttribute('hidden');
+      modal.classList.remove('hidden');
+      renderCommands();
+      input.focus();
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mobileMenu = document.getElementById('mobile-menu');
+        var toggleBtn = document.getElementById('mobile-menu-toggle');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden') && toggleBtn) {
+          mobileMenu.classList.add('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+        openPalette();
+      });
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        closePalette(true);
+      });
+    }
+
+    modal.addEventListener('click', function (event) {
+      if (!dialog.contains(event.target)) {
+        closePalette(true);
+      }
+    });
+
+    input.addEventListener('input', function () {
+      activeIndex = 0;
+      renderCommands();
+    });
+
+    input.addEventListener('keydown', function (event) {
+      var matches = getMatches();
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (matches.length) {
+          activeIndex = (activeIndex + 1) % matches.length;
+          renderCommands();
+        }
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (matches.length) {
+          activeIndex = (activeIndex - 1 + matches.length) % matches.length;
+          renderCommands();
+        }
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (matches[activeIndex]) {
+          executeCommand(matches[activeIndex]);
+        }
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        closePalette(true);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      var isCmdK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+      var activeEl = document.activeElement;
+      var inField =
+        activeEl &&
+        (activeEl.tagName === 'INPUT' ||
+          activeEl.tagName === 'TEXTAREA' ||
+          activeEl.tagName === 'SELECT' ||
+          activeEl.isContentEditable);
+
+      if (isCmdK) {
+        event.preventDefault();
+        if (modal.hasAttribute('hidden')) openPalette();
+        else closePalette(true);
+        return;
+      }
+
+      if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !inField) {
+        event.preventDefault();
+        openPalette();
+        return;
+      }
+
+      if (event.key === 'Escape' && !modal.hasAttribute('hidden')) {
+        event.preventDefault();
+        closePalette(true);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     hydrateBayonConfig();
     initMobileNav();
+    initHeroConsole();
+    initSolutionsBento();
     initInspector();
+    initProcessCycle();
+    initContinuityControls();
     initConsultationForm();
+    initCommandPalette();
   });
 })();

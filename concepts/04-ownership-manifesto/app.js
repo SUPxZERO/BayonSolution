@@ -14,7 +14,7 @@
   var KHR_RATE = Number(config.khrRate) || 4050;
 
   // ---------------------------------------------------------------------------
-  // 1. Hydrate Contact Links from window.BAYON_CONFIG
+  // 1. Hydrate Contact Links & Exchange Rate from window.BAYON_CONFIG
   // ---------------------------------------------------------------------------
   function hydrateConfigLinks() {
     var telegramLinks = document.querySelectorAll('[data-bayon-telegram]');
@@ -93,7 +93,99 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Section 3 Interactive Business-Rule Configurator + Live System Sheet
+  // 3. Hero Interactive Hook: "Redline the SaaS Trap" 3-Tab Paper Card
+  // ---------------------------------------------------------------------------
+  function initRedlineTabs() {
+    var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-redline-tab]'));
+    if (!tabButtons.length) {
+      return;
+    }
+
+    var panels = {
+      foreign: document.getElementById('panel-redline-foreign'),
+      freelancer: document.getElementById('panel-redline-freelancer'),
+      bayon: document.getElementById('panel-redline-bayon'),
+    };
+    var statusPill = document.getElementById('redline-status-pill');
+    var quickBtn = document.getElementById('redline-quick-compare');
+
+    function selectTab(key, moveFocus) {
+      tabButtons.forEach(function (btn) {
+        var btnKey = btn.getAttribute('data-redline-tab');
+        var isSelected = btnKey === key;
+        btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          btn.classList.add('bg-sheet', 'text-ink');
+          btn.classList.remove('bg-highlight/60', 'text-secondary');
+          if (moveFocus) btn.focus();
+        } else {
+          btn.classList.remove('bg-sheet', 'text-ink');
+          btn.classList.add('bg-highlight/60', 'text-secondary');
+        }
+      });
+
+      Object.keys(panels).forEach(function (panelKey) {
+        var panel = panels[panelKey];
+        if (!panel) return;
+        if (panelKey === key) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      if (statusPill) {
+        if (key === 'bayon') {
+          statusPill.textContent = '4 Rules Owned';
+          statusPill.className = 'ink-stamp bg-forest-soft text-forest';
+        } else if (key === 'freelancer') {
+          statusPill.textContent = '4 Support Gaps';
+          statusPill.className = 'ink-stamp text-[#B92B14] bg-white';
+        } else {
+          statusPill.textContent = '4 Broken Promises';
+          statusPill.className = 'ink-stamp text-[#B92B14] bg-white';
+        }
+      }
+
+      if (quickBtn) {
+        if (key === 'bayon') {
+          quickBtn.textContent = 'Re-check Foreign SaaS Traps \u2192';
+        } else {
+          quickBtn.textContent = 'Inspect Bayon Ownership \u2192';
+        }
+      }
+    }
+
+    tabButtons.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-redline-tab') || 'foreign';
+        selectTab(key, false);
+      });
+
+      btn.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          var dir = event.key === 'ArrowRight' ? 1 : -1;
+          var nextIdx = (idx + dir + tabButtons.length) % tabButtons.length;
+          var nextKey = tabButtons[nextIdx].getAttribute('data-redline-tab') || 'foreign';
+          selectTab(nextKey, true);
+        }
+      });
+    });
+
+    if (quickBtn) {
+      quickBtn.addEventListener('click', function () {
+        var bayonTab = document.getElementById('tab-redline-bayon');
+        var isBayonActive = bayonTab && bayonTab.getAttribute('aria-selected') === 'true';
+        selectTab(isBayonActive ? 'foreign' : 'bayon', false);
+      });
+    }
+
+    selectTab('foreign', false);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Section 3: Custom Rule Controls + 3-Tab Paper Specification Binder
   // ---------------------------------------------------------------------------
   function initRuleConfigurator() {
     var state = {
@@ -102,6 +194,7 @@
       warehouseApproval: true, // true = 2-step branch transfer approval
       voidAlert: true,         // true = void receipt triggers owner Telegram alert
       voidSimulatedCount: 0,
+      activeBinderTab: 'loan', // 'loan' | 'receipt' | 'custody'
     };
 
     var loanButtons = document.querySelectorAll('[data-rule-loan]');
@@ -117,7 +210,18 @@
       return;
     }
 
-    // Output elements inside the crisp proof sheet
+    // Paper Binder Tabs & Panels
+    var binderTabs = Array.prototype.slice.call(document.querySelectorAll('[data-binder-tab]'));
+    var binderPanels = {
+      loan: document.getElementById('binder-panel-loan'),
+      receipt: document.getElementById('binder-panel-receipt'),
+      custody: document.getElementById('binder-panel-custody'),
+    };
+    var dotLoan = document.getElementById('binder-dot-loan');
+    var dotReceipt = document.getElementById('binder-dot-receipt');
+    var dotCustody = document.getElementById('binder-dot-custody');
+
+    // Output elements inside the 3-Tab Paper Binder
     var outLoanTitle = document.getElementById('sheet-loan-title');
     var outLoanBadge = document.getElementById('sheet-loan-badge');
     var outLoanM1 = document.getElementById('sheet-loan-m1');
@@ -129,6 +233,7 @@
     var outCurrChange = document.getElementById('sheet-currency-change');
     var outCurrRounding = document.getElementById('sheet-currency-rounding');
 
+    var outCustodyOverall = document.getElementById('sheet-custody-overall-stamp');
     var outWhBadge = document.getElementById('sheet-warehouse-badge');
     var outWhStatus = document.getElementById('sheet-warehouse-status');
     var outWhDetail = document.getElementById('sheet-warehouse-detail');
@@ -145,23 +250,22 @@
     }
 
     function computeLoanPreview(formula) {
-      // Sample $2,400 collateralized SME loan, 1.8% monthly rate, 6 months
       var principal = 2400;
       var rate = 0.018;
       var months = 6;
       var principalPerMonth = principal / months; // $400.00
 
       if (formula === 'reducing') {
-        var m1Int = principal * rate; // $43.20
-        var m3Int = (principal - principalPerMonth * 2) * rate; // $28.80
-        var m6Int = (principal - principalPerMonth * 5) * rate; // $7.20
+        var m1Int = principal * rate;
+        var m3Int = (principal - principalPerMonth * 2) * rate;
+        var m6Int = (principal - principalPerMonth * 5) * rate;
         var totalInt = 0;
         for (var i = 0; i < months; i++) {
           totalInt += (principal - principalPerMonth * i) * rate;
         }
         return {
           title: 'Reducing-Balance (1.8%/mo on remaining $2,400)',
-          badge: 'REDUCING',
+          badge: 'ENFORCED · REDUCING',
           m1: formatUsd(principalPerMonth + m1Int) + ' ($400 + ' + formatUsd(m1Int) + ')',
           m3: formatUsd(principalPerMonth + m3Int) + ' ($400 + ' + formatUsd(m3Int) + ')',
           m6: formatUsd(principalPerMonth + m6Int) + ' ($400 + ' + formatUsd(m6Int) + ')',
@@ -169,11 +273,11 @@
         };
       }
 
-      var flatInt = principal * rate; // $43.20 every month
-      var flatPayment = principalPerMonth + flatInt; // $443.20
+      var flatInt = principal * rate;
+      var flatPayment = principalPerMonth + flatInt;
       return {
         title: 'Flat Monthly (1.8%/mo on original $2,400)',
-        badge: 'FLAT RATE',
+        badge: 'ENFORCED · FLAT RATE',
         m1: formatUsd(flatPayment) + ' ($400 + ' + formatUsd(flatInt) + ')',
         m3: formatUsd(flatPayment) + ' ($400 + ' + formatUsd(flatInt) + ')',
         m6: formatUsd(flatPayment) + ' ($400 + ' + formatUsd(flatInt) + ')',
@@ -216,6 +320,27 @@
       return lines.join('\n');
     }
 
+    function renderBinderTabs(moveFocus) {
+      binderTabs.forEach(function (tab) {
+        var key = tab.getAttribute('data-binder-tab');
+        var isSelected = key === state.activeBinderTab;
+        tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected && moveFocus) {
+          tab.focus();
+        }
+      });
+
+      Object.keys(binderPanels).forEach(function (key) {
+        var panel = binderPanels[key];
+        if (!panel) return;
+        if (key === state.activeBinderTab) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
     function render() {
       // Loan radio pills
       loanButtons.forEach(function (btn) {
@@ -240,81 +365,89 @@
       updateSwitchButton(warehouseBtn, state.warehouseApproval, '2-Step PIN', 'Direct Deduct');
       updateSwitchButton(voidBtn, state.voidAlert, 'Telegram Alert On', 'Local Log Only');
 
-      // Update Loan preview
+      // Tab 01: Loan Card
       var loan = computeLoanPreview(state.loanFormula);
       if (outLoanTitle) outLoanTitle.textContent = loan.title;
       if (outLoanBadge) {
         outLoanBadge.textContent = loan.badge;
-        outLoanBadge.className =
-          state.loanFormula === 'reducing'
-            ? 'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white'
-            : 'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-ink text-paper';
+        outLoanBadge.className = 'ink-stamp bg-forest-soft text-forest';
       }
       if (outLoanM1) outLoanM1.textContent = loan.m1;
       if (outLoanM3) outLoanM3.textContent = loan.m3;
       if (outLoanM6) outLoanM6.textContent = loan.m6;
       if (outLoanTotalInt) outLoanTotalInt.textContent = loan.totalInt;
+      if (dotLoan) dotLoan.className = 'w-2 h-2 rounded-full bg-forest';
 
-      // Update Dual Currency preview: Ticket $14.35, Cash Paid $20.00 -> $5.65 change
-      // With KHR change rounding at 4,050: $5.00 USD + $0.65 * 4050 = 2,632.5 -> 2,600 KHR
+      // Tab 02: Counter Receipt
       if (outCurrBadge && outCurrChange && outCurrRounding) {
         if (state.dualCurrency) {
-          var exactFractionKhr = 0.65 * KHR_RATE; // 2632.5
-          var roundedKhr = Math.round(exactFractionKhr / 100) * 100; // 2600
-          outCurrBadge.textContent = '1 USD = ' + KHR_RATE.toLocaleString('en-US') + ' \u17DB';
-          outCurrBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white tabular-nums';
+          var exactFractionKhr = 0.65 * KHR_RATE;
+          var roundedKhr = Math.round(exactFractionKhr / 100) * 100;
+          outCurrBadge.textContent = 'ENFORCED · ' + KHR_RATE.toLocaleString('en-US') + ' \u17DB';
+          outCurrBadge.className = 'ink-stamp bg-forest-soft text-forest tabular-nums';
           outCurrChange.textContent = '$5.00 + ' + roundedKhr.toLocaleString('en-US') + ' \u17DB';
           outCurrRounding.textContent =
             'Bill $14.35, cash $20.00. Exact $0.65 (' +
             Math.round(exactFractionKhr).toLocaleString('en-US') +
             ' \u17DB) auto-rounded to nearest 100 \u17DB.';
+          if (dotReceipt) dotReceipt.className = 'w-2 h-2 rounded-full bg-forest';
         } else {
-          outCurrBadge.textContent = 'USD EXACT';
-          outCurrBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-highlight text-ink border border-rule tabular-nums';
+          outCurrBadge.textContent = 'UNPROTECTED · MANUAL RIEL';
+          outCurrBadge.className = 'ink-stamp bg-red-50 text-[#B92B14]';
           outCurrChange.textContent = '$5.65 USD';
           outCurrRounding.textContent =
-            'Bill $14.35, cash $20.00. Drawer expects $0.65 in USD coins or manual Riel note conversion.';
+            'Bill $14.35, cash $20.00. Cashier must calculate 0.65 USD in Riel manually at the drawer.';
+          if (dotReceipt) dotReceipt.className = 'w-2 h-2 rounded-full bg-[#B92B14]';
         }
       }
 
-      // Update Warehouse Transfer preview
+      // Tab 03: Custody & Void Slip
       if (outWhBadge && outWhStatus && outWhDetail) {
         if (state.warehouseApproval) {
-          outWhBadge.textContent = '2-STEP HOLD';
-          outWhBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-forest text-white';
+          outWhBadge.textContent = 'ENFORCED';
+          outWhBadge.className = 'ink-stamp bg-forest-soft text-forest text-[10px]';
           outWhStatus.textContent = 'TX-409: In-Transit (Awaiting Sen Sok PIN)';
           outWhDetail.textContent =
             '24 cartons held in transit ledger. Main warehouse deducts only after branch receiver scans receipt.';
         } else {
-          outWhBadge.textContent = 'DIRECT';
-          outWhBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-highlight text-ink border border-rule';
+          outWhBadge.textContent = 'UNPROTECTED';
+          outWhBadge.className = 'ink-stamp bg-red-50 text-[#B92B14] text-[10px]';
           outWhStatus.textContent = 'TX-409: Auto-Deducted Immediately';
           outWhDetail.textContent =
             '24 cartons removed from Main warehouse on dispatch without receiver sign-off verification.';
         }
       }
 
-      // Update Security / Void preview
       if (outSecBadge && outSecAction && outSecLog) {
         var voidSuffix = state.voidSimulatedCount > 0 ? ' (Test #' + state.voidSimulatedCount + ')' : '';
         if (state.voidAlert) {
-          outSecBadge.textContent = 'TELEGRAM ALERT';
-          outSecBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-vermilion text-white';
+          outSecBadge.textContent = 'ENFORCED';
+          outSecBadge.className = 'ink-stamp bg-forest-soft text-forest text-[10px]';
           outSecAction.textContent = 'INV-8842 Voided ($18.50) -> Owner Notified' + voidSuffix;
           outSecLog.textContent =
             'Sent to @BayonSolution bot: "Counter #2 voided $18.50 (74,925 \u17DB) approved by Manager PIN #04."';
         } else {
-          outSecBadge.textContent = 'LOCAL LOG';
-          outSecBadge.className =
-            'inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium bg-highlight text-ink border border-rule';
+          outSecBadge.textContent = 'UNPROTECTED';
+          outSecBadge.className = 'ink-stamp bg-red-50 text-[#B92B14] text-[10px]';
           outSecAction.textContent = 'INV-8842 Voided ($18.50) -> Shift Summary Only' + voidSuffix;
           outSecLog.textContent =
             'Stored in end-of-day shift table. Owner sees void only after closing cash count.';
+        }
+      }
+
+      if (outCustodyOverall) {
+        if (state.warehouseApproval && state.voidAlert) {
+          outCustodyOverall.textContent = 'ENFORCED · DUAL LOCK';
+          outCustodyOverall.className = 'ink-stamp bg-forest-soft text-forest';
+          if (dotCustody) dotCustody.className = 'w-2 h-2 rounded-full bg-forest';
+        } else if (!state.warehouseApproval && !state.voidAlert) {
+          outCustodyOverall.textContent = 'UNPROTECTED · NO GUARD';
+          outCustodyOverall.className = 'ink-stamp bg-red-50 text-[#B92B14]';
+          if (dotCustody) dotCustody.className = 'w-2 h-2 rounded-full bg-[#B92B14]';
+        } else {
+          outCustodyOverall.textContent = 'PARTIAL · 1 UNPROTECTED';
+          outCustodyOverall.className = 'ink-stamp bg-red-50 text-[#B92B14]';
+          if (dotCustody) dotCustody.className = 'w-2 h-2 rounded-full bg-[#B92B14]';
         }
       }
 
@@ -325,22 +458,42 @@
         (state.warehouseApproval ? 1 : 0) +
         (state.voidAlert ? 1 : 0);
       if (outActiveCount) {
-        outActiveCount.textContent = enabledCount + ' of 4 custom rules active';
+        outActiveCount.textContent = enabledCount + ' of 4 rules enforced';
       }
       if (outSpecCode) {
         outSpecCode.textContent = buildSpecSummary();
       }
+
+      renderBinderTabs(false);
     }
+
+    binderTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        state.activeBinderTab = tab.getAttribute('data-binder-tab') || 'loan';
+        renderBinderTabs(false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          var dir = event.key === 'ArrowRight' ? 1 : -1;
+          var nextIdx = (idx + dir + binderTabs.length) % binderTabs.length;
+          state.activeBinderTab = binderTabs[nextIdx].getAttribute('data-binder-tab') || 'loan';
+          renderBinderTabs(true);
+        }
+      });
+    });
 
     loanButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.loanFormula = btn.getAttribute('data-rule-loan') || 'reducing';
+        state.activeBinderTab = 'loan';
         render();
       });
       btn.addEventListener('keydown', function (event) {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault();
           state.loanFormula = state.loanFormula === 'reducing' ? 'flat' : 'reducing';
+          state.activeBinderTab = 'loan';
           render();
           var target = document.querySelector('[data-rule-loan="' + state.loanFormula + '"]');
           if (target) target.focus();
@@ -350,22 +503,26 @@
 
     currencyBtn.addEventListener('click', function () {
       state.dualCurrency = !state.dualCurrency;
+      state.activeBinderTab = 'receipt';
       render();
     });
 
     warehouseBtn.addEventListener('click', function () {
       state.warehouseApproval = !state.warehouseApproval;
+      state.activeBinderTab = 'custody';
       render();
     });
 
     voidBtn.addEventListener('click', function () {
       state.voidAlert = !state.voidAlert;
+      state.activeBinderTab = 'custody';
       render();
     });
 
     if (simulateVoidBtn) {
       simulateVoidBtn.addEventListener('click', function () {
         state.voidSimulatedCount += 1;
+        state.activeBinderTab = 'custody';
         render();
       });
     }
@@ -396,7 +553,7 @@
           painField.dispatchEvent(new Event('input', { bubbles: true }));
         }
         if (copyFeedback) {
-          copyFeedback.textContent = 'Rule summary added to the consultation form below.';
+          copyFeedback.textContent = 'Rule summary added to the Project Scope Brief below.';
           copyFeedback.classList.remove('hidden');
         }
         var contactEl = document.getElementById('contact');
@@ -410,7 +567,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. 4-Field Consultation Form Validation + Prefilled Telegram Link
+  // 5. 4-Field Editorial Project Scope Brief + Prefilled Telegram Link
   // ---------------------------------------------------------------------------
   function initConsultationForm() {
     var form = document.getElementById('consultation-form');
@@ -473,12 +630,12 @@
       if (!fieldObj.input || !fieldObj.errorEl) return;
       if (msg) {
         fieldObj.input.setAttribute('aria-invalid', 'true');
-        fieldObj.input.classList.add('border-vermilion');
+        fieldObj.input.classList.add('border-[#B92B14]');
         fieldObj.errorEl.textContent = msg;
         fieldObj.errorEl.classList.remove('hidden');
       } else {
         fieldObj.input.removeAttribute('aria-invalid');
-        fieldObj.input.classList.remove('border-vermilion');
+        fieldObj.input.classList.remove('border-[#B92B14]');
         fieldObj.errorEl.textContent = '';
         fieldObj.errorEl.classList.add('hidden');
       }
@@ -551,6 +708,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     hydrateConfigLinks();
     initMobileNav();
+    initRedlineTabs();
     initRuleConfigurator();
     initConsultationForm();
   });

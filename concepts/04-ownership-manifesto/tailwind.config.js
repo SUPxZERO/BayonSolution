@@ -19,7 +19,7 @@ export default {
         action: '#161616',
         ink: '#161412',
         secondary: '#4A453E',
-        muted: '#787166',
+        muted: '#5C554B',
         vermilion: {
           DEFAULT: '#D9381E',
           hover: '#B92B14',

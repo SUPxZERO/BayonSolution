@@ -6,6 +6,7 @@ export default {
       fontFamily: {
         display: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
         mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {

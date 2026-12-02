@@ -130,6 +130,34 @@ input[type="range"].ledger-range::-moz-range-thumb {
   border-radius: 0px;
 }
 
+/* Strict 0px Gate Checkbox */
+input[type="checkbox"].ledger-check {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1px solid #111613;
+  background-color: #FFFFFF;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="checkbox"].ledger-check::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  background-color: #135D3A;
+  transition: transform 100ms ease-in-out;
+}
+
+input[type="checkbox"].ledger-check:checked::before {
+  transform: scale(1);
+}
+
 /* Subtle authored hero entrance */
 @keyframes ledgerReveal {
   from {
@@ -164,11 +192,65 @@ input[type="range"].ledger-range::-moz-range-thumb {
     animation: none;
   }
 
-  .btn-ledger {
+  .btn-ledger,
+  input[type="checkbox"].ledger-check::before {
     transition: none;
   }
 
   .btn-ledger:active {
     transform: none;
+  }
+}
+
+/* Print Spec Sheet & Schedule A4 Dossier Rules */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111613 !important;
+    font-size: 11pt;
+  }
+
+  header,
+  footer,
+  .no-print,
+  #bayon-concept-switcher,
+  [data-concept-switcher] {
+    display: none !important;
+  }
+
+  .banknote-band {
+    background: #FFFFFF !important;
+    color: #111613 !important;
+  }
+
+  .banknote-band .text-ink-inverse,
+  .banknote-band .text-ink-inverse-muted {
+    color: #111613 !important;
+  }
+
+  .banknote-band .border-gridline-dark {
+    border-color: #111613 !important;
+  }
+
+  section,
+  .max-w-ledger {
+    max-width: 100% !important;
+    border-color: #111613 !important;
+    break-inside: avoid-page;
+  }
+
+  .print-expand-table {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  a[href]::after {
+    content: "";
   }
 }

@@ -9,17 +9,57 @@
   var PHONE_HREF = cfg.phoneHref || 'tel:+85512888999';
   var LOCATION = cfg.location || 'Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia';
 
+  var prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function formatUsd(amount, decimals) {
     var digits = typeof decimals === 'number' ? decimals : 0;
-    return '$' + Number(amount).toLocaleString('en-US', {
+    return '$' + Math.abs(Number(amount)).toLocaleString('en-US', {
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
   }
 
+  function formatSignedUsd(amount, sign, decimals) {
+    return sign + formatUsd(amount, decimals);
+  }
+
   function formatKhr(usdAmount) {
-    var riel = Math.round(Number(usdAmount) * KHR_RATE);
+    var riel = Math.round(Math.abs(Number(usdAmount)) * KHR_RATE);
     return riel.toLocaleString('en-US') + ' \u17DB';
+  }
+
+  function formatSignedKhr(usdAmount, sign) {
+    return sign + formatKhr(usdAmount);
+  }
+
+  function animateValue(el, fromVal, toVal, formatter, duration) {
+    if (!el) return;
+    if (el._rafId) {
+      window.cancelAnimationFrame(el._rafId);
+      el._rafId = null;
+    }
+    if (prefersReducedMotion || fromVal === toVal) {
+      el.textContent = formatter(toVal);
+      return;
+    }
+    var start = null;
+    var ms = duration || 280;
+    function step(ts) {
+      if (start === null) start = ts;
+      var progress = Math.min(1, (ts - start) / ms);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = fromVal + (toVal - fromVal) * eased;
+      el.textContent = formatter(current);
+      if (progress < 1) {
+        el._rafId = window.requestAnimationFrame(step);
+      } else {
+        el._rafId = null;
+        el.textContent = formatter(toVal);
+      }
+    }
+    el._rafId = window.requestAnimationFrame(step);
   }
 
   function hydrateBrandConfig() {
@@ -84,144 +124,230 @@
     });
   }
 
-  function initHeroFocusSelector() {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-focus-tab]'));
-    var panel = document.getElementById('hero-focus-panel');
-    var titleEl = document.getElementById('focus-panel-title');
-    var badgeEl = document.getElementById('focus-panel-badge');
-    var listEl = document.getElementById('focus-leak-list');
-    var ruleEl = document.getElementById('focus-panel-rule');
+  function initHeroExposureBoard() {
+    var modeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-hero-mode]'));
+    var branchButtons = Array.prototype.slice.call(document.querySelectorAll('[data-hero-branches]'));
 
-    if (!tabs.length || !panel || !titleEl || !badgeEl || !listEl || !ruleEl) return;
+    var metricLabel = document.getElementById('hero-metric-label');
+    var modePill = document.getElementById('hero-mode-pill');
+    var closeBadge = document.getElementById('hero-close-badge');
+    var metricUsd = document.getElementById('hero-metric-usd');
+    var metricKhr = document.getElementById('hero-metric-khr');
 
-    var FOCUS_DATA = {
-      retail: {
-        title: 'Retail & POS counter controls',
-        badge: 'PIN + Blind Close',
-        rule: 'Close output: POS + KHQR + Drawer Delta',
-        leaks: [
-          {
-            title: 'Unapproved cashier voids and manual price edits',
-            detail: 'Requires manager PIN, reason code, and timestamp before any ticket can be cleared.',
-          },
-          {
-            title: 'Bakong KHQR transfers mixed with drawer cash',
-            detail: 'Splits USD, KHR (' + KHR_RATE.toLocaleString('en-US') + ' \u17DB), and bank transfers at shift close.',
-          },
-          {
-            title: 'Missing counter stock hidden between monthly counts',
-            detail: 'Logs every sale, return, and stock adjustment against the active shift operator.',
-          },
-        ],
+    var voidsSub = document.getElementById('hero-row-voids-sub');
+    var voidsUsd = document.getElementById('hero-row-voids-usd');
+    var voidsKhr = document.getElementById('hero-row-voids-khr');
+
+    var khqrSub = document.getElementById('hero-row-khqr-sub');
+    var khqrUsd = document.getElementById('hero-row-khqr-usd');
+    var khqrKhr = document.getElementById('hero-row-khqr-khr');
+
+    var loansSub = document.getElementById('hero-row-loans-sub');
+    var loansUsd = document.getElementById('hero-row-loans-usd');
+    var loansKhr = document.getElementById('hero-row-loans-khr');
+
+    var splitTitle = document.getElementById('hero-split-title');
+    var barUsd = document.getElementById('hero-bar-usd');
+    var barKhr = document.getElementById('hero-bar-khr');
+    var barKhqr = document.getElementById('hero-bar-khqr');
+    var legUsd = document.getElementById('hero-leg-usd');
+    var legKhr = document.getElementById('hero-leg-khr');
+    var legKhqr = document.getElementById('hero-leg-khqr');
+    var boardFoot = document.getElementById('hero-board-foot');
+
+    if (!modeButtons.length || !branchButtons.length || !metricUsd) return;
+
+    var BRANCH_MODELS = {
+      '1': {
+        label: '1 Branch',
+        voids: 210,
+        khqr: 140,
+        loans: 210,
+        dailyVolume: 1850,
+        split: { usd: 46, khr: 26, khqr: 28 },
       },
-      loan: {
-        title: 'Loan & pawn collection controls',
-        badge: 'Auto Telegram Due',
-        rule: 'Close output: Principal + Interest + Overdue Queue',
-        leaks: [
-          {
-            title: 'Missed interest installments tracked in manual sheets',
-            detail: 'Sends automated Telegram reminders on Day -1, due date, and overdue thresholds.',
-          },
-          {
-            title: 'Collector cash lag between field pickup and office post',
-            detail: 'Records field receipts immediately against borrower accounts and collector shifts.',
-          },
-          {
-            title: 'Unverified collateral release or waived late penalties',
-            detail: 'Locks fee waivers and pawn release approvals behind owner or supervisor permissions.',
-          },
-        ],
+      '3': {
+        label: '3 Branches',
+        voids: 540,
+        khqr: 380,
+        loans: 560,
+        dailyVolume: 5250,
+        split: { usd: 44, khr: 24, khqr: 32 },
       },
-      warehouse: {
-        title: 'Warehouse & multi-branch ERP controls',
-        badge: 'Transfer Sign-Off',
-        rule: 'Close output: Branch Stock + PO Cost Variance',
-        leaks: [
-          {
-            title: 'Inter-branch transfers missing receiving confirmation',
-            detail: 'Holds stock in transit until the destination warehouse scans and signs received units.',
-          },
-          {
-            title: 'Dead capital sitting in slow-moving shelf inventory',
-            detail: 'Flags aging SKUs alongside fast movers running low across every Phnom Penh branch.',
-          },
-          {
-            title: 'Supplier bills paid above agreed purchase order rates',
-            detail: 'Matches supplier invoices to approved PO quantities and unit prices before payout.',
-          },
-        ],
+      '6': {
+        label: '6+ Branches',
+        voids: 1140,
+        khqr: 820,
+        loans: 1220,
+        dailyVolume: 11400,
+        split: { usd: 41, khr: 22, khqr: 37 },
       },
     };
 
-    function renderFocus(key) {
-      var data = FOCUS_DATA[key] || FOCUS_DATA.retail;
+    var heroState = {
+      mode: 'uncontrolled',
+      branches: '3',
+      prevTotal: 1480,
+      prevVoids: 540,
+      prevKhqr: 380,
+      prevLoans: 560,
+    };
 
-      tabs.forEach(function (tab) {
-        var isActive = tab.getAttribute('data-focus-tab') === key;
-        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tab.classList.toggle('bg-citron', isActive);
-        tab.classList.toggle('text-ink', isActive);
-        tab.classList.toggle('border-ink/25', isActive);
+    function applyTextTone(el, isControlled) {
+      if (!el) return;
+      el.classList.toggle('text-forest', isControlled);
+      el.classList.toggle('text-alert', !isControlled);
+    }
 
-        tab.classList.toggle('bg-canvas', !isActive);
-        tab.classList.toggle('text-ink/75', !isActive);
-        tab.classList.toggle('border-rule', !isActive);
+    function applyBadgeTone(el, isControlled) {
+      if (!el) return;
+      el.classList.toggle('border-forest-border', isControlled);
+      el.classList.toggle('bg-forest-soft', isControlled);
+      el.classList.toggle('text-forest', isControlled);
+      el.classList.toggle('border-alert-border', !isControlled);
+      el.classList.toggle('bg-alert-soft', !isControlled);
+      el.classList.toggle('text-alert', !isControlled);
+    }
 
-        if (isActive) {
-          panel.setAttribute('aria-labelledby', tab.id);
+    function renderHeroBoard(shouldAnimate) {
+      var isControlled = heroState.mode === 'controlled';
+      var model = BRANCH_MODELS[heroState.branches] || BRANCH_MODELS['3'];
+      var total = model.voids + model.khqr + model.loans;
+      var sign = isControlled ? '+' : '-';
+
+      modeButtons.forEach(function (btn) {
+        var btnMode = btn.getAttribute('data-hero-mode');
+        var active = btnMode === heroState.mode;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.remove('bg-alert', 'bg-forest', 'text-white', 'text-ink/75', 'hover:text-ink');
+        if (active) {
+          btn.classList.add(btnMode === 'controlled' ? 'bg-forest' : 'bg-alert', 'text-white');
+        } else {
+          btn.classList.add('text-ink/75', 'hover:text-ink');
         }
       });
 
-      titleEl.textContent = data.title;
-      badgeEl.textContent = data.badge;
-      ruleEl.textContent = data.rule;
-
-      listEl.innerHTML = '';
-      data.leaks.forEach(function (item, idx) {
-        var li = document.createElement('li');
-        li.className = 'py-3.5 flex items-start gap-3';
-
-        var num = document.createElement('span');
-        num.className = 'mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-stone border border-rule font-mono text-xs font-medium tabular-nums text-ink';
-        num.textContent = '0' + (idx + 1);
-
-        var body = document.createElement('div');
-        var pTitle = document.createElement('p');
-        pTitle.className = 'text-sm font-medium text-ink';
-        pTitle.textContent = item.title;
-
-        var pDetail = document.createElement('p');
-        pDetail.className = 'mt-0.5 text-sm text-muted';
-        pDetail.textContent = item.detail;
-
-        body.appendChild(pTitle);
-        body.appendChild(pDetail);
-        li.appendChild(num);
-        li.appendChild(body);
-        listEl.appendChild(li);
+      branchButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-hero-branches') === heroState.branches;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', active);
+        btn.classList.toggle('text-canvas', active);
+        btn.classList.toggle('text-ink/75', !active);
+        btn.classList.toggle('hover:text-ink', !active);
       });
+
+      if (metricLabel) {
+        metricLabel.textContent = isControlled
+          ? 'Monthly Cashflow Recovered (Bayon Control)'
+          : 'Monthly Leakage Exposed (Excel + Chat)';
+        applyTextTone(metricLabel, isControlled);
+      }
+
+      if (modePill) {
+        modePill.textContent = isControlled
+          ? 'PIN + Blind Close + Auto Alerts'
+          : 'Unverified shift close';
+        applyBadgeTone(modePill, isControlled);
+      }
+
+      if (closeBadge) {
+        closeBadge.textContent = isControlled
+          ? 'Close time: 38 min -> 9 sec (Active)'
+          : 'Close time: 38 min -> 9 sec';
+        applyBadgeTone(closeBadge, isControlled);
+      }
+
+      applyTextTone(metricUsd, isControlled);
+      applyTextTone(voidsUsd, isControlled);
+      applyTextTone(khqrUsd, isControlled);
+      applyTextTone(loansUsd, isControlled);
+
+      if (voidsSub) {
+        voidsSub.textContent = isControlled
+          ? 'Manager PIN + reason code + shift ID locked'
+          : 'Silent item removals before shift handover';
+      }
+      if (khqrSub) {
+        khqrSub.textContent = isControlled
+          ? 'Auto-split USD, KHR (' + KHR_RATE.toLocaleString('en-US') + ' \u17DB), and Bakong KHQR'
+          : 'Screenshots mixed with USD and Riel till counts';
+      }
+      if (loansSub) {
+        loansSub.textContent = isControlled
+          ? 'Automated Day -1, due date, and +3d Telegram alerts'
+          : 'Late installments missed in manual spreadsheets';
+      }
+
+      var duration = shouldAnimate ? 280 : 0;
+      animateValue(metricUsd, heroState.prevTotal, total, function (v) {
+        return formatSignedUsd(Math.round(v), sign, 0) + ' / mo';
+      }, duration);
+      animateValue(metricKhr, heroState.prevTotal, total, function (v) {
+        return formatSignedKhr(Math.round(v), sign);
+      }, duration);
+
+      animateValue(voidsUsd, heroState.prevVoids, model.voids, function (v) {
+        return formatSignedUsd(Math.round(v), sign, 0) + ' / mo';
+      }, duration);
+      if (voidsKhr) voidsKhr.textContent = formatSignedKhr(model.voids, sign);
+
+      animateValue(khqrUsd, heroState.prevKhqr, model.khqr, function (v) {
+        return formatSignedUsd(Math.round(v), sign, 0) + ' / mo';
+      }, duration);
+      if (khqrKhr) khqrKhr.textContent = formatSignedKhr(model.khqr, sign);
+
+      animateValue(loansUsd, heroState.prevLoans, model.loans, function (v) {
+        return formatSignedUsd(Math.round(v), sign, 0) + ' / mo';
+      }, duration);
+      if (loansKhr) loansKhr.textContent = formatSignedKhr(model.loans, sign);
+
+      heroState.prevTotal = total;
+      heroState.prevVoids = model.voids;
+      heroState.prevKhqr = model.khqr;
+      heroState.prevLoans = model.loans;
+
+      // Wise-style proportional tender split bar
+      var usdDaily = Math.round((model.dailyVolume * model.split.usd) / 100);
+      var khrDailyUsd = Math.round((model.dailyVolume * model.split.khr) / 100);
+      var khqrDaily = Math.round((model.dailyVolume * model.split.khqr) / 100);
+
+      if (splitTitle) splitTitle.textContent = 'Modeled Daily Tender Split · ' + model.label;
+      if (barUsd) barUsd.style.width = model.split.usd + '%';
+      if (barKhr) barKhr.style.width = model.split.khr + '%';
+      if (barKhqr) barKhqr.style.width = model.split.khqr + '%';
+
+      if (legUsd) legUsd.textContent = 'USD Cash ' + model.split.usd + '% (' + formatUsd(usdDaily, 0) + ')';
+      if (legKhr) legKhr.textContent = 'KHR Drawer ' + model.split.khr + '% (' + formatKhr(khrDailyUsd) + ')';
+      if (legKhqr) legKhqr.textContent = 'Bakong KHQR ' + model.split.khqr + '% (' + formatUsd(khqrDaily, 0) + ')';
+
+      if (boardFoot) {
+        boardFoot.textContent = isControlled
+          ? 'Close time: 9 sec verified digest to owner Telegram'
+          : 'Close time: 38 min manual -> 9 sec with Bayon';
+      }
     }
 
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener('click', function () {
-        renderFocus(tab.getAttribute('data-focus-tab'));
-      });
-
-      tab.addEventListener('keydown', function (event) {
-        var nextIndex = -1;
-        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = tabs.length - 1;
-
-        if (nextIndex !== -1) {
-          event.preventDefault();
-          tabs[nextIndex].focus();
-          renderFocus(tabs[nextIndex].getAttribute('data-focus-tab'));
+    modeButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextMode = btn.getAttribute('data-hero-mode');
+        if (nextMode && nextMode !== heroState.mode) {
+          heroState.mode = nextMode;
+          renderHeroBoard(true);
         }
       });
     });
+
+    branchButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextBranches = btn.getAttribute('data-hero-branches');
+        if (nextBranches && nextBranches !== heroState.branches) {
+          heroState.branches = nextBranches;
+          renderHeroBoard(true);
+        }
+      });
+    });
+
+    renderHeroBoard(false);
   }
 
   function initSimulator() {
@@ -237,25 +363,39 @@
 
     var toggles = Array.prototype.slice.call(document.querySelectorAll('[data-sim-toggle]'));
     var presets = Array.prototype.slice.call(document.querySelectorAll('[data-sim-preset]'));
+    var compareBtns = Array.prototype.slice.call(document.querySelectorAll('[data-sim-compare]'));
     var resetBtn = document.getElementById('sim-reset');
+
+    var digestToggle = document.getElementById('sim-digest-toggle');
+    var digestPanel = document.getElementById('sim-digest-panel');
+    var useProfileBtn = document.getElementById('sim-use-profile');
 
     if (!txRange || !loansRange || !toggles.length) return;
 
     var DEFAULTS = {
       dailyTx: 140,
       loanAccounts: 85,
+      preset: 'hybrid',
       rules: {
-        pinVoid: true,
-        loanAlerts: true,
-        shiftLock: true,
-        stockThreshold: true,
+        pinVoid: false,
+        loanAlerts: false,
+        shiftLock: false,
+        stockThreshold: false,
       },
+    };
+
+    var PRESET_LABELS = {
+      retail: 'Retail Shop',
+      pawn: 'Loan & Pawn',
+      hybrid: 'Multi-Branch SME',
     };
 
     var state = {
       dailyTx: DEFAULTS.dailyTx,
       loanAccounts: DEFAULTS.loanAccounts,
+      preset: DEFAULTS.preset,
       rules: Object.assign({}, DEFAULTS.rules),
+      latestSummary: null,
     };
 
     function clamp(val, min, max) {
@@ -263,6 +403,7 @@
     }
 
     function setBadgeTone(el, tone) {
+      if (!el) return;
       el.classList.remove(
         'bg-forest-soft', 'border-forest-border', 'text-forest',
         'bg-alert-soft', 'border-alert-border', 'text-alert'
@@ -274,11 +415,43 @@
       }
     }
 
+    function updatePresetButtons() {
+      presets.forEach(function (btn) {
+        var mode = btn.getAttribute('data-sim-preset');
+        var isActive = Boolean(state.preset && mode === state.preset);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', isActive);
+        btn.classList.toggle('text-canvas', isActive);
+        btn.classList.toggle('border-ink', isActive);
+        btn.classList.toggle('bg-card', !isActive);
+        btn.classList.toggle('text-ink', !isActive);
+        btn.classList.toggle('border-rule', !isActive);
+        btn.classList.toggle('hover:bg-stone', !isActive);
+      });
+    }
+
+    function updateCompareButtons(activeCount) {
+      var mode = activeCount === 0 ? 'unprotected' : activeCount === 4 ? 'protected' : 'mixed';
+      compareBtns.forEach(function (btn) {
+        var btnMode = btn.getAttribute('data-sim-compare');
+        var active = btnMode === mode;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.remove('bg-alert', 'bg-forest', 'text-white', 'text-ink/80', 'hover:text-ink');
+        if (active) {
+          btn.classList.add(btnMode === 'protected' ? 'bg-forest' : 'bg-alert', 'text-white');
+        } else {
+          btn.classList.add('text-ink/80', 'hover:text-ink');
+        }
+      });
+    }
+
     function updateSimulatorUI() {
       txRange.value = String(state.dailyTx);
       loansRange.value = String(state.loanAccounts);
       txValue.textContent = String(state.dailyTx);
       loansValue.textContent = String(state.loanAccounts);
+
+      updatePresetButtons();
 
       toggles.forEach(function (btn) {
         var key = btn.getAttribute('data-sim-toggle');
@@ -308,6 +481,11 @@
       var loanExposureMo = state.loanAccounts * 16.5;
       var stockExposureMo = state.dailyTx * 30 * 0.14;
 
+      var posExposureMo = Math.round(voidExposureMo + drawerExposureMo);
+      var loanExposureRounded = Math.round(loanExposureMo);
+      var stockExposureRounded = Math.round(stockExposureMo);
+      var totalExposure = posExposureMo + loanExposureRounded + stockExposureRounded;
+
       var voidRecovered = state.rules.pinVoid ? voidExposureMo * 0.88 : 0;
       var drawerRecovered = state.rules.shiftLock ? drawerExposureMo * 0.92 : 0;
       var loanRecovered = state.rules.loanAlerts ? loanExposureMo * 0.85 : 0;
@@ -317,13 +495,23 @@
       var loanRecoveredRounded = Math.round(loanRecovered);
       var stockRecoveredRounded = Math.round(stockRecovered);
 
-      var totalExposure = voidExposureMo + drawerExposureMo + loanExposureMo + stockExposureMo;
+      var maxPossibleRecovery = Math.round(
+        voidExposureMo * 0.88 +
+        drawerExposureMo * 0.92 +
+        loanExposureMo * 0.85 +
+        stockExposureMo * 0.80
+      );
+
       var totalRecovered = posDrawerRecovered + loanRecoveredRounded + stockRecoveredRounded;
       var residualRisk = Math.max(0, Math.round(totalExposure - totalRecovered));
 
       var activeCount = Object.keys(state.rules).filter(function (k) {
         return state.rules[k];
       }).length;
+
+      updateCompareButtons(activeCount);
+
+      var isUnprotected = activeCount === 0;
 
       // Daily variance & net daily reconciled close
       var dailyUncheckedLoss =
@@ -332,33 +520,149 @@
 
       var netDailyCashflow = Math.max(0, grossPosDaily + loanCollectedDaily - dailyUncheckedLoss);
 
-      // Update Monthly Recovery Summary
+      // Update Monthly Recovery / Exposure Summary
+      var summaryLabel = document.getElementById('sim-summary-label');
       var statusBadge = document.getElementById('sim-status-badge');
       var recoveredUsdEl = document.getElementById('sim-recovered-usd');
       var recoveredKhrEl = document.getElementById('sim-recovered-khr');
-      var residualUsdEl = document.getElementById('sim-residual-usd');
-      var residualKhrEl = document.getElementById('sim-residual-khr');
+      var exposureRowEl = document.getElementById('sim-exposure-row');
 
       if (statusBadge) {
         statusBadge.textContent = activeCount + ' of 4 controls active';
         setBadgeTone(statusBadge, activeCount === 4 ? 'forest' : 'alert');
       }
-      if (recoveredUsdEl) {
-        recoveredUsdEl.textContent = formatUsd(totalRecovered, 0);
-        recoveredUsdEl.classList.toggle('text-forest', totalRecovered > 0);
-        recoveredUsdEl.classList.toggle('text-muted', totalRecovered === 0);
-      }
-      if (recoveredKhrEl) recoveredKhrEl.textContent = formatKhr(totalRecovered);
-      if (residualUsdEl) {
-        residualUsdEl.textContent = formatUsd(residualRisk, 0);
-        residualUsdEl.classList.toggle('text-alert', activeCount < 4);
-        residualUsdEl.classList.toggle('text-ink', activeCount === 4);
-      }
-      if (residualKhrEl) residualKhrEl.textContent = formatKhr(residualRisk);
 
-      document.getElementById('sim-break-pos').textContent = formatUsd(posDrawerRecovered, 0) + ' / mo';
-      document.getElementById('sim-break-loan').textContent = formatUsd(loanRecoveredRounded, 0) + ' / mo';
-      document.getElementById('sim-break-stock').textContent = formatUsd(stockRecoveredRounded, 0) + ' / mo';
+      if (isUnprotected) {
+        if (summaryLabel) {
+          summaryLabel.textContent = 'Modeled Monthly Leakage Exposed (Unprotected)';
+          summaryLabel.classList.remove('text-forest', 'text-muted');
+          summaryLabel.classList.add('text-alert');
+        }
+        if (recoveredUsdEl) {
+          recoveredUsdEl.textContent = '-' + formatUsd(totalExposure, 0);
+          recoveredUsdEl.classList.remove('text-forest', 'text-muted');
+          recoveredUsdEl.classList.add('text-alert');
+        }
+        if (recoveredKhrEl) {
+          recoveredKhrEl.textContent = '-' + formatKhr(totalExposure);
+        }
+        if (exposureRowEl) {
+          exposureRowEl.innerHTML =
+            'Recoverable with all 4 Bayon controls: <span id="sim-residual-usd" class="text-forest font-medium">' +
+            formatUsd(maxPossibleRecovery, 0) +
+            '</span> (<span id="sim-residual-khr">' +
+            formatKhr(maxPossibleRecovery) +
+            '</span>)';
+        }
+      } else {
+        if (summaryLabel) {
+          summaryLabel.textContent = 'Modeled Monthly Leakage Recovered';
+          summaryLabel.classList.remove('text-alert', 'text-muted');
+          summaryLabel.classList.add('text-forest');
+        }
+        if (recoveredUsdEl) {
+          recoveredUsdEl.textContent = '+' + formatUsd(totalRecovered, 0);
+          recoveredUsdEl.classList.remove('text-alert', 'text-muted');
+          recoveredUsdEl.classList.add('text-forest');
+        }
+        if (recoveredKhrEl) {
+          recoveredKhrEl.textContent = formatKhr(totalRecovered);
+        }
+        if (exposureRowEl) {
+          var toneClass = activeCount < 4 ? 'text-alert' : 'text-ink';
+          exposureRowEl.innerHTML =
+            'Remaining unguarded leakage risk: <span id="sim-residual-usd" class="' +
+            toneClass +
+            ' font-medium">' +
+            formatUsd(residualRisk, 0) +
+            '</span> (<span id="sim-residual-khr">' +
+            formatKhr(residualRisk) +
+            '</span>)';
+        }
+      }
+
+      // Breakdown cards & Wise-style stacked bar
+      var posEl = document.getElementById('sim-break-pos');
+      var loanEl = document.getElementById('sim-break-loan');
+      var stockEl = document.getElementById('sim-break-stock');
+
+      var barPosVal = isUnprotected ? posExposureMo : posDrawerRecovered;
+      var barLoanVal = isUnprotected ? loanExposureRounded : loanRecoveredRounded;
+      var barStockVal = isUnprotected ? stockExposureRounded : stockRecoveredRounded;
+      var barTotal = Math.max(1, barPosVal + barLoanVal + barStockVal);
+
+      if (posEl) {
+        posEl.textContent = (isUnprotected ? '-' : '+') + formatUsd(barPosVal, 0) + ' / mo';
+        posEl.classList.toggle('text-alert', isUnprotected);
+        posEl.classList.toggle('text-ink', !isUnprotected);
+      }
+      if (loanEl) {
+        loanEl.textContent = (isUnprotected ? '-' : '+') + formatUsd(barLoanVal, 0) + ' / mo';
+        loanEl.classList.toggle('text-alert', isUnprotected);
+        loanEl.classList.toggle('text-ink', !isUnprotected);
+      }
+      if (stockEl) {
+        stockEl.textContent = (isUnprotected ? '-' : '+') + formatUsd(barStockVal, 0) + ' / mo';
+        stockEl.classList.toggle('text-alert', isUnprotected);
+        stockEl.classList.toggle('text-ink', !isUnprotected);
+      }
+
+      var pctPos = Math.round((barPosVal / barTotal) * 100);
+      var pctLoan = Math.round((barLoanVal / barTotal) * 100);
+      var pctStock = Math.max(0, 100 - pctPos - pctLoan);
+
+      var barPos = document.getElementById('sim-bar-pos');
+      var barLoan = document.getElementById('sim-bar-loan');
+      var barStock = document.getElementById('sim-bar-stock');
+      var barTitle = document.getElementById('sim-bar-title');
+      var barPctSummary = document.getElementById('sim-bar-pct-summary');
+      var dotPos = document.getElementById('sim-dot-pos');
+      var dotLoan = document.getElementById('sim-dot-loan');
+      var dotStock = document.getElementById('sim-dot-stock');
+      var legPos = document.getElementById('sim-leg-pos');
+      var legLoan = document.getElementById('sim-leg-loan');
+      var legStock = document.getElementById('sim-leg-stock');
+
+      if (barPos) {
+        barPos.style.width = pctPos + '%';
+        barPos.classList.toggle('bg-alert', isUnprotected);
+        barPos.classList.toggle('bg-forest', !isUnprotected);
+      }
+      if (barLoan) {
+        barLoan.style.width = pctLoan + '%';
+        barLoan.classList.toggle('bg-ink/75', isUnprotected);
+        barLoan.classList.toggle('bg-citron', !isUnprotected);
+      }
+      if (barStock) {
+        barStock.style.width = pctStock + '%';
+        barStock.classList.toggle('bg-muted/60', isUnprotected);
+        barStock.classList.toggle('bg-ink', !isUnprotected);
+      }
+
+      if (dotPos) {
+        dotPos.classList.toggle('bg-alert', isUnprotected);
+        dotPos.classList.toggle('bg-forest', !isUnprotected);
+      }
+      if (dotLoan) {
+        dotLoan.classList.toggle('bg-ink/75', isUnprotected);
+        dotLoan.classList.toggle('bg-citron', !isUnprotected);
+        dotLoan.classList.toggle('border', !isUnprotected);
+        dotLoan.classList.toggle('border-ink/25', !isUnprotected);
+      }
+      if (dotStock) {
+        dotStock.classList.toggle('bg-muted/60', isUnprotected);
+        dotStock.classList.toggle('bg-ink', !isUnprotected);
+      }
+
+      if (barTitle) {
+        barTitle.textContent = isUnprotected
+          ? 'Monthly Leakage Breakdown by Source'
+          : 'Monthly Recovery Mix by Control Source';
+      }
+      if (barPctSummary) barPctSummary.textContent = pctPos + '% · ' + pctLoan + '% · ' + pctStock + '%';
+      if (legPos) legPos.textContent = 'POS & Drawer ' + pctPos + '%';
+      if (legLoan) legLoan.textContent = 'Overdue Loans ' + pctLoan + '%';
+      if (legStock) legStock.textContent = 'Stock Shrinkage ' + pctStock + '%';
 
       // Update Owner's 10-Second Evening Close Ledger
       document.getElementById('ledger-gross-pos').textContent = formatUsd(grossPosDaily, 2);
@@ -381,10 +685,10 @@
       var unmonitoredOverdue = state.loanAccounts === 0 ? 0 : Math.max(1, Math.round(state.loanAccounts * 0.14));
       if (state.loanAccounts === 0) {
         overdueEl.textContent = '0 active loans';
-        overdueEl.classList.remove('text-alert');
+        overdueEl.classList.remove('text-alert', 'text-forest');
         overdueEl.classList.add('text-muted');
       } else if (state.rules.loanAlerts) {
-        overdueEl.textContent = dueToday + ' due \u00B7 Telegram sent';
+        overdueEl.textContent = dueToday + ' due · Telegram sent';
         overdueEl.classList.remove('text-alert', 'text-muted');
         overdueEl.classList.add('text-forest');
       } else {
@@ -410,7 +714,7 @@
       var netTitle = netBox ? netBox.querySelector('div > div:first-child') : null;
 
       if (activeCount === 4) {
-        closePill.textContent = 'Reconciled \u00B7 9 sec';
+        closePill.textContent = 'Reconciled · 9 sec';
         setBadgeTone(closePill, 'forest');
         netBox.classList.remove('border-alert-border', 'bg-alert-soft');
         netBox.classList.add('border-forest-border', 'bg-forest-soft');
@@ -420,7 +724,7 @@
         }
         netSub.textContent = 'Ready for owner sign-off';
       } else if (activeCount >= 2) {
-        closePill.textContent = 'Partial audit \u00B7 4 min';
+        closePill.textContent = 'Partial audit · 4 min';
         setBadgeTone(closePill, 'alert');
         netBox.classList.remove('border-forest-border', 'bg-forest-soft');
         netBox.classList.add('border-alert-border', 'bg-alert-soft');
@@ -430,7 +734,7 @@
         }
         netSub.textContent = 'Enable remaining locks to eliminate manual review';
       } else {
-        closePill.textContent = 'Variance Alert \u00B7 35 min';
+        closePill.textContent = 'Variance Alert · 35 min';
         setBadgeTone(closePill, 'alert');
         netBox.classList.remove('border-forest-border', 'bg-forest-soft');
         netBox.classList.add('border-alert-border', 'bg-alert-soft');
@@ -443,31 +747,76 @@
 
       document.getElementById('ledger-net-usd').textContent = formatUsd(netDailyCashflow, 2);
       document.getElementById('ledger-net-khr').textContent = formatKhr(netDailyCashflow);
+
+      // Update Expandable 19:00 Telegram Digest Slip
+      var profileName = PRESET_LABELS[state.preset] || 'Custom Operations';
+      var digestTag = document.getElementById('digest-status-tag');
+      var digestBranch = document.getElementById('digest-line-branch');
+      var digestSales = document.getElementById('digest-line-sales');
+      var digestRisk = document.getElementById('digest-line-risk');
+      var digestNet = document.getElementById('digest-line-net');
+
+      if (digestTag) {
+        digestTag.textContent = activeCount === 4 ? 'VERIFIED CLOSE (9s)' : activeCount === 0 ? 'UNPROTECTED DRAFT' : 'PARTIAL AUDIT';
+      }
+      if (digestBranch) {
+        digestBranch.textContent = 'Profile: ' + profileName + ' · ' + state.dailyTx + ' tx/day · ' + state.loanAccounts + ' loans';
+      }
+      if (digestSales) {
+        digestSales.textContent =
+          'Gross POS: ' + formatUsd(grossPosDaily, 2) +
+          ' | KHQR: ' + formatUsd(khqrDaily, 2) +
+          ' | Loans: ' + formatUsd(loanCollectedDaily, 2);
+      }
+      if (digestRisk) {
+        digestRisk.textContent = isUnprotected
+          ? 'Controls: 0/4 active · Monthly exposure: -' + formatUsd(totalExposure, 0) + ' (-' + formatKhr(totalExposure) + ')'
+          : 'Controls: ' + activeCount + '/4 active · Monthly recovered: +' + formatUsd(totalRecovered, 0) + ' (' + formatKhr(totalRecovered) + ')';
+      }
+      if (digestNet) {
+        digestNet.textContent = 'Net Close: ' + formatUsd(netDailyCashflow, 2) + ' (' + formatKhr(netDailyCashflow) + ')';
+      }
+
+      state.latestSummary = {
+        profileName: profileName,
+        dailyTx: state.dailyTx,
+        loanAccounts: state.loanAccounts,
+        activeCount: activeCount,
+        totalExposure: totalExposure,
+        totalRecovered: totalRecovered,
+        maxPossibleRecovery: maxPossibleRecovery,
+      };
     }
 
     txRange.addEventListener('input', function () {
       state.dailyTx = clamp(parseInt(txRange.value, 10) || 20, 20, 600);
+      state.preset = null;
       updateSimulatorUI();
     });
     txDec.addEventListener('click', function () {
       state.dailyTx = clamp(state.dailyTx - 10, 20, 600);
+      state.preset = null;
       updateSimulatorUI();
     });
     txInc.addEventListener('click', function () {
       state.dailyTx = clamp(state.dailyTx + 10, 20, 600);
+      state.preset = null;
       updateSimulatorUI();
     });
 
     loansRange.addEventListener('input', function () {
       state.loanAccounts = clamp(parseInt(loansRange.value, 10) || 0, 0, 500);
+      state.preset = null;
       updateSimulatorUI();
     });
     loansDec.addEventListener('click', function () {
       state.loanAccounts = clamp(state.loanAccounts - 10, 0, 500);
+      state.preset = null;
       updateSimulatorUI();
     });
     loansInc.addEventListener('click', function () {
       state.loanAccounts = clamp(state.loanAccounts + 10, 0, 500);
+      state.preset = null;
       updateSimulatorUI();
     });
 
@@ -479,9 +828,21 @@
       });
     });
 
+    compareBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-sim-compare');
+        var nextVal = mode === 'protected';
+        Object.keys(state.rules).forEach(function (k) {
+          state.rules[k] = nextVal;
+        });
+        updateSimulatorUI();
+      });
+    });
+
     presets.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var mode = btn.getAttribute('data-sim-preset');
+        state.preset = mode;
         if (mode === 'retail') {
           state.dailyTx = 220;
           state.loanAccounts = 0;
@@ -489,10 +850,9 @@
           state.dailyTx = 45;
           state.loanAccounts = 210;
         } else {
-          state.dailyTx = 280;
-          state.loanAccounts = 115;
+          state.dailyTx = 140;
+          state.loanAccounts = 85;
         }
-        state.rules = Object.assign({}, DEFAULTS.rules);
         updateSimulatorUI();
       });
     });
@@ -501,8 +861,57 @@
       resetBtn.addEventListener('click', function () {
         state.dailyTx = DEFAULTS.dailyTx;
         state.loanAccounts = DEFAULTS.loanAccounts;
+        state.preset = DEFAULTS.preset;
         state.rules = Object.assign({}, DEFAULTS.rules);
         updateSimulatorUI();
+      });
+    }
+
+    if (digestToggle && digestPanel) {
+      digestToggle.addEventListener('click', function () {
+        var isExpanded = digestToggle.getAttribute('aria-expanded') === 'true';
+        var next = !isExpanded;
+        digestToggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        digestPanel.classList.toggle('hidden', !next);
+      });
+    }
+
+    if (useProfileBtn) {
+      useProfileBtn.addEventListener('click', function () {
+        var s = state.latestSummary;
+        if (!s) return;
+        var fieldType = document.getElementById('field-type');
+        var fieldPain = document.getElementById('field-pain');
+        var fieldBusiness = document.getElementById('field-business');
+        var contactSec = document.getElementById('contact');
+
+        if (fieldType && !fieldType.value.trim()) {
+          fieldType.value = s.profileName + ' (' + s.dailyTx + ' tx/day, ' + s.loanAccounts + ' active loans)';
+        }
+        if (fieldPain) {
+          var modeNote =
+            s.activeCount === 0
+              ? 'Currently unprotected (' + formatUsd(s.totalExposure, 0) + '/mo modeled leak exposure; targeting ' + formatUsd(s.maxPossibleRecovery, 0) + '/mo recovery)'
+              : 'Testing ' + s.activeCount + '/4 Bayon controls (' + formatUsd(s.totalRecovered, 0) + '/mo modeled recovery)';
+          fieldPain.value =
+            'Simulator profile: ' +
+            s.dailyTx + ' daily tx, ' +
+            s.loanAccounts + ' loan accounts. ' +
+            modeNote +
+            '. Need void PIN locks, KHQR/KHR (' + KHR_RATE.toLocaleString('en-US') + ' \u17DB) closeout, and 19:00 Telegram digest.';
+          fieldPain.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        if (contactSec) {
+          contactSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+        window.setTimeout(function () {
+          if (fieldBusiness && !fieldBusiness.value.trim()) {
+            fieldBusiness.focus();
+          } else if (fieldPain) {
+            fieldPain.focus();
+          }
+        }, prefersReducedMotion ? 0 : 250);
       });
     }
 
@@ -637,7 +1046,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     hydrateBrandConfig();
     initMobileNav();
-    initHeroFocusSelector();
+    initHeroExposureBoard();
     initSimulator();
     initConsultationForm();
   });

@@ -103,6 +103,66 @@
     border-radius: 6px;
   }
 
+  /* Redline strikethrough & physical paper stamp aesthetics */
+  .redline-strike {
+    text-decoration: line-through;
+    text-decoration-color: #B92B14;
+    text-decoration-thickness: 2px;
+  }
+
+  .ink-stamp {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    border: 1.5px solid currentColor;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  /* Paper specification binder tabs */
+  .paper-tab {
+    border: 2px solid #161412;
+    border-bottom-width: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    background-color: #F2EDE4;
+    color: #4A453E;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .paper-tab:hover {
+    color: #161412;
+    background-color: #FAF7F2;
+  }
+
+  .paper-tab[aria-selected="true"] {
+    background-color: #FFFFFF;
+    color: #161412;
+    position: relative;
+    z-index: 10;
+    padding-bottom: 10px;
+    margin-bottom: -2px;
+  }
+
+  /* Covenant double-framed border */
+  .covenant-frame {
+    background-color: #FFFFFF;
+    border: 2px solid #161412;
+    border-radius: 6px;
+    box-shadow: 0 4px 0 #161412;
+    position: relative;
+  }
+
+  .covenant-inner {
+    border: 1px solid #D9D2C5;
+    border-radius: 4px;
+  }
+
   /* Segmented radio / toggle transitions */
   .rule-toggle-card {
     transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
@@ -121,7 +181,8 @@
   }
   .btn-stepped,
   .btn-editorial-outline,
-  .rule-toggle-card {
+  .rule-toggle-card,
+  .paper-tab {
     transition: none;
   }
   .btn-stepped:hover,

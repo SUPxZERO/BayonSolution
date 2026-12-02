@@ -20,7 +20,7 @@ Requires **Node.js 18+** and **npm**. Every page runs as zero-framework static H
 # 1. Install Tailwind CSS & local dev dependencies
 npm install
 
-# 2. Compile & minify styles.css for the root gallery and all 6 concepts
+# 2. Compile & minify styles.css for the root gallery, 6 concepts, and 5 Concept 02 variations (12 targets)
 npm run build:css
 
 # 3. Start the zero-dependency static server at http://localhost:4173/
@@ -214,6 +214,46 @@ All six concepts enforce an identical **7-section top-to-bottom DOM and psycholo
 
 ---
 
+## Concept 02 Multi-Page Variations (`2.1`–`2.5`, Khmer-Default)
+
+Expanding **Concept 02 (Shop-Floor Operational Command)** into **five distinct 5-page B2B web applications**, each variation defaults to natural **Khmer (`<html lang="km">`)** with an instant **`ខ្មែរ / EN`** live language toggle (`localStorage['bayon_lang']`) and shares a single headless simulation engine across all five routes (`index.html`, `demos.html`, `solutions.html`, `rollout.html`, `contact.html`).
+
+### Shared Headless Architecture
+
+- **Bilingual i18n Engine ([`./shared/bayon-2x-i18n.js`](./shared/bayon-2x-i18n.js)):** Powers `<html lang="km">` by default, switches `[data-i18n]` copy and receipt labels live via `[data-lang-toggle]` (`ខ្មែរ / EN`) while keeping Western tabular numerals consistent across USD/KHR figures, and applies Khmer script line-height guardrails (`line-height: 1.75`, `letter-spacing: 0` on headings) so subscripts (*ជើង*) and vowels never clip.
+- **Cross-Page Simulator State ([`./shared/bayon-2x-engine.js`](./shared/bayon-2x-engine.js)):** Persists live cart, inventory, PIN-block telemetry, offline queue, and loan overdue state in `sessionStorage['bayon_2x_state']` (`window` event `bayon:statechange`). Ringing an order or triggering an alert on `demos.html` updates KPIs and SVG charts on `index.html` and `solutions.html` immediately.
+- **Subpage-Preserving Switcher ([`./shared/concept-switcher.js`](./shared/concept-switcher.js)):** Lets reviewers jump between `2.1`–`2.5` while preserving the active subpage (`demos.html` -> `demos.html`, `rollout.html` -> `rollout.html`), and supports `?clean=1` to hide the floating bar during client demos or captures.
+
+### 3 Interactive Simulators & 3 Live Inline SVG Charts
+
+1. **Coffee Shop POS + Bilingual 80mm Receipt + Bakong KHQR (`demos.html`):** Cup size (`M` / `L` `+$0.50`) and ice/sugar (`0%` / `50%` / `100%`) modifiers, mixed `USD $` + `KHR ៛` cash tender (`1 USD = 4,050 ៛` with `100 ៛` banknote rounding), interactive **Bakong KHQR Verify Popup**, and a live bilingual 80mm thermal receipt.
+2. **Mini-Mart & Pharmacy Counter (`demos.html`):** 6-SKU barcode/tap grid with live stock deduction (`<= 5` low-stock flag), **4-digit Manager PIN (`4050`)** guard for discounts `> 5%` or line voids, and **Simulate Wi-Fi Drop** local offline queue with batch sync on reconnect.
+3. **Pawn & Micro-Loan Desk (`demos.html`):** Interactive principal, term, monthly rate, and `Flat` vs. `Reducing balance` schedule in `USD` + `KHR`, paired with **Simulate Day +1 Overdue** generating a bilingual Telegram reminder alert (`#PK-804`).
+4. **3 Shared Inline SVG Charts (`BAYON_2X_ENGINE`):**
+   - **Chart A (Hourly Sales & `18:00` Rush Hour):** Tracks hourly revenue across the day with the `18:00` rush marker and live `demos.html` order updates.
+   - **Chart B (Monthly Shrinkage: Before vs. After Controls):** Compares `Discount`, `Void`, `Stock`, and `Cash` leakage before vs. after Bayon controls alongside live blocked-discount/void counters.
+   - **Chart C (Loan Portfolio & Low-Stock Watch):** Visualizes on-time vs. Day `+1` overdue loan exposure and `<= 5` low-stock SKU alerts.
+
+### Variations Comparison Matrix (`2.1`–`2.5`)
+
+| # | Variation & Visual Identity | Canvas / Accent / Font Stack | 5 Linked Pages | Design Spec |
+| :--- | :--- | :--- | :--- | :--- |
+| **2.1** | **Tactile Hardware Counter** — Warm counter stone, matte-black `#161514` hardware rigs, serrated 80mm thermal slot & sticky receipt column | `#F7F5F2` / `#FFFFFF` · Electric `#006AFF` · `Kantumruy Pro` / `Outfit` / `Work Sans` / `JetBrains Mono` | [Home](./concepts/02-1-tactile-counter/index.html) · [Demos](./concepts/02-1-tactile-counter/demos.html) · [Solutions](./concepts/02-1-tactile-counter/solutions.html) · [Rollout](./concepts/02-1-tactile-counter/rollout.html) · [Contact](./concepts/02-1-tactile-counter/contact.html) | [`DESIGN.md`](./concepts/02-1-tactile-counter/DESIGN.md) |
+| **2.2** | **Night-Shift Dark Terminal** — Low-glare 24/7 obsidian layers, collapsible left-rail navigation & scroll-spy, terminal scan-reveal | `#090A0C` / `#101216` · Sky Cyan `#38BDF8` · `Noto Sans Khmer` / `Sora` / `IBM Plex Sans` / `JetBrains Mono` | [Home](./concepts/02-2-night-terminal/index.html) · [Demos](./concepts/02-2-night-terminal/demos.html) · [Solutions](./concepts/02-2-night-terminal/solutions.html) · [Rollout](./concepts/02-2-night-terminal/rollout.html) · [Contact](./concepts/02-2-night-terminal/contact.html) | [`DESIGN.md`](./concepts/02-2-night-terminal/DESIGN.md) |
+| **2.3** | **Swiss Ledger & Sharp Grid (`FOLIO 2.3`)** — Strict `0px` geometry, exposed `#CBC5B9` gridlines, sticky section counter & instant contrast inversion | `#F3F1EC` / `#FFFFFF` / `#10241B` · Forest `#135D3A` · `Noto Sans Khmer` / `Bricolage Grotesque` / `IBM Plex Sans` / `IBM Plex Mono` | [Home](./concepts/02-3-swiss-audit/index.html) · [Demos](./concepts/02-3-swiss-audit/demos.html) · [Solutions](./concepts/02-3-swiss-audit/solutions.html) · [Rollout](./concepts/02-3-swiss-audit/rollout.html) · [Contact](./concepts/02-3-swiss-audit/contact.html) | [`DESIGN.md`](./concepts/02-3-swiss-audit/DESIGN.md) |
+| **2.4** | **Warm Khmer Café & Hospitality** — Espresso-and-cream materials, stepped physical shadows (`0 3px 0 #1F1916`) & sticky order-ticket summary bar | `#FAF7F2` / `#EAE2D6` · Terracotta `#C2410C` · `Kantumruy Pro` / `DM Sans` / `JetBrains Mono` | [Home](./concepts/02-4-khmer-cafe/index.html) · [Demos](./concepts/02-4-khmer-cafe/demos.html) · [Solutions](./concepts/02-4-khmer-cafe/solutions.html) · [Rollout](./concepts/02-4-khmer-cafe/rollout.html) · [Contact](./concepts/02-4-khmer-cafe/contact.html) | [`DESIGN.md`](./concepts/02-4-khmer-cafe/DESIGN.md) |
+| **2.5** | **High-Density Bento Command** — Asymmetric 12-column executive multi-branch cockpit with `requestAnimationFrame` KPI readouts | `#F8FAFC` / `#FFFFFF` · Cobalt `#2563EB` · `Manrope` / `IBM Plex Sans` / `Noto Sans Khmer` / `JetBrains Mono` | [Home](./concepts/02-5-bento-cockpit/index.html) · [Demos](./concepts/02-5-bento-cockpit/demos.html) · [Solutions](./concepts/02-5-bento-cockpit/solutions.html) · [Rollout](./concepts/02-5-bento-cockpit/rollout.html) · [Contact](./concepts/02-5-bento-cockpit/contact.html) | [`DESIGN.md`](./concepts/02-5-bento-cockpit/DESIGN.md) |
+
+### Concept `2.1`–`2.5` Verified Captures (`1440×900`, Khmer Default)
+
+![Concept 2.1 — Tactile Hardware Counter](./docs/screenshots/v2-1-home.png)
+![Concept 2.2 — Night-Shift Dark Terminal](./docs/screenshots/v2-2-home.png)
+![Concept 2.3 — Swiss Ledger & Sharp Grid](./docs/screenshots/v2-3-home.png)
+![Concept 2.4 — Warm Khmer Café & Hospitality](./docs/screenshots/v2-4-home.png)
+![Concept 2.5 — High-Density Bento Command](./docs/screenshots/v2-5-home.png)
+
+---
+
 ## Repository Layout & Centralized Config
 
 ```text
@@ -227,20 +267,27 @@ BayonSolution/
 ├── package.json                      # npm scripts (build:css, serve) & Tailwind v3.4.19
 ├── shared/
 │   ├── bayon-config.js               # Centralized brand, Telegram, phone, location & KHR FX config
-│   └── concept-switcher.js           # Floating keyboard-accessible switcher (hidden on ?clean=1)
+│   ├── bayon-2x-i18n.js              # Khmer-default bilingual dictionary & live km <-> en switcher (2.1-2.5)
+│   ├── bayon-2x-engine.js            # Shared Coffee/Retail/Loan simulator state & SVG chart data (2.1-2.5)
+│   └── concept-switcher.js           # Floating subpage-preserving switcher (hidden on ?clean=1)
 ├── scripts/
-│   ├── build-all-css.mjs             # Compiles Tailwind CSS across root + all 6 concept directories
+│   ├── build-all-css.mjs             # Compiles Tailwind CSS across root + 11 concept targets (12 total)
 │   └── serve.mjs                     # Zero-dependency static HTTP server (port 4173, serves .md specs)
 ├── concepts/
 │   ├── 01-precision-infrastructure/  # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
 │   ├── 02-shop-floor-command/        # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
+│   ├── 02-1-tactile-counter/         # 5 pages (index/demos/solutions/rollout/contact), app.js, CSS, DESIGN.md
+│   ├── 02-2-night-terminal/          # 5 pages (index/demos/solutions/rollout/contact), app.js, CSS, DESIGN.md
+│   ├── 02-3-swiss-audit/             # 5 pages (index/demos/solutions/rollout/contact), app.js, CSS, DESIGN.md
+│   ├── 02-4-khmer-cafe/              # 5 pages (index/demos/solutions/rollout/contact), app.js, CSS, DESIGN.md
+│   ├── 02-5-bento-cockpit/           # 5 pages (index/demos/solutions/rollout/contact), app.js, CSS, DESIGN.md
 │   ├── 03-cashflow-control/          # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
 │   ├── 04-ownership-manifesto/       # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
 │   ├── 05-dark-telemetry/            # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
 │   └── 06-swiss-ledger/              # index.html, app.js, src.css, styles.css, tailwind.config.js, DESIGN.md
 └── docs/
     ├── CONCEPTS_OVERVIEW.md          # Master v2 Design System & Concept Encyclopedia
-    └── screenshots/                  # Verified v2 1440x900 PNG captures (gallery.png, concept-01..06.png)
+    └── screenshots/                  # Verified 1440x900 PNGs (gallery.png, concept-01..06.png, v2-1..v2-5)
 ```
 
 ### Updating Brand Contact Channels & Exchange Rate

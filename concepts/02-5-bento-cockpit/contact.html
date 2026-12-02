@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="km" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayonSolution | ទំនាក់ទំនងវិស្វករនៅទួលទំពូង</title>
+  <meta name="description" content="ក្រុមវិស្វករតូចនៅទួលទំពូង ភ្នំពេញ។ ទិន្នន័យជារបស់អ្នក គ្មានតម្លៃសាធារណៈថេរ ហើយឆ្លើយតាម Telegram។" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta property="og:site_name" content="BayonSolution" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230F172A'/%3E%3Crect x='5' y='5' width='11' height='11' rx='3' fill='%232563EB'/%3E%3Crect x='18' y='5' width='5' height='5' rx='2' fill='%23FFFFFF'/%3E%3Crect x='18' y='12' width='5' height='11' rx='2' fill='%23FFFFFF'/%3E%3Crect x='5' y='18' width='11' height='5' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../../shared/bayon-config.js"></script>
+  <script src="../../shared/bayon-2x-i18n.js"></script>
+  <script src="../../shared/bayon-2x-engine.js"></script>
+  <script src="../../shared/concept-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap hdr">
+      <a class="brand" href="index.html" aria-label="BayonSolution">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect width="28" height="28" rx="7" fill="#0F172A" />
+          <rect x="5" y="5" width="11" height="11" rx="3" fill="#2563EB" />
+          <rect x="18" y="5" width="5" height="5" rx="2" fill="#FFFFFF" />
+          <rect x="18" y="12" width="5" height="11" rx="2" fill="#FFFFFF" />
+          <rect x="5" y="18" width="11" height="5" rx="2" fill="#FFFFFF" />
+        </svg>
+        <span>BayonSolution</span>
+      </a>
+      <nav class="pnav" id="pnav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+        <a href="index.html" data-i18n="nav.home">ទំព័រដើម</a>
+        <a href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a>
+        <a href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a>
+        <a href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a>
+        <a href="contact.html" aria-current="page" data-i18n="nav.contact">ទំនាក់ទំនង</a>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="lang-btn" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="l-km">ខ្មែរ</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="contact.html" data-i18n="nav.cta">កក់ការពិភាក្សា</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="pnav" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-wrap">
+    <nav class="wrap subnav" id="subnav" data-i18n-aria="x.sub.aria" aria-label="ផ្នែកក្នុងទំព័រនេះ">
+      <a href="#studio" data-i18n="x.sub.studio">ស្ទូឌីយោ</a>
+      <a href="#form" data-i18n="x.sub.form">ទម្រង់ពិភាក្សា</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <section class="wrap pt-5 pb-2" aria-labelledby="h-contact">
+      <div class="bento">
+        <div class="tile col-span-12" data-reveal>
+          <p class="kicker" data-i18n="nav.contact">ទំនាក់ទំនង</p>
+          <h1 id="h-contact" class="mt-1 text-3xl sm:text-4xl" data-i18n="contact.title">និយាយជាមួយវិស្វករ មិនមែនជាមួយអ្នកលក់</h1>
+          <p class="mt-3 max-w-3xl text-ink2" data-i18n="contact.subtitle">ប្រាប់យើងអំពីហាងរបស់អ្នក ហើយយើងនឹងឆ្លើយតបតាម Telegram ឬទូរស័ព្ទ។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="wrap py-3" aria-labelledby="h-studio">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-7 flex flex-col gap-3" data-reveal>
+          <p class="kicker" data-i18n="x.studio.kicker">ស្ទូឌីយោ</p>
+          <h2 id="h-studio" class="tile-title" data-i18n="contact.story.title">មន្ទីរពិសោធន៍បញ្ជរនៅទួលទំពូង</h2>
+          <p class="text-ink2" data-i18n="contact.story.body">យើងជាក្រុមវិស្វករតូចមួយនៅទួលទំពូង ខណ្ឌចំការមន។ យើងធ្វើការលក់ពិតនៅបញ្ជរពិត មុនពេលសរសេរកូដរាល់បន្ទាត់។</p>
+          <dl class="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm border-t border-line pt-4">
+            <div><dt class="kpi-label" data-i18n="contact.address">អាសយដ្ឋាន</dt><dd data-i18n="contact.addressValue">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ កម្ពុជា</dd></div>
+            <div><dt class="kpi-label" data-i18n="contact.hours">ម៉ោងធ្វើការ</dt><dd data-i18n="contact.hoursValue">រាល់ថ្ងៃ ម៉ោង 8:00 ព្រឹក ដល់ 8:00 យប់</dd></div>
+            <div><dt class="kpi-label" data-i18n="contact.phone">ទូរស័ព្ទ</dt><dd><a class="mono underline underline-offset-4 inline-flex items-center min-h-[44px]" href="tel:+85512888999">+855 12 888 999</a></dd></div>
+            <div><dt class="kpi-label" data-i18n="contact.telegram">ជជែកតាម Telegram</dt><dd><a class="mono underline underline-offset-4 inline-flex items-center min-h-[44px]" href="https://t.me/BayonSolution" target="_blank" rel="noopener">@BayonSolution</a></dd></div>
+          </dl>
+        </div>
+        <div class="tile tile-navy col-span-12 lg:col-span-5 flex flex-col gap-3" data-reveal>
+          <p class="kicker !text-sky-300" data-i18n="x.own.kicker">ការធានាទិន្នន័យ</p>
+          <h2 class="tile-title" data-i18n="contact.ownership.title">ទិន្នន័យជារបស់អ្នក</h2>
+          <p class="text-slate-100" data-i18n="contact.ownership.body">គ្មានកិច្ចសន្យាចងអ្នកទុកជាចំណាប់ខ្មាំង។ អ្នកអាចនាំទិន្នន័យចេញបានគ្រប់ពេល។</p>
+          <ul class="grid gap-2 text-sm text-slate-100">
+            <li class="flex gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span><span data-i18n="x.own.1">នាំទិន្នន័យចេញបានគ្រប់ពេល</span></li>
+            <li class="flex gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span><span data-i18n="x.own.2">គ្មានកិច្ចសន្យាចងអ្នកទុក</span></li>
+            <li class="flex gap-2"><span class="text-emerald-300" aria-hidden="true">✓</span><span data-i18n="x.own.3">សម្រង់តម្លៃមកក្រោយការពិភាក្សា</span></li>
+          </ul>
+          <p class="mt-auto border-t border-slate-600 pt-3 text-sm font-semibold" data-i18n="contact.ownership.noPrice">គ្មានតម្លៃសាធារណៈថេរ យើងផ្តល់សម្រង់តម្លៃក្រោយការពិភាក្សា។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="form" class="wrap py-3 pb-8" aria-labelledby="h-form">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-7" data-reveal>
+          <h2 id="h-form" class="tile-title !mt-0" data-i18n="contact.form.title">ទម្រង់ពិភាក្សា</h2>
+          <p class="mt-3 label" data-i18n="x.chips.title">ប្រភេទហាងរបស់អ្នក</p>
+          <div class="mt-1 seg" id="ct-chips" role="group" data-i18n-aria="x.chips.title" aria-label="ប្រភេទហាងរបស់អ្នក">
+            <button type="button" data-val="coffee" aria-pressed="false" data-i18n="contact.chip.coffee">ហាងកាហ្វេ</button>
+            <button type="button" data-val="mart" aria-pressed="false" data-i18n="contact.chip.mart">ម៉ាត</button>
+            <button type="button" data-val="pharmacy" aria-pressed="false" data-i18n="contact.chip.pharmacy">ឱសថស្ថាន</button>
+            <button type="button" data-val="pawn" aria-pressed="false" data-i18n="contact.chip.pawn">បញ្ចាំ និងឥណទាន</button>
+            <button type="button" data-val="multi" aria-pressed="false" data-i18n="contact.chip.multi">ច្រើនសាខា</button>
+          </div>
+          <form class="mt-4 grid sm:grid-cols-2 gap-4" id="ct-form" novalidate>
+            <div class="field"><label for="ct-name" data-i18n="contact.form.name">ឈ្មោះរបស់អ្នក</label><input class="input" id="ct-name" name="name" autocomplete="name" data-i18n-placeholder="contact.form.namePh" placeholder="ឧទាហរណ៍ សុខា" /></div>
+            <div class="field"><label for="ct-phone" data-i18n="contact.form.phone">លេខទូរស័ព្ទ</label><input class="input mono" id="ct-phone" name="phone" type="tel" autocomplete="tel" data-i18n-placeholder="contact.form.phonePh" placeholder="ឧទាហរណ៍ 012 345 678" /></div>
+            <div class="field sm:col-span-2"><label for="ct-business" data-i18n="contact.form.business">ប្រភេទអាជីវកម្ម</label>
+              <select class="input" id="ct-business" name="business">
+                <option value="" data-i18n="contact.form.businessPh">ជ្រើសរើសប្រភេទអាជីវកម្ម</option>
+                <option value="coffee" data-i18n="contact.chip.coffee">ហាងកាហ្វេ</option>
+                <option value="mart" data-i18n="contact.chip.mart">ម៉ាត</option>
+                <option value="pharmacy" data-i18n="contact.chip.pharmacy">ឱសថស្ថាន</option>
+                <option value="pawn" data-i18n="contact.chip.pawn">បញ្ចាំ និងឥណទាន</option>
+                <option value="multi" data-i18n="contact.chip.multi">ច្រើនសាខា</option>
+              </select></div>
+            <div class="field sm:col-span-2"><label for="ct-need" data-i18n="contact.form.need">អ្វីដែលអ្នកត្រូវការ</label><textarea class="input" id="ct-need" name="need" data-i18n-placeholder="contact.form.needPh" placeholder="ឧទាហរណ៍ ត្រូវការ POS ដែលដើរបានពេល Wi-Fi ដាច់"></textarea></div>
+            <p class="sm:col-span-2 status-line status-bad" id="ct-err" role="alert"></p>
+            <div class="sm:col-span-2 flex flex-wrap gap-3">
+              <a class="btn btn-primary" id="ct-tg" href="https://t.me/BayonSolution" target="_blank" rel="noopener" data-i18n="contact.form.submit">បើក Telegram ជាមួយសារសរសេរស្រាប់</a>
+              <a class="btn btn-ghost" href="tel:+85512888999"><span data-i18n="contact.form.call">ឬ ហៅទូរស័ព្ទផ្ទាល់</span>&nbsp;<span class="mono">+855 12 888 999</span></a>
+            </div>
+          </form>
+        </div>
+        <div class="tile col-span-12 lg:col-span-5 flex flex-col gap-3" data-reveal>
+          <p class="kicker" data-i18n="contact.form.preview">មើលសារជាមុន</p>
+          <div class="bubble" id="ct-preview"></div>
+          <p class="text-sm text-ink2" data-i18n="contact.ownership.noPrice">គ្មានតម្លៃសាធារណៈថេរ យើងផ្តល់សម្រង់តម្លៃក្រោយការពិភាក្សា។</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white mt-10 pb-24" data-reveal-none>
+    <div class="wrap py-10 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display font-extrabold text-lg">BayonSolution</p>
+        <p class="mt-2 text-sm text-slate-200" data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
+        <p class="mt-3 text-sm text-slate-200" data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</p>
+        <p class="text-sm text-slate-200" data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</p>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.explore">រុករក</p>
+        <ul class="mt-2">
+          <li><a class="footer-link" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
+          <li><a class="footer-link" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
+          <li><a class="footer-link" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
+          <li><a class="footer-link" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
+          <li><a class="footer-link" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.contact">ទំនាក់ទំនង</p>
+        <ul class="mt-2 text-sm">
+          <li class="min-h-[44px] flex items-center"><span data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</span></li>
+          <li><a class="footer-link" href="tel:+85512888999"><span data-i18n="footer.phone">ទូរស័ព្ទ</span>&nbsp;<span class="mono">+855 12 888 999</span></a></li>
+          <li><a class="footer-link" href="https://t.me/BayonSolution" target="_blank" rel="noopener"><span data-i18n="footer.telegram">Telegram</span>&nbsp;<span class="mono">@BayonSolution</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-700">
+      <div class="wrap py-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
+        <p>© 2026 BayonSolution · <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span></p>
+        <a class="footer-link" href="#main" data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

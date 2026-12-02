@@ -15,6 +15,17 @@
     { num: '06', name: 'Swiss Bank-Ledger Grid', path: '/concepts/06-swiss-ledger/' },
   ];
 
+  var DEFAULT_VARIATIONS_2X = [
+    { num: '2.1', name: 'Tactile Hardware Counter', path: '/concepts/02-1-tactile-counter/' },
+    { num: '2.2', name: 'Night-Shift Dark Terminal', path: '/concepts/02-2-night-terminal/' },
+    { num: '2.3', name: 'Swiss Ledger & Sharp Grid', path: '/concepts/02-3-swiss-audit/' },
+    { num: '2.4', name: 'Warm Khmer Caf\u00e9 & Hospitality', path: '/concepts/02-4-khmer-cafe/' },
+    { num: '2.5', name: 'High-Density Bento Command', path: '/concepts/02-5-bento-cockpit/' },
+  ];
+
+  var SUBPAGES = ['index.html', 'demos.html', 'solutions.html', 'rollout.html', 'contact.html'];
+  var VARIATION_PREFIX = /^\/concepts\/02-[1-5](?:-|\/|$)/;
+
   var STORAGE_KEY = 'bayon_switcher_collapsed';
 
   function normalizePath(pathname) {
@@ -25,10 +36,19 @@
     return clean;
   }
 
+  function currentSubpage(pathname) {
+    var last = String(pathname || '/').split('/').pop().toLowerCase();
+    return SUBPAGES.indexOf(last) !== -1 ? last : 'index.html';
+  }
+
+  function isVariationPath(pathname) {
+    return VARIATION_PREFIX.test(pathname || '');
+  }
+
   function readCollapsedState() {
     try {
       return window.sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch {
+    } catch (e) {
       return false;
     }
   }
@@ -36,7 +56,7 @@
   function writeCollapsedState(collapsed) {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0');
-    } catch {
+    } catch (e) {
       // Ignore storage restrictions
     }
   }
@@ -46,12 +66,15 @@
       return;
     }
 
-    var concepts =
-      window.BAYON_CONFIG && Array.isArray(window.BAYON_CONFIG.concepts) && window.BAYON_CONFIG.concepts.length
-        ? window.BAYON_CONFIG.concepts
-        : DEFAULT_CONCEPTS;
+    var cfg = window.BAYON_CONFIG || {};
+    var concepts = Array.isArray(cfg.concepts) && cfg.concepts.length ? cfg.concepts : DEFAULT_CONCEPTS;
+    var variations =
+      Array.isArray(cfg.variations2x) && cfg.variations2x.length ? cfg.variations2x : DEFAULT_VARIATIONS_2X;
 
-    var currentPath = normalizePath(window.location.pathname);
+    var rawPath = window.location.pathname;
+    var variationMode = isVariationPath(rawPath);
+    var subpage = currentSubpage(rawPath);
+    var currentPath = normalizePath(rawPath);
 
     var root = document.createElement('nav');
     root.id = 'bayon-concept-switcher';
@@ -121,6 +144,22 @@
       });
     }
 
+    function addPill(item, href, isActive, label) {
+      var link = document.createElement('a');
+      link.href = href;
+      link.textContent = item.num;
+      link.title = item.num + ' \u2014 ' + item.name;
+      link.setAttribute('aria-label', label);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      }
+      styleLink(link, isActive);
+      attachFocusStyle(link, isActive);
+      linksWrap.appendChild(link);
+      navLinks.push(link);
+      return link;
+    }
+
     var galleryLink = document.createElement('a');
     galleryLink.href = '/';
     galleryLink.textContent = 'Gallery';
@@ -133,23 +172,32 @@
     linksWrap.appendChild(galleryLink);
     navLinks.push(galleryLink);
 
-    concepts.forEach(function (concept) {
-      var link = document.createElement('a');
-      link.href = concept.path;
-      link.textContent = concept.num;
-      link.title = concept.num + ' — ' + concept.name;
-      link.setAttribute('aria-label', 'Concept ' + concept.num + ': ' + concept.name);
-
-      var targetPath = normalizePath(concept.path);
-      var isActive = currentPath === targetPath;
-      if (isActive) {
-        link.setAttribute('aria-current', 'page');
+    if (variationMode) {
+      // Gallery | 02 | 2.1 2.2 2.3 2.4 2.5 | Hide  (subpage-preserving)
+      var parent = null;
+      concepts.forEach(function (c) {
+        if (c.num === '02') {
+          parent = c;
+        }
+      });
+      if (parent) {
+        addPill(parent, parent.path, false, 'Concept ' + parent.num + ': ' + parent.name);
       }
-      styleLink(link, isActive);
-      attachFocusStyle(link, isActive);
-      linksWrap.appendChild(link);
-      navLinks.push(link);
-    });
+      variations.forEach(function (variation) {
+        var isActive = currentPath.indexOf(normalizePath(variation.path)) === 0;
+        addPill(
+          variation,
+          variation.path + subpage,
+          isActive,
+          'Variation ' + variation.num + ': ' + variation.name + ' (' + subpage + ')'
+        );
+      });
+    } else {
+      concepts.forEach(function (concept) {
+        var isActive = currentPath === normalizePath(concept.path);
+        addPill(concept, concept.path, isActive, 'Concept ' + concept.num + ': ' + concept.name);
+      });
+    }
 
     var toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
@@ -185,11 +233,19 @@
 
     function applyCollapsed(collapsed) {
       linksWrap.style.display = collapsed ? 'none' : 'flex';
-      toggleBtn.textContent = collapsed ? 'Concepts (1\u20136)' : 'Hide';
+      toggleBtn.textContent = collapsed
+        ? variationMode
+          ? 'Variations (2.1\u20132.5)'
+          : 'Concepts (1\u20136)'
+        : 'Hide';
       toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
       toggleBtn.setAttribute(
         'aria-label',
-        collapsed ? 'Show concept switcher (Concepts 1 to 6)' : 'Hide concept switcher'
+        collapsed
+          ? variationMode
+            ? 'Show concept switcher (Variations 2.1 to 2.5)'
+            : 'Show concept switcher (Concepts 1 to 6)'
+          : 'Hide concept switcher'
       );
     }
 

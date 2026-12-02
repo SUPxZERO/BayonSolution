@@ -19,6 +19,13 @@
     conceptMap.set(item.slug, item);
   });
 
+  // Concept 02 Multi-Page Variations (2.1-2.5): resolvable by id ('2.1') or slug for preview + spec modals
+  var variations = Array.isArray(config.variations2x) ? config.variations2x : [];
+  variations.forEach(function (item) {
+    conceptMap.set(item.id, item);
+    conceptMap.set(item.slug, item);
+  });
+
   var HERO_SILHOUETTES = {
     '01-precision-infrastructure':
       '5/7 settlement topology stage with inline branch-to-HQ SVG routing, rail filters (All, KHQR, Cash ៛), and floating Anomaly & Void Guard.',
@@ -154,6 +161,47 @@
       if (!data) return;
       var openLink = row.querySelector('a[href]');
       if (openLink) openLink.setAttribute('href', data.path);
+    });
+  }
+
+  // Sync the 2.1-2.5 showcase band with window.BAYON_CONFIG.variations2x
+  function syncVariations() {
+    var countEl = document.getElementById('variations-count');
+    if (countEl && variations.length) {
+      countEl.textContent = variations.length + ' variations \u00B7 ' + variations.length * 5 + ' pages';
+    }
+
+    document.querySelectorAll('[data-variation-card]').forEach(function (card) {
+      var data = conceptMap.get(card.getAttribute('data-variation-id'));
+      if (!data) return;
+
+      var base = data.path || '/concepts/' + data.slug + '/';
+      if (!base.endsWith('/')) base += '/';
+
+      var fields = {
+        num: data.num,
+        dna: data.dna,
+        name: data.name,
+        'name-km': data.nameKm,
+        focus: data.focus,
+      };
+      Object.keys(fields).forEach(function (key) {
+        var el = card.querySelector('[data-field="' + key + '"]');
+        if (el && fields[key]) el.textContent = fields[key];
+      });
+
+      var swatchEl = card.querySelector('[data-field="accent-swatch"]');
+      if (swatchEl && data.accent) swatchEl.style.backgroundColor = data.accent;
+
+      card.querySelectorAll('[data-var-page]').forEach(function (link) {
+        link.setAttribute('href', base + (link.getAttribute('data-var-page') || ''));
+      });
+      card.querySelectorAll('[data-preview-btn]').forEach(function (btn) {
+        btn.setAttribute('data-preview-btn', data.slug);
+      });
+      card.querySelectorAll('[data-spec-btn]').forEach(function (btn) {
+        btn.setAttribute('data-spec-btn', data.slug);
+      });
     });
   }
 
@@ -1098,6 +1146,7 @@
 
   function init() {
     syncGlobalConfig();
+    syncVariations();
     var previewApi = initPreviewModal();
     var specApi = initSpecModal();
     initDnaStrip(previewApi, specApi);

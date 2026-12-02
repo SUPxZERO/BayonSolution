@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="km" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayonSolution | ច្បាប់ដែលបិទការបាត់បង់លុយតាមសាខា</title>
+  <meta name="description" content="មើលតារាងការបាត់បង់តាមសាខា ហើយសាកល្បងបំពានច្បាប់បញ្ចុះតម្លៃ ការតាមទារ ការផ្ទេរស្តុក និងការបិទវេន។" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta property="og:site_name" content="BayonSolution" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230F172A'/%3E%3Crect x='5' y='5' width='11' height='11' rx='3' fill='%232563EB'/%3E%3Crect x='18' y='5' width='5' height='5' rx='2' fill='%23FFFFFF'/%3E%3Crect x='18' y='12' width='5' height='11' rx='2' fill='%23FFFFFF'/%3E%3Crect x='5' y='18' width='11' height='5' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../../shared/bayon-config.js"></script>
+  <script src="../../shared/bayon-2x-i18n.js"></script>
+  <script src="../../shared/bayon-2x-engine.js"></script>
+  <script src="../../shared/concept-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="solutions">
+  <a class="skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap hdr">
+      <a class="brand" href="index.html" aria-label="BayonSolution">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect width="28" height="28" rx="7" fill="#0F172A" />
+          <rect x="5" y="5" width="11" height="11" rx="3" fill="#2563EB" />
+          <rect x="18" y="5" width="5" height="5" rx="2" fill="#FFFFFF" />
+          <rect x="18" y="12" width="5" height="11" rx="2" fill="#FFFFFF" />
+          <rect x="5" y="18" width="11" height="5" rx="2" fill="#FFFFFF" />
+        </svg>
+        <span>BayonSolution</span>
+      </a>
+      <nav class="pnav" id="pnav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+        <a href="index.html" data-i18n="nav.home">ទំព័រដើម</a>
+        <a href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a>
+        <a href="solutions.html" aria-current="page" data-i18n="nav.solutions">ដំណោះស្រាយ</a>
+        <a href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a>
+        <a href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="lang-btn" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="l-km">ខ្មែរ</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="contact.html" data-i18n="nav.cta">កក់ការពិភាក្សា</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="pnav" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-wrap">
+    <nav class="wrap subnav" id="subnav" data-i18n-aria="x.sub.aria" aria-label="ផ្នែកក្នុងទំព័រនេះ">
+      <a href="#matrix" data-i18n="x.sub.matrix">តារាងការបាត់បង់</a>
+      <a href="#rules" data-i18n="x.sub.rules">ច្បាប់</a>
+      <a href="#chartb" data-i18n="x.sub.chartb">មុន និងក្រោយ</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <section class="wrap pt-5 pb-2" aria-labelledby="h-sol">
+      <div class="bento">
+        <div class="tile col-span-12" data-reveal>
+          <p class="kicker" data-i18n="nav.solutions">ដំណោះស្រាយ</p>
+          <h1 id="h-sol" class="mt-1 text-3xl sm:text-4xl" data-i18n="solutions.title">ច្បាប់ដែលការពារលុយរបស់អ្នក</h1>
+          <p class="mt-3 max-w-3xl text-ink2" data-i18n="solutions.subtitle">បញ្ហាដែលម្ចាស់ហាងជួបជារៀងរាល់ថ្ងៃ និងច្បាប់ដែលប្រព័ន្ធអនុវត្តជំនួសការសន្យាផ្ទាល់មាត់។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="wrap py-3" aria-labelledby="h-matrix">
+      <div class="bento">
+        <div class="tile col-span-12" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="min-w-0">
+              <h2 id="h-matrix" class="tile-title !mt-0" data-i18n="x.matrix.title">ការបាត់បង់ក្នុងមួយខែ តាមសាខា</h2>
+              <p class="mt-1 text-sm text-ink2" data-i18n="x.matrix.desc">ជាដុល្លារក្នុងមួយខែ។ ពណ៌កាន់តែចាស់ មានន័យថាបាត់កាន់តែច្រើន។</p>
+            </div>
+            <div class="seg" id="sx-view" role="group" data-i18n-aria="x.matrix.view" aria-label="ជ្រើសទិដ្ឋភាព មុន ឬ ក្រោយ">
+              <button type="button" data-val="before" aria-pressed="true" data-i18n="solutions.before">មុន</button>
+              <button type="button" data-val="after" aria-pressed="false" data-i18n="solutions.after">ក្រោយ</button>
+            </div>
+          </div>
+          <div class="scroll-x mt-4 rounded-pill border border-line">
+            <table class="data" id="sx-matrix">
+              <thead><tr><th scope="col" data-i18n="x.matrix.branch">សាខា</th><th scope="col" data-i18n="charts.b.discount">បញ្ចុះតម្លៃលេចធ្លាយ</th><th scope="col" data-i18n="charts.b.void">លុបបង្កាន់ដៃគ្មានកំណត់ត្រា</th><th scope="col" data-i18n="charts.b.stock">ស្តុកបាត់</th><th scope="col" data-i18n="charts.b.cash">លុយបញ្ជរខ្វះ</th><th scope="col" data-i18n="x.matrix.total">សរុប</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-ink2" data-i18n="x.matrix.sample">តួលេខតាមសាខាគិតពីទំហំចំណូលរបស់សាខានីមួយៗ (ទិន្នន័យគំរូ)។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="wrap py-3" aria-labelledby="h-rules">
+      <h2 id="h-rules" class="text-xl" data-i18n="x.rules.title">សាកល្បងបំពានច្បាប់</h2>
+      <p class="mt-1 mb-3 text-ink2" data-i18n="x.rules.sub">ចុចប៊ូតុង ហើយមើលថាប្រព័ន្ធឆ្លើយតបយ៉ាងណា។</p>
+      <div class="bento">
+
+        <div class="tile col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <h3 class="tile-title !mt-0" data-i18n="solutions.discount.title">ការបញ្ចុះតម្លៃតាមចិត្ត</h3>
+          <div class="rounded-pill bg-coral-soft p-3 text-sm"><span class="badge badge-coral" data-i18n="solutions.before">មុន</span><p class="mt-2" data-i18n="solutions.discount.before">អ្នកលក់បញ្ចុះតម្លៃឱ្យអតិថិជនស្គាល់ ហើយគ្មាននរណាដឹងពីចំនួនដែលបាត់។</p></div>
+          <div class="rounded-pill bg-safe-soft p-3 text-sm"><span class="badge badge-safe" data-i18n="solutions.after">ក្រោយ</span><p class="mt-2" data-i18n="solutions.discount.after">បញ្ចុះលើស 5% ត្រូវមាន PIN 4050 ហើយរាល់ការអនុម័តត្រូវបានកត់ត្រា។</p></div>
+          
+          <button type="button" class="btn btn-navy mt-auto" id="sx-discount-btn" data-i18n="solutions.discount.try">សាកល្បងបញ្ចុះ 15%</button>
+          <div class="text-sm min-h-[3rem]" id="sx-discount-out" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <h3 class="tile-title !mt-0" data-i18n="solutions.overdue.title">ការតាមទារយឺតយ៉ាវ</h3>
+          <div class="rounded-pill bg-coral-soft p-3 text-sm"><span class="badge badge-coral" data-i18n="solutions.before">មុន</span><p class="mt-2" data-i18n="solutions.overdue.before">កត់ក្នុងសៀវភៅ ហើយភ្លេចតាមទារ រហូតដល់ឥណទានអាក្រក់។</p></div>
+          <div class="rounded-pill bg-safe-soft p-3 text-sm"><span class="badge badge-safe" data-i18n="solutions.after">ក្រោយ</span><p class="mt-2" data-i18n="solutions.overdue.after">ថ្ងៃ +1 យឺតយ៉ាវ ប្រព័ន្ធផ្ញើសាររំលឹកតាម Telegram ភ្លាមដោយស្វ័យប្រវត្តិ។</p></div>
+          
+          <button type="button" class="btn btn-navy mt-auto" id="sx-overdue-btn" data-i18n="solutions.overdue.try">ក្លែងធ្វើយឺតយ៉ាវ +1 ថ្ងៃ</button>
+          <div class="text-sm min-h-[3rem]" id="sx-overdue-out" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <h3 class="tile-title !mt-0" data-i18n="solutions.transfer.title">ស្តុករវាងសាខា</h3>
+          <div class="rounded-pill bg-coral-soft p-3 text-sm"><span class="badge badge-coral" data-i18n="solutions.before">មុន</span><p class="mt-2" data-i18n="solutions.transfer.before">សាខាមួយអស់ស្តុក សាខាមួយទៀតលើស ហើយគ្មានអ្នកដឹង។</p></div>
+          <div class="rounded-pill bg-safe-soft p-3 text-sm"><span class="badge badge-safe" data-i18n="solutions.after">ក្រោយ</span><p class="mt-2" data-i18n="solutions.transfer.after">ការផ្ទេរស្តុកមានការអនុម័ត និងកត់ត្រាទាំងសាខាចេញ និងសាខាចូល។</p></div>
+          
+          <button type="button" class="btn btn-navy mt-auto" id="sx-transfer-btn" data-i18n="solutions.transfer.try">ផ្ទេរ 20 ឯកតា</button>
+          <div class="text-sm min-h-[3rem]" id="sx-transfer-out" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <h3 class="tile-title !mt-0" data-i18n="solutions.close.title">បិទវេនបិទភ្នែក (Blind close)</h3>
+          <div class="rounded-pill bg-coral-soft p-3 text-sm"><span class="badge badge-coral" data-i18n="solutions.before">មុន</span><p class="mt-2" data-i18n="solutions.close.before">អ្នកគិតលុយឃើញចំនួនត្រូវមាន ហើយកែចំនួនរាប់ឱ្យត្រូវ។</p></div>
+          <div class="rounded-pill bg-safe-soft p-3 text-sm"><span class="badge badge-safe" data-i18n="solutions.after">ក្រោយ</span><p class="mt-2" data-i18n="solutions.close.after">អ្នកគិតលុយរាប់ជាមុន ដោយមិនឃើញចំនួនប្រព័ន្ធ ហើយភាពខុសគ្នាត្រូវបានកត់ត្រា។</p></div>
+          <div class="field"><label for="sx-close-input" data-i18n="x.close.counted">លុយដែលអ្នករាប់ ($)</label><input class="input mono" id="sx-close-input" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" /></div>
+          <button type="button" class="btn btn-navy mt-auto" id="sx-close-btn" data-i18n="x.close.btn">បិទវេន</button>
+          <div class="text-sm min-h-[3rem]" id="sx-close-out" role="status" aria-live="polite"></div>
+        </div>
+        <div class="tile col-span-12 lg:col-span-8" data-reveal>
+          <h3 class="tile-title !mt-0" data-i18n="x.log.title">កំណត់ត្រាសវនកម្ម</h3>
+          <ol class="mt-3 grid gap-2 text-sm" id="sx-log" aria-live="polite"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="chartb" class="wrap py-3 pb-8" aria-labelledby="h-chartb">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-8" data-reveal>
+          <p class="kicker" data-i18n="x.chartB">តារាង B</p>
+          <h2 id="h-chartb" class="tile-title" data-i18n="solutions.chartB.title">មុន ទល់នឹង ក្រោយ៖ ការបាត់បង់ និងការលុបដែលគ្មានកំណត់ត្រា</h2>
+          <p class="mt-1 text-sm text-ink2" data-i18n="charts.b.desc">ប្រៀបធៀបការបាត់បង់ជាមធ្យមក្នុងមួយខែ រវាង Excel ដែលគ្មានកំណត់ត្រា និងច្បាប់ PIN 4050 ជាមួយការបិទវេនបិទភ្នែក។</p>
+          <div class="mt-4 chart-ready" data-chart="b"></div>
+        </div>
+        <div class="tile col-span-12 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <p class="kpi-label" data-i18n="x.health.cut">ការបាត់បង់ថយចុះ</p>
+          <p class="kpi-num" data-count="pct" data-kpi="reductionPct">0%</p>
+          <p class="kpi-sub"><span data-i18n="x.health.saved">សន្សំបានក្នុងមួយខែ</span> <span class="font-semibold text-navy" data-count="usd0" data-kpi="savedUsd">$0</span></p>
+          <p class="text-sm font-semibold text-safe border-t border-line pt-3" id="sx-blocked" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white mt-10 pb-24" data-reveal-none>
+    <div class="wrap py-10 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display font-extrabold text-lg">BayonSolution</p>
+        <p class="mt-2 text-sm text-slate-200" data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
+        <p class="mt-3 text-sm text-slate-200" data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</p>
+        <p class="text-sm text-slate-200" data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</p>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.explore">រុករក</p>
+        <ul class="mt-2">
+          <li><a class="footer-link" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
+          <li><a class="footer-link" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
+          <li><a class="footer-link" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
+          <li><a class="footer-link" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
+          <li><a class="footer-link" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.contact">ទំនាក់ទំនង</p>
+        <ul class="mt-2 text-sm">
+          <li class="min-h-[44px] flex items-center"><span data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</span></li>
+          <li><a class="footer-link" href="tel:+85512888999"><span data-i18n="footer.phone">ទូរស័ព្ទ</span>&nbsp;<span class="mono">+855 12 888 999</span></a></li>
+          <li><a class="footer-link" href="https://t.me/BayonSolution" target="_blank" rel="noopener"><span data-i18n="footer.telegram">Telegram</span>&nbsp;<span class="mono">@BayonSolution</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-700">
+      <div class="wrap py-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
+        <p>© 2026 BayonSolution · <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span></p>
+        <a class="footer-link" href="#main" data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="km" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayonSolution | សាកល្បងបញ្ជរផ្ទាល់ កាហ្វេ ម៉ាត និងបញ្ចាំ</title>
+  <meta name="description" content="សាកល្បងបញ្ជរកាហ្វេជាមួយ Bakong KHQR បញ្ជរម៉ាតជាមួយ PIN 4050 និងតុបញ្ចាំជាមួយសាររំលឹក Telegram។" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta property="og:site_name" content="BayonSolution" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230F172A'/%3E%3Crect x='5' y='5' width='11' height='11' rx='3' fill='%232563EB'/%3E%3Crect x='18' y='5' width='5' height='5' rx='2' fill='%23FFFFFF'/%3E%3Crect x='18' y='12' width='5' height='11' rx='2' fill='%23FFFFFF'/%3E%3Crect x='5' y='18' width='11' height='5' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../../shared/bayon-config.js"></script>
+  <script src="../../shared/bayon-2x-i18n.js"></script>
+  <script src="../../shared/bayon-2x-engine.js"></script>
+  <script src="../../shared/concept-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="demos">
+  <a class="skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap hdr">
+      <a class="brand" href="index.html" aria-label="BayonSolution">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect width="28" height="28" rx="7" fill="#0F172A" />
+          <rect x="5" y="5" width="11" height="11" rx="3" fill="#2563EB" />
+          <rect x="18" y="5" width="5" height="5" rx="2" fill="#FFFFFF" />
+          <rect x="18" y="12" width="5" height="11" rx="2" fill="#FFFFFF" />
+          <rect x="5" y="18" width="11" height="5" rx="2" fill="#FFFFFF" />
+        </svg>
+        <span>BayonSolution</span>
+      </a>
+      <nav class="pnav" id="pnav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+        <a href="index.html" data-i18n="nav.home">ទំព័រដើម</a>
+        <a href="demos.html" aria-current="page" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a>
+        <a href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a>
+        <a href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a>
+        <a href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="lang-btn" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="l-km">ខ្មែរ</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="contact.html" data-i18n="nav.cta">កក់ការពិភាក្សា</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="pnav" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-wrap">
+    <nav class="wrap subnav" id="subnav" data-i18n-aria="x.sub.aria" aria-label="ផ្នែកក្នុងទំព័រនេះ">
+      <a href="#coffee" data-i18n="demos.tab.coffee">ហាងកាហ្វេ</a>
+      <a href="#retail" data-i18n="demos.tab.retail">ម៉ាត និងឱសថស្ថាន</a>
+      <a href="#loan" data-i18n="demos.tab.loan">តុបញ្ចាំ និងឥណទាន</a>
+      <a href="#charts" data-i18n="x.sub.charts">តារាង</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <section class="wrap pt-5 pb-2" aria-labelledby="h-demos">
+      <div class="bento">
+        <div class="tile col-span-12 flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div class="min-w-0 max-w-3xl">
+            <p class="kicker" data-i18n="nav.demos">បង្ហាញផ្ទាល់</p>
+            <h1 id="h-demos" class="mt-1 text-3xl sm:text-4xl" data-i18n="demos.title">សាកល្បងផ្ទាល់៖ ម៉ាស៊ីនបញ្ជរ 3 ប្រភេទ</h1>
+            <p class="mt-3 text-ink2" data-i18n="demos.subtitle">ទិន្នន័យទាំងអស់ត្រូវបានរក្សាទុកក្នុងកម្មវិធីរុករក។ លក់ម្តង ហើយតារាងនៅទំព័រផ្សេងទៀតកើនឡើងភ្លាម។</p>
+          </div>
+          <div class="flex flex-col items-start gap-2">
+            <button type="button" class="btn btn-ghost" id="demo-reset" data-i18n="demos.reset">កំណត់ការបង្ហាញឡើងវិញ</button>
+            <p class="text-sm font-semibold text-safe min-h-[1.5rem]" id="demo-reset-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coffee" class="wrap py-3" aria-labelledby="h-coffee">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-5" data-reveal>
+          <p class="kicker" data-i18n="demos.tab.coffee">ហាងកាហ្វេ</p>
+          <h2 id="h-coffee" class="tile-title" data-i18n="demos.coffee.title">ម៉ាស៊ីនគិតលុយហាងកាហ្វេ</h2>
+          <p class="mt-1 text-sm text-ink2" data-i18n="demos.coffee.hint">ជ្រើសទំហំ ទឹកកក និងស្ករ បន្ទាប់មកចុចភេសជ្ជៈ។ អាចបង់ជាដុល្លារ រៀល ឬ Bakong KHQR។</p>
+          <div class="mt-4 grid gap-3">
+
+            <div class="field">
+              <span class="label" data-i18n="demos.coffee.size">ទំហំ</span>
+              <div class="seg" id="cf-size" role="group" data-i18n-aria="demos.coffee.size" aria-label="ទំហំ">
+                <button type="button" data-val="M" aria-pressed="false" data-i18n="demos.coffee.sizeM">M (មធ្យម)</button>
+                <button type="button" data-val="L" aria-pressed="false" data-i18n="demos.coffee.sizeL">L (ធំ +$0.50)</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+
+            <div class="field">
+              <span class="label" data-i18n="demos.coffee.ice">ទឹកកក</span>
+              <div class="seg" id="cf-ice" role="group" data-i18n-aria="demos.coffee.ice" aria-label="ទឹកកក">
+                <button type="button" data-val="0%" aria-pressed="false" data-i18n="demos.coffee.mod0">0%</button>
+                <button type="button" data-val="50%" aria-pressed="false" data-i18n="demos.coffee.mod50">50%</button>
+                <button type="button" data-val="100%" aria-pressed="false" data-i18n="demos.coffee.mod100">100%</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" data-i18n="demos.coffee.sugar">ស្ករ</span>
+              <div class="seg" id="cf-sugar" role="group" data-i18n-aria="demos.coffee.sugar" aria-label="ស្ករ">
+                <button type="button" data-val="0%" aria-pressed="false" data-i18n="demos.coffee.mod0">0%</button>
+                <button type="button" data-val="50%" aria-pressed="false" data-i18n="demos.coffee.mod50">50%</button>
+                <button type="button" data-val="100%" aria-pressed="false" data-i18n="demos.coffee.mod100">100%</button>
+              </div>
+            </div>
+            </div>
+            <div>
+              <span class="label" data-i18n="demos.coffee.menu">ម៉ឺនុយ</span>
+              <div class="mt-1 grid grid-cols-2 gap-2" id="cf-menu"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-7 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="demos.coffee.cart">កន្ត្រកបញ្ជា</p>
+            <div id="cf-cart" class="mt-2 min-h-[4rem]"></div>
+          </div>
+          <div class="totals" id="cf-totals" aria-live="polite"></div>
+
+            <div class="field">
+              <span class="label" data-i18n="demos.coffee.payment">វិធីបង់ប្រាក់</span>
+              <div class="seg" id="cf-pay" role="group" data-i18n-aria="demos.coffee.payment" aria-label="វិធីបង់ប្រាក់">
+                <button type="button" data-val="cash" aria-pressed="false" data-i18n="demos.coffee.cash">សាច់ប្រាក់</button>
+                <button type="button" data-val="khqr" aria-pressed="false" data-i18n="demos.coffee.khqr">Bakong KHQR</button>
+              </div>
+            </div>
+          <div id="cf-tender" class="grid sm:grid-cols-2 gap-3">
+            <div class="field"><label for="cf-usd" data-i18n="demos.coffee.tenderUsd">ទទួលជាដុល្លារ ($)</label><input class="input mono" id="cf-usd" type="number" inputmode="decimal" min="0" step="0.25" placeholder="0.00" /></div>
+            <div class="field"><label for="cf-khr" data-i18n="demos.coffee.tenderKhr">ទទួលជារៀល (៛)</label><input class="input mono" id="cf-khr" type="number" inputmode="numeric" min="0" step="100" placeholder="0" /></div>
+            <button type="button" class="btn btn-ghost btn-sm sm:col-span-2" id="cf-exact" data-i18n="x.exact">ទទួលចំនួនត្រឹមត្រូវ</button>
+          </div>
+          <p class="text-sm text-ink2" id="cf-change"></p>
+          <p class="status-line" id="cf-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary mt-auto" id="cf-complete" data-i18n="demos.coffee.charge">បញ្ចប់ការលក់</button>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-5 lg:col-span-3" data-reveal>
+          <p class="kicker" data-i18n="receipt.size80">ទំហំ 80mm</p>
+          <div class="mt-3" id="cf-receipt"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="retail" class="wrap py-3" aria-labelledby="h-retail">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-4" data-reveal>
+          <p class="kicker" data-i18n="demos.tab.retail">ម៉ាត និងឱសថស្ថាន</p>
+          <h2 id="h-retail" class="tile-title" data-i18n="demos.retail.title">បញ្ជរម៉ាត និងឱសថស្ថាន</h2>
+          <p class="mt-1 text-sm text-ink2" data-i18n="demos.retail.hint">ស្កេន ឬចុចទំនិញ ស្តុកថយភ្លាម។ បញ្ចុះលើស 5% ឬលុបមុខទំនិញ ត្រូវមាន PIN អ្នកគ្រប់គ្រង។</p>
+          <div class="mt-4 grid grid-cols-2 gap-2" id="rt-items"></div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-7 lg:col-span-5 flex flex-col gap-3" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="demos.retail.cart">បញ្ជីទំនិញលក់</p>
+            <div id="rt-cart" class="mt-2 min-h-[4rem]"></div>
+          </div>
+
+            <div class="field">
+              <span class="label" data-i18n="demos.retail.discount">បញ្ចុះតម្លៃ</span>
+              <div class="seg" id="rt-discount" role="group" data-i18n-aria="demos.retail.discount" aria-label="បញ្ចុះតម្លៃ">
+                <button type="button" data-val="0" aria-pressed="false">0%</button>
+                <button type="button" data-val="5" aria-pressed="false">5%</button>
+                <button type="button" data-val="10" aria-pressed="false">10%</button>
+                <button type="button" data-val="15" aria-pressed="false">15%</button>
+              </div>
+            </div>
+          <div class="totals" id="rt-totals" aria-live="polite"></div>
+          <div id="rt-pin" class="rounded-pill border border-coral bg-coral-soft p-3" hidden>
+            <p class="font-semibold text-sm" data-i18n="demos.retail.pinTitle">ត្រូវការការអនុម័តពីអ្នកគ្រប់គ្រង</p>
+            <p class="text-sm text-ink2 mt-1" data-i18n="demos.retail.pinHint">បញ្ចុះលើស 5% ឬលុបមុខទំនិញ ត្រូវបញ្ចូល PIN អ្នកគ្រប់គ្រង (សាកល្បង៖ 4050)។</p>
+            <div class="mt-2 flex flex-wrap items-end gap-2">
+              <div class="field grow"><label for="rt-pin-input" data-i18n="demos.retail.pinLabel">PIN អ្នកគ្រប់គ្រង</label><input class="input mono" id="rt-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" /></div>
+              <button type="button" class="btn btn-navy btn-sm" id="rt-pin-ok" data-i18n="demos.retail.pinApprove">អនុម័ត</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="rt-pin-cancel" data-i18n="demos.retail.pinCancel">បោះបង់</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="switch" id="rt-wifi" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span data-i18n="demos.retail.wifi">ក្លែងធ្វើ Wi-Fi ដាច់</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" id="rt-sync" data-i18n="demos.retail.sync">ធ្វើសមកាលកម្មឥឡូវ</button>
+          </div>
+          <p class="text-sm" id="rt-queue"></p>
+          <p class="status-line" id="rt-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary mt-auto" id="rt-complete" data-i18n="demos.retail.complete">បញ្ចប់ការលក់</button>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-5 lg:col-span-3" data-reveal>
+          <p class="kicker" data-i18n="receipt.size80">ទំហំ 80mm</p>
+          <div class="mt-3" id="rt-receipt"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="loan" class="wrap py-3" aria-labelledby="h-loan">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-5 flex flex-col gap-4" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="demos.tab.loan">តុបញ្ចាំ និងឥណទាន</p>
+            <h2 id="h-loan" class="tile-title" data-i18n="demos.loan.title">តុបញ្ចាំ និងឥណទានខ្នាតតូច</h2>
+            <p class="mt-1 text-sm text-ink2" data-i18n="demos.loan.hint">កែតម្លៃដើម រយៈពេល និងវិធីគណនា ដើម្បីមើលតារាងបង់ប្រាក់ជាដុល្លារ និងរៀល។</p>
+          </div>
+          <div class="field">
+            <label for="ln-principal"><span data-i18n="demos.loan.principal">ប្រាក់ដើម</span>: <output class="mono" id="ln-principal-out" for="ln-principal"></output></label>
+            <input type="range" id="ln-principal" min="500" max="10000" step="100" value="2000" />
+          </div>
+          <div class="field">
+            <label for="ln-term"><span data-i18n="demos.loan.term">រយៈពេល (ខែ)</span>: <output class="mono" id="ln-term-out" for="ln-term"></output></label>
+            <input type="range" id="ln-term" min="3" max="24" step="1" value="12" />
+          </div>
+
+            <div class="field">
+              <span class="label" data-i18n="demos.loan.method">វិធីគណនាការប្រាក់</span>
+              <div class="seg" id="ln-method" role="group" data-i18n-aria="demos.loan.method" aria-label="វិធីគណនាការប្រាក់">
+                <button type="button" data-val="flat" aria-pressed="false" data-i18n="demos.loan.flat">ការប្រាក់ថេរ (Flat)</button>
+                <button type="button" data-val="reducing" aria-pressed="false" data-i18n="demos.loan.reducing">ការប្រាក់ថយតាមសមតុល្យ (Reducing)</button>
+              </div>
+            </div>
+          <div class="field"><label for="ln-rate" data-i18n="demos.loan.rate">អត្រាការប្រាក់ប្រចាំខែ</label><input class="input mono" id="ln-rate" type="number" min="0.5" max="10" step="0.1" value="2.5" /></div>
+          <div class="totals" id="ln-summary" aria-live="polite"></div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-7 lg:col-span-4" data-reveal>
+          <p class="kicker" data-i18n="demos.loan.schedule">តារាងបង់ប្រាក់</p>
+          <div class="scroll-x mt-3 max-h-[22rem] overflow-y-auto rounded-pill border border-line">
+            <table class="data" id="ln-table">
+              <thead><tr>
+                <th scope="col" data-i18n="demos.loan.col.month">ខែ</th>
+                <th scope="col" data-i18n="demos.loan.col.payment">ប្រាក់បង់</th>
+                <th scope="col" data-i18n="demos.loan.col.khr">ជារៀល</th>
+                <th scope="col" data-i18n="demos.loan.col.principal">ប្រាក់ដើម</th>
+                <th scope="col" data-i18n="demos.loan.col.interest">ការប្រាក់</th>
+                <th scope="col" data-i18n="demos.loan.col.balance">សមតុល្យ</th>
+              </tr></thead>
+              <tbody class="mono"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tile col-span-12 md:col-span-5 lg:col-span-3 flex flex-col gap-3" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="demos.loan.ticket">សំបុត្របញ្ចាំ</p>
+            <div id="ln-ticket" class="mt-2"></div>
+          </div>
+          <button type="button" class="btn btn-danger" id="ln-sim" data-i18n="demos.loan.simulate">ក្លែងធ្វើយឺតយ៉ាវ +1 ថ្ងៃ</button>
+          <p class="text-sm font-semibold" id="ln-counts" aria-live="polite"></p>
+          <div id="ln-alert" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts" class="wrap py-3 pb-8" aria-labelledby="h-charts">
+      <h2 id="h-charts" class="text-xl mb-3" data-i18n="x.sub.charts">តារាង</h2>
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-8" data-reveal>
+          <p class="kicker" data-i18n="x.chartA">តារាង A</p>
+          <h3 class="tile-title" data-i18n="charts.a.title">ចំណូលតាមម៉ោង៖ ម៉ោងប្រញាប់ 6 ល្ងាច</h3>
+          <p class="mt-1 text-sm text-ink2" data-i18n="charts.a.desc">ចំណូលបញ្ជរតាមម៉ោង ជាដុល្លារ និងរៀល ពី 12:00 ដល់ 19:00។</p>
+          <div class="mt-4 chart-ready" data-chart="a"></div>
+        </div>
+        <div class="tile col-span-12 lg:col-span-4 flex flex-col gap-3" data-reveal>
+          <p class="kicker" data-i18n="x.chartA">តារាង A</p>
+          <h3 class="tile-title" data-i18n="x.spark.title">ចំណូលតាមសាខា ជាបន្ទាត់</h3>
+          <div class="plot chart-ready" data-chart="spark" data-spark="branches" style="height:96px"></div>
+          <div class="chart-ready grid gap-2" data-chart="branch-bars"></div>
+          <p class="text-sm text-ink2" data-i18n="x.demoNote">សាខាទួលទំពូងកើនឡើងតាមការលក់ដែលអ្នកគិតនៅទីនេះ។ ៣ សាខាផ្សេងទៀតជាទិន្នន័យគំរូ។</p>
+        </div>
+        <div class="tile col-span-12 lg:col-span-6" data-reveal>
+          <p class="kicker" data-i18n="x.chartB">តារាង B</p>
+          <h3 class="tile-title" data-i18n="charts.b.title">មុន ទល់នឹង ក្រោយ៖ ការបាត់បង់ និងការលេចធ្លាយលុយ</h3>
+          <p class="mt-1 text-sm text-ink2" data-i18n="charts.b.desc">ប្រៀបធៀបការបាត់បង់ជាមធ្យមក្នុងមួយខែ រវាង Excel ដែលគ្មានកំណត់ត្រា និងច្បាប់ PIN 4050 ជាមួយការបិទវេនបិទភ្នែក។</p>
+          <div class="mt-4 chart-ready" data-chart="b"></div>
+        </div>
+        <div class="tile col-span-12 lg:col-span-6" data-reveal>
+          <p class="kicker" data-i18n="x.chartC">តារាង C</p>
+          <h3 class="tile-title" data-i18n="charts.c.title">សុខភាពឥណទាន និងស្តុក</h3>
+          <p class="mt-1 text-sm text-ink2" data-i18n="charts.c.desc">សំបុត្របញ្ចាំបង់ទាន់ពេល ទល់នឹងយឺតយ៉ាវ និងទំនិញដែលស្តុកទាប (≤ 5)។</p>
+          <div class="mt-4 chart-ready" data-chart="c"></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="khqr" id="khqr-dialog" aria-labelledby="khqr-title">
+      <div class="relative p-5">
+        <span class="khqr-pulse" id="khqr-pulse" aria-hidden="true"></span>
+        <h2 id="khqr-title" class="text-lg" data-i18n="khqr.title">ផ្ទៀងផ្ទាត់ការបង់ប្រាក់ Bakong KHQR</h2>
+        <p class="mt-1 text-sm text-ink2" data-i18n="khqr.scan">ស្កេន KHQR ដោយកម្មវិធីធនាគារ ដើម្បីបង់ប្រាក់</p>
+        <div class="mt-3 flex justify-center" id="khqr-qr"></div>
+        <p class="mt-3 text-sm font-semibold text-center" data-i18n="khqr.amountLocked">ចំនួនទឹកប្រាក់ត្រូវបានចាក់សោ</p>
+        <dl class="mt-2 grid gap-1 text-sm">
+          <div class="flex justify-between gap-3"><dt class="text-ink2" data-i18n="khqr.amountUsd">ជាដុល្លារ</dt><dd class="mono font-semibold" id="khqr-usd"></dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-ink2" data-i18n="khqr.amountKhr">ជារៀល</dt><dd class="mono font-semibold" id="khqr-khr"></dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-ink2" data-i18n="khqr.merchant">អ្នកលក់</dt><dd data-i18n="receipt.shop">ហាង បាយ័ន សាកល្បង</dd></div>
+          <div class="flex justify-between gap-3"><dt class="text-ink2" data-i18n="khqr.ref">លេខយោង</dt><dd class="mono" id="khqr-ref"></dd></div>
+        </dl>
+        <p class="mt-3 status-line status-info" id="khqr-status" role="status" aria-live="polite"></p>
+        <p class="text-xs text-ink2" data-i18n="khqr.demoNote">នេះជាគំរូសាកល្បង មិនមែនការបង់ប្រាក់ពិតទេ។</p>
+        <div class="mt-3 grid gap-2">
+          <button type="button" class="btn btn-navy" id="khqr-verify" data-i18n="khqr.verify">ក្លែងធ្វើការទទួលបានប្រាក់</button>
+          <button type="button" class="btn btn-primary" id="khqr-confirm" data-i18n="khqr.confirm" hidden>បញ្ជាក់ការលក់</button>
+          <button type="button" class="btn btn-ghost" id="khqr-cancel" data-i18n="khqr.cancel">បោះបង់ការបង់ប្រាក់</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="bg-navy text-white mt-10 pb-24" data-reveal-none>
+    <div class="wrap py-10 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display font-extrabold text-lg">BayonSolution</p>
+        <p class="mt-2 text-sm text-slate-200" data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
+        <p class="mt-3 text-sm text-slate-200" data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</p>
+        <p class="text-sm text-slate-200" data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</p>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.explore">រុករក</p>
+        <ul class="mt-2">
+          <li><a class="footer-link" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
+          <li><a class="footer-link" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
+          <li><a class="footer-link" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
+          <li><a class="footer-link" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
+          <li><a class="footer-link" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.contact">ទំនាក់ទំនង</p>
+        <ul class="mt-2 text-sm">
+          <li class="min-h-[44px] flex items-center"><span data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</span></li>
+          <li><a class="footer-link" href="tel:+85512888999"><span data-i18n="footer.phone">ទូរស័ព្ទ</span>&nbsp;<span class="mono">+855 12 888 999</span></a></li>
+          <li><a class="footer-link" href="https://t.me/BayonSolution" target="_blank" rel="noopener"><span data-i18n="footer.telegram">Telegram</span>&nbsp;<span class="mono">@BayonSolution</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-700">
+      <div class="wrap py-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
+        <p>© 2026 BayonSolution · <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span></p>
+        <a class="footer-link" href="#main" data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

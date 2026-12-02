@@ -32,6 +32,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Khmer script in the 2.1-2.5 showcase band: roomy leading so subscripts and vowels never clip */
+.font-khmer {
+  font-family: 'Noto Sans Khmer', 'Kantumruy Pro', 'Khmer OS', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
 /* Crisp studio filter pills & matcher pills */
 .filter-pill[aria-pressed='true'],
 .matcher-pill[aria-pressed='true'] {

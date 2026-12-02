@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="km" data-type="software">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayonSolution | ដាក់ឱ្យប្រើក្នុង 8 ថ្ងៃ និងសាកល្បងដាច់អ៊ីនធឺណិត</title>
+  <meta name="description" content="ដំណើរការ 4 ដំណាក់កាលតាមសាខា ការសាកល្បងដាច់ Wi-Fi និងឧបករណ៍ដែលមានលក់ក្នុងភ្នំពេញ។" />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta property="og:site_name" content="BayonSolution" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%230F172A'/%3E%3Crect x='5' y='5' width='11' height='11' rx='3' fill='%232563EB'/%3E%3Crect x='18' y='5' width='5' height='5' rx='2' fill='%23FFFFFF'/%3E%3Crect x='18' y='12' width='5' height='11' rx='2' fill='%23FFFFFF'/%3E%3Crect x='5' y='18' width='11' height='5' rx='2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../../shared/bayon-config.js"></script>
+  <script src="../../shared/bayon-2x-i18n.js"></script>
+  <script src="../../shared/bayon-2x-engine.js"></script>
+  <script src="../../shared/concept-switcher.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="rollout">
+  <a class="skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap hdr">
+      <a class="brand" href="index.html" aria-label="BayonSolution">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect width="28" height="28" rx="7" fill="#0F172A" />
+          <rect x="5" y="5" width="11" height="11" rx="3" fill="#2563EB" />
+          <rect x="18" y="5" width="5" height="5" rx="2" fill="#FFFFFF" />
+          <rect x="18" y="12" width="5" height="11" rx="2" fill="#FFFFFF" />
+          <rect x="5" y="18" width="11" height="5" rx="2" fill="#FFFFFF" />
+        </svg>
+        <span>BayonSolution</span>
+      </a>
+      <nav class="pnav" id="pnav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+        <a href="index.html" data-i18n="nav.home">ទំព័រដើម</a>
+        <a href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a>
+        <a href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a>
+        <a href="rollout.html" aria-current="page" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a>
+        <a href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a>
+      </nav>
+      <div class="hdr-actions">
+        <button type="button" class="lang-btn" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="l-km">ខ្មែរ</span><span aria-hidden="true">/</span><span class="l-en">EN</span></button>
+        <a class="btn btn-primary btn-sm hidden sm:inline-flex" href="contact.html" data-i18n="nav.cta">កក់ការពិភាក្សា</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="pnav" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="subnav-wrap">
+    <nav class="wrap subnav" id="subnav" data-i18n-aria="x.sub.aria" aria-label="ផ្នែកក្នុងទំព័រនេះ">
+      <a href="#stages" data-i18n="x.sub.stages">ដំណាក់កាល</a>
+      <a href="#drill" data-i18n="x.sub.drill">សាកល្បងដាច់អ៊ីនធឺណិត</a>
+      <a href="#hardware" data-i18n="x.sub.hardware">ឧបករណ៍</a>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <section class="wrap pt-5 pb-2" aria-labelledby="h-roll">
+      <div class="bento">
+        <div class="tile col-span-12" data-reveal>
+          <p class="kicker" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</p>
+          <h1 id="h-roll" class="mt-1 text-3xl sm:text-4xl" data-i18n="rollout.title">ពីថ្ងៃទី 1 ដល់ថ្ងៃដំណើរការ</h1>
+          <p class="mt-3 max-w-3xl text-ink2" data-i18n="rollout.subtitle">ដំណើរការ 4 ដំណាក់កាល ដោយមិនបិទហាងរបស់អ្នក។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stages" class="wrap py-3" aria-labelledby="h-stages">
+      <h2 id="h-stages" class="sr-only" data-i18n="x.sub.stages">ដំណាក់កាល</h2>
+      <div class="bento">
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-3 flex flex-col gap-2" data-reveal>
+          <span class="badge badge-cobalt self-start" data-i18n="rollout.stage.day1.label">ថ្ងៃទី 1</span>
+          <h3 class="text-lg" data-i18n="rollout.stage.day1.title">មកមើលហាង</h3>
+          <p class="text-sm text-ink2" data-i18n="rollout.stage.day1.body">យើងមកមើលបញ្ជរ ស្តុក និងសៀវភៅរបស់អ្នក ហើយកត់ច្បាប់ដែលអ្នកចង់ឱ្យប្រព័ន្ធអនុវត្ត។</p>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-3 flex flex-col gap-2" data-reveal>
+          <span class="badge badge-cobalt self-start" data-i18n="rollout.stage.day4.label">ថ្ងៃទី 4</span>
+          <h3 class="text-lg" data-i18n="rollout.stage.day4.title">តំឡើង និងនាំចូលទិន្នន័យ</h3>
+          <p class="text-sm text-ink2" data-i18n="rollout.stage.day4.body">តំឡើងឧបករណ៍ នាំចូលទំនិញ អតិថិជន និងសំបុត្របញ្ចាំចាស់ៗរបស់អ្នក។</p>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-3 flex flex-col gap-2" data-reveal>
+          <span class="badge badge-cobalt self-start" data-i18n="rollout.stage.day8.label">ថ្ងៃទី 8</span>
+          <h3 class="text-lg" data-i18n="rollout.stage.day8.title">បង្ហាត់បុគ្គលិក</h3>
+          <p class="text-sm text-ink2" data-i18n="rollout.stage.day8.body">បុគ្គលិកហាត់លក់ដោយទិន្នន័យពិត ហើយអ្នកគ្រប់គ្រងកំណត់ PIN និងសិទ្ធិ។</p>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-3 flex flex-col gap-2" data-reveal>
+          <span class="badge badge-cobalt self-start" data-i18n="rollout.stage.live.label">ថ្ងៃដំណើរការ</span>
+          <h3 class="text-lg" data-i18n="rollout.stage.live.title">ចាប់ផ្តើមលក់ជាផ្លូវការ</h3>
+          <p class="text-sm text-ink2" data-i18n="rollout.stage.live.body">វិស្វករនៅក្បែរអ្នកក្នុងថ្ងៃដំបូង ហើយតាមដានរហូតទាល់តែអ្វីៗរលូន។</p>
+        </div>
+        <div class="tile col-span-12" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div class="min-w-0">
+              <h3 class="tile-title !mt-0" data-i18n="x.wave.title">រលកសាខាម្តងមួយៗ</h3>
+              <p class="mt-1 text-sm text-ink2" data-i18n="x.wave.note">សាខានីមួយៗចាប់ផ្តើមក្រោយសាខាមុនមួយដំណាក់កាល ដោយប្រើទិន្នន័យ និងច្បាប់ដដែល។</p>
+            </div>
+            <p class="mono text-sm font-semibold" id="ro-wave-step" aria-live="polite"></p>
+          </div>
+          <div class="field mt-3">
+            <label for="ro-wave-range" data-i18n="x.wave.slider">ទាញដើម្បីមើលវឌ្ឍនភាពនៃការដាក់ឱ្យប្រើ</label>
+            <input type="range" id="ro-wave-range" min="0" max="6" step="1" value="0" />
+          </div>
+          <div class="mt-3 grid gap-2" id="ro-wave"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drill" class="wrap py-3" aria-labelledby="h-drill">
+      <div class="bento">
+        <div class="tile col-span-12 lg:col-span-7 flex flex-col gap-3" data-reveal>
+          <div>
+            <p class="kicker" data-i18n="x.drill.kicker">សាកល្បងដាច់អ៊ីនធឺណិត</p>
+            <h2 id="h-drill" class="tile-title" data-i18n="rollout.offline.title">ភស្តុតាងថាលក់បន្តបានពេលអ៊ីនធឺណិតដាច់</h2>
+            <p class="mt-1 text-sm text-ink2" data-i18n="rollout.offline.body">ពេល Wi-Fi ដាច់ ការលក់ត្រូវបានរក្សាទុកក្នុងជួរ ហើយផ្ញើដោយស្វ័យប្រវត្តិពេលអ៊ីនធឺណិតត្រឡប់មកវិញ។</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="switch" id="ro-wifi" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span data-i18n="rollout.offline.toggle">ក្លែងធ្វើ Wi-Fi ដាច់</span></button>
+            <button type="button" class="btn btn-navy btn-sm" id="ro-ring" data-i18n="x.drill.ring">លក់សាកល្បងមួយ</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="ro-sync" data-i18n="demos.retail.sync">ធ្វើសមកាលកម្មឥឡូវ</button>
+          </div>
+          <div class="flex flex-wrap gap-2" id="ro-steps"></div>
+          <p class="text-sm"><span class="font-semibold" data-i18n="rollout.offline.status">ស្ថានភាព</span>: <span class="status-line" id="ro-status" role="status" aria-live="polite"></span></p>
+          <p class="text-sm mono" id="ro-queue"></p>
+          <p class="text-sm font-semibold" id="ro-msg" aria-live="polite"></p>
+        </div>
+        <div class="tile col-span-12 lg:col-span-5 flex flex-col gap-3" data-reveal>
+          <p class="kicker" data-i18n="x.drill.cardTitle">ការលក់ក្នុងជួរ</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div><p class="kpi-label" data-i18n="x.drill.salesKept">រក្សាក្នុងជួរ</p><p class="kpi-num" data-count="int" data-kpi="queueCount">0</p></div>
+            <div><p class="kpi-label" data-i18n="x.drill.salesSynced">ផ្ញើចុងក្រោយ</p><p class="kpi-num" data-count="int" data-kpi="syncedCount">0</p></div>
+          </div>
+          <p class="text-sm text-ink2" data-i18n="x.drill.explain">ចុច ផ្តាច់ Wi-Fi លក់សាកល្បងមួយ ហើយភ្ជាប់វិញ។ ចំណូលនៅក្នុងតារាង A កើនឡើងតែពេលផ្ញើរួច។</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware" class="wrap py-3 pb-8" aria-labelledby="h-hw">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
+        <h2 id="h-hw" class="text-xl" data-i18n="rollout.hardware.title">ឧបករណ៍ដែលមានលក់ក្នុងភ្នំពេញ</h2>
+        <div class="min-w-[12rem]">
+          <p class="mono text-sm font-semibold" id="ro-hw-progress" aria-live="polite"></p>
+          <div class="brow-track mt-1" aria-hidden="true"><div class="brow-fill bg-safe" id="ro-hw-bar" style="transform:scaleX(0);width:100%"></div></div>
+        </div>
+      </div>
+      <div class="bento">
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-2" data-reveal>
+          <h3 class="text-base" data-i18n="rollout.hardware.printer">ម៉ាស៊ីនបោះពុម្ពកម្ដៅ 80mm (Xprinter / Epson)</h3>
+          <p class="text-sm text-ink2" data-i18n="x.hw.printerSpec">ក្រដាស 80mm តាម USB ឬ LAN</p>
+          <label class="check mt-auto"><input type="checkbox" data-hw="printer" /><span data-i18n="x.hw.ready">មានរួចរាល់</span></label>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-2" data-reveal>
+          <h3 class="text-base" data-i18n="rollout.hardware.scanner">ម៉ាស៊ីនស្កេនបាកូដ 2D តាម USB ឬ Bluetooth</h3>
+          <p class="text-sm text-ink2" data-i18n="x.hw.scannerSpec">អានបាកូដ EAN-13 និង QR បានលឿន</p>
+          <label class="check mt-auto"><input type="checkbox" data-hw="scanner" /><span data-i18n="x.hw.ready">មានរួចរាល់</span></label>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-2" data-reveal>
+          <h3 class="text-base" data-i18n="rollout.hardware.khqr">ឈរ Bakong KHQR សម្រាប់បញ្ជរ</h3>
+          <p class="text-sm text-ink2" data-i18n="x.hw.khqrSpec">ឈរដែលបង្ហាញកូដ KHQR របស់ហាងអ្នក</p>
+          <label class="check mt-auto"><input type="checkbox" data-hw="khqr" /><span data-i18n="x.hw.ready">មានរួចរាល់</span></label>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-2" data-reveal>
+          <h3 class="text-base" data-i18n="rollout.hardware.touch">អេក្រង់ប៉ះ POS</h3>
+          <p class="text-sm text-ink2" data-i18n="x.hw.touchSpec">អេក្រង់ 15 អ៊ីញ ឬថេប្លេត</p>
+          <label class="check mt-auto"><input type="checkbox" data-hw="touch" /><span data-i18n="x.hw.ready">មានរួចរាល់</span></label>
+        </div>
+
+        <div class="tile col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-2" data-reveal>
+          <h3 class="text-base" data-i18n="rollout.hardware.drawer">ថតដាក់លុយ</h3>
+          <p class="text-sm text-ink2" data-i18n="x.hw.drawerSpec">បើកតាមម៉ាស៊ីនបោះពុម្ពតាមខ្សែ RJ11</p>
+          <label class="check mt-auto"><input type="checkbox" data-hw="drawer" /><span data-i18n="x.hw.ready">មានរួចរាល់</span></label>
+        </div>
+        <div class="tile tile-soft col-span-12 sm:col-span-6 lg:col-span-4 flex items-center" data-reveal>
+          <p class="text-sm" data-i18n="rollout.hardware.note">យើងណែនាំឧបករណ៍តាមថវិការបស់អ្នក ហើយមិនបង្ខំឱ្យទិញពីយើងទេ។</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white mt-10 pb-24" data-reveal-none>
+    <div class="wrap py-10 grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display font-extrabold text-lg">BayonSolution</p>
+        <p class="mt-2 text-sm text-slate-200" data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
+        <p class="mt-3 text-sm text-slate-200" data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</p>
+        <p class="text-sm text-slate-200" data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</p>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.explore">រុករក</p>
+        <ul class="mt-2">
+          <li><a class="footer-link" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
+          <li><a class="footer-link" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
+          <li><a class="footer-link" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
+          <li><a class="footer-link" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
+          <li><a class="footer-link" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker !text-sky-300" data-i18n="footer.contact">ទំនាក់ទំនង</p>
+        <ul class="mt-2 text-sm">
+          <li class="min-h-[44px] flex items-center"><span data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</span></li>
+          <li><a class="footer-link" href="tel:+85512888999"><span data-i18n="footer.phone">ទូរស័ព្ទ</span>&nbsp;<span class="mono">+855 12 888 999</span></a></li>
+          <li><a class="footer-link" href="https://t.me/BayonSolution" target="_blank" rel="noopener"><span data-i18n="footer.telegram">Telegram</span>&nbsp;<span class="mono">@BayonSolution</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-700">
+      <div class="wrap py-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
+        <p>© 2026 BayonSolution · <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span></p>
+        <a class="footer-link" href="#main" data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

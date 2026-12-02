@@ -1,0 +1,38 @@
+@import '../tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--ds-layout-header-height);
+  }
+}
+
+@layer components {
+  .vf-pill-cta {
+    min-height: var(--ds-layout-cta-height);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-pill-cta:active:not(:disabled) {
+    transform: translateY(var(--ds-state-press-y));
+  }
+
+  .vf-pill-tap {
+    min-height: var(--ds-layout-tap-min);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+}

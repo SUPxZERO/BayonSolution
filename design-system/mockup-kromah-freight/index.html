@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kromah Freight | Cold-Chain Logistics &amp; Cross-Border Shipment Command</title>
+  <meta name="description" content="Hold 2–8°C pharma and -20°C frozen cargo across Phnom Penh, Bavet, Sihanoukville, and Bangkok corridors with PIN-locked customs seals and black-box GPS buffering." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23141312'/%3E%3Cpath d='M7 14h14M14 7v14' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='9' r='3' fill='%23006AFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Outfit:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-surface-base text-ink-primary font-sans antialiased">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-toast focus:rounded-pill focus:bg-accent-primary focus:px-5 focus:py-2.5 focus:text-body-sm focus:font-medium focus:text-ink-inverse"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Top Utility Header: Sticky Glass + Live Corridor Beacon -->
+  <header class="sticky top-0 z-sticky bg-surface-glass backdrop-blur-sm border-b border-subtle">
+    <div class="max-w-container mx-auto px-3 sm:px-6 lg:px-8 h-header-height flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#hero" class="inline-flex items-center gap-2 min-h-tap-min text-ink-primary font-display font-bold text-body-md sm:text-heading-3 tracking-tight shrink-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
+            <path d="M8 14h12M14 8v12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <circle cx="19.5" cy="8.5" r="3" fill="#006AFF" />
+          </svg>
+          <span>Kromah Freight</span>
+        </a>
+        <span
+          id="header-corridor-beacon"
+          class="inline-flex items-center gap-1.5 rounded-pill bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-micro text-ink-secondary whitespace-nowrap shrink-0"
+        >
+          <span id="header-beacon-dot" class="w-2 h-2 rounded-pill bg-status-success-fill shrink-0" aria-hidden="true"></span>
+          <span class="xl:hidden">PP ↔ BVT</span>
+          <span class="hidden xl:inline">PP ↔ BVT · Live</span>
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Primary navigation">
+        <a href="#compliance" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Rules</a>
+        <a href="#dispatch" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Dispatch</a>
+        <a href="#rollout" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Rollout</a>
+        <a href="#diagnostics" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Incidents</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <a
+          href="#dispatch"
+          class="kf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-body-sm font-medium text-ink-primary whitespace-nowrap"
+        >
+          Live Dispatch
+        </a>
+        <a
+          href="#intake"
+          class="kf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2 text-body-sm font-medium text-ink-inverse whitespace-nowrap"
+        >
+          Request Corridor
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center min-h-tap-min min-w-tap-min shrink-0 rounded-md border border-subtle bg-surface-subtle text-ink-primary hover:bg-surface-muted transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer Backdrop & Panel -->
+    <div id="mobile-menu-scrim" class="hidden lg:hidden fixed inset-0 top-header-height z-dropdown bg-surface-scrim" aria-hidden="true"></div>
+    <div id="mobile-menu" class="hidden lg:hidden relative z-drawer border-t border-subtle bg-surface-base px-4 py-4">
+      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#compliance" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Compliance Rules</a>
+        <a href="#dispatch" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Dispatch Console</a>
+        <a href="#rollout" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Corridor Rollout</a>
+        <a href="#diagnostics" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Incident Trace</a>
+        <a href="#intake" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Book Lane</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-subtle flex flex-col gap-2.5">
+        <a
+          href="#dispatch"
+          class="mobile-nav-link kf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+        >
+          Live Dispatch
+        </a>
+        <a
+          href="#intake"
+          class="mobile-nav-link kf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2.5 text-body-sm font-medium text-ink-inverse"
+        >
+          Request Corridor
+        </a>
+        <a
+          href="tel:+85523890410"
+          class="kf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base px-5 py-2.5 ds-mono-sm text-ink-primary"
+        >
+          Dispatch Desk +855 23 890 410
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO: Warm Stone Band + Vertical Cargo Tabs + Matte-Black Telemetry Deck + Perforated Waybill Slip -->
+    <section id="hero" class="bg-surface-subtle border-b border-subtle ds-enter">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-hero-py-sm sm:py-14 lg:py-hero-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 min-w-0 flex flex-col gap-5">
+            <h1 class="ds-display-hero text-ink-primary">
+              Hold 2–8°C from Phnom Penh to Bangkok. Lock every seal behind supervisor PIN.
+            </h1>
+
+            <div class="flex flex-col gap-2.5">
+              <p class="text-body-sm font-medium text-ink-secondary">Select your cold-chain cargo vertical:</p>
+              <div
+                role="tablist"
+                aria-label="Cold-chain cargo vertical"
+                class="inline-flex flex-wrap gap-2 p-1.5 rounded-lg bg-surface-base border border-subtle w-full sm:w-auto"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-pharma"
+                  data-cargo-tab="pharma"
+                  aria-selected="true"
+                  class="min-h-tap-min px-4 py-2 rounded-pill text-body-sm font-medium bg-ink-primary text-ink-inverse transition-colors"
+                >
+                  Pharma 2–8°C
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-produce"
+                  data-cargo-tab="produce"
+                  aria-selected="false"
+                  class="min-h-tap-min px-4 py-2 rounded-pill text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+                >
+                  Fresh Produce
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-air"
+                  data-cargo-tab="air"
+                  aria-selected="false"
+                  class="min-h-tap-min px-4 py-2 rounded-pill text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+                >
+                  Air Express
+                </button>
+              </div>
+            </div>
+
+            <div id="hero-promise-panel" class="rounded-lg bg-surface-base border border-subtle p-5 max-w-prose" role="tabpanel" aria-labelledby="tab-pharma">
+              <p id="hero-mode-headline" class="ds-heading-3 text-ink-primary mb-2">
+                Eliminate blind border handoffs and unlogged thermal drift across ASEAN crossings.
+              </p>
+              <p id="hero-mode-copy" class="text-body-md text-ink-secondary leading-relaxed">
+                Stream dual-probe 2.0–8.0°C vaccine and biologic telemetry from Phnom Penh Dry Port through Bavet-Moc Bai, enforce PIN-locked customs seal overrides, and buffer GPS coordinates locally across cellular deadzones.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+              <a
+                href="#dispatch"
+                class="kf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-7 py-3 text-body-md font-medium text-ink-inverse"
+              >
+                Open Dispatch Simulator
+              </a>
+              <a
+                href="#intake"
+                class="kf-pill-cta inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-7 py-3 text-body-md font-medium text-ink-primary"
+              >
+                Book Cold-Chain Lane
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm text-ink-secondary pt-1">
+              <span class="inline-flex items-center gap-2 ds-mono-sm text-ink-secondary">
+                <span class="w-2 h-2 rounded-pill bg-status-success-fill" aria-hidden="true"></span>
+                <span>2.0°C–8.0°C &amp; -20.0°C Reefers</span>
+              </span>
+              <span>Bavet · Sihanoukville · Bangkok</span>
+              <a href="tel:+85523890410" class="ds-mono-sm underline underline-offset-4 hover:text-accent-ink">
+                +855 23 890 410
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Matte-Black Telemetry Deck -->
+          <div class="lg:col-span-6 min-w-0">
+            <div data-surface="inverse" class="rounded-lg bg-surface-inverse p-4 sm:p-5 border border-dark-frame text-ink-inverse">
+              <!-- Top Bezel -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-inverse">
+                <div class="min-w-0">
+                  <p id="hero-deck-corridor" class="ds-heading-4 text-ink-inverse">
+                    Phnom Penh Dry Port → Bavet-Moc Bai
+                  </p>
+                  <p id="hero-deck-sub" class="ds-mono-sm text-ink-inverse-muted">
+                    Reefer Unit KF-408 · Dual-Probe Biologics
+                  </p>
+                </div>
+
+                <!-- Animated GPS Beacon -->
+                <button
+                  id="hero-gps-pulse-btn"
+                  type="button"
+                  class="min-h-tap-min inline-flex items-center gap-2 rounded-pill bg-surface-inverse-raised hover:bg-surface-inverse-hover border border-inverse-strong px-3.5 py-1.5 ds-mono-sm text-ink-inverse transition-colors"
+                >
+                  <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                    <span class="ds-status-pulse absolute inline-flex h-full w-full rounded-pill bg-status-success-on-dark"></span>
+                    <span class="relative inline-flex rounded-pill h-2.5 w-2.5 bg-status-success-on-dark border border-ink-inverse"></span>
+                  </span>
+                  <span id="hero-gps-label">GPS Telemetry Live</span>
+                </button>
+              </div>
+
+              <!-- 1-Tap Shipment Switcher -->
+              <div class="mb-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="ds-mono-micro uppercase text-ink-inverse-muted">
+                    1-Tap Active Corridor Units
+                  </span>
+                  <span id="hero-deck-badge" class="ds-mono-micro text-ink-inverse bg-accent-primary px-2.5 py-0.5 rounded-pill">
+                    2–8°C GUARD
+                  </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-hero-unit="kf408"
+                    aria-pressed="true"
+                    class="min-h-cta-height rounded-md border border-accent-primary bg-accent-on-dark-tint px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-label-xs text-ink-inverse">KF-408 · Bavet</span>
+                    <span class="block ds-mono-micro text-ink-inverse-secondary">+3.4°C · Pharma 2–8°C</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-unit="kf512"
+                    aria-pressed="false"
+                    class="min-h-cta-height rounded-md border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-label-xs text-ink-inverse">KF-512 · Sihanoukville</span>
+                    <span class="block ds-mono-micro text-ink-inverse-secondary">+4.1°C · Fresh Durian</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-hero-unit="kf709"
+                    aria-pressed="false"
+                    class="min-h-cta-height rounded-md border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover px-3 py-2 text-left transition-colors"
+                  >
+                    <span class="block font-display font-semibold text-label-xs text-ink-inverse">KF-709 · Bangkok</span>
+                    <span class="block ds-mono-micro text-ink-inverse-secondary">-19.6°C · Air Frozen</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Recessed Well + Perforated Waybill Slip -->
+              <div class="rounded-inner bg-surface-inverse-recessed border border-inverse p-3">
+                <div class="h-2.5 rounded-pill bg-surface-inverse-recessed border border-inverse mb-2 flex items-center justify-center">
+                  <span class="w-24 h-0.5 rounded-pill bg-surface-inverse-active"></span>
+                </div>
+
+                <div
+                  id="hero-waybill-slip"
+                  class="bg-surface-base text-ink-primary rounded-t-md px-4 pt-3.5 pb-6 ds-mono-sm ds-tabular ds-edge-perforated-inverse"
+                  aria-live="polite"
+                >
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-subtle">
+                    <span id="hero-slip-title" class="font-medium text-ink-primary">WAYBILL · #WB-8841</span>
+                    <span id="hero-slip-status-pill" class="rounded-pill bg-status-success-fill text-ink-inverse px-2.5 py-0.5 ds-mono-micro">
+                      TEMP NOMINAL
+                    </span>
+                  </div>
+
+                  <div class="py-2 border-b border-dashed border-subtle space-y-1">
+                    <div class="flex items-baseline justify-between gap-2 text-ink-primary">
+                      <span>Chamber Temp</span>
+                      <span id="hero-slip-temp">+3.4°C (Target 2–8°C)</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-ink-primary">
+                      <span>Gross Weight</span>
+                      <span id="hero-slip-weight">4,280 kg · 14 Pallets</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-ink-primary">
+                      <span>Customs Seal</span>
+                      <span id="hero-slip-seal">SL-BVT-8841 · Intact</span>
+                    </div>
+                  </div>
+
+                  <div class="py-2 space-y-1">
+                    <div class="flex items-baseline justify-between gap-2 font-medium text-ink-primary">
+                      <span>Corridor Route</span>
+                      <span id="hero-slip-route">Phnom Penh → Bavet</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 text-ink-secondary">
+                      <span>Telemetry Sync</span>
+                      <span id="hero-slip-sync">30s Live · 0 Buffered</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 font-medium text-status-success-ink">
+                      <span>Clearance Authority</span>
+                      <span id="hero-slip-clearance">Supervisor PIN Guarded</span>
+                    </div>
+                  </div>
+
+                  <div class="pt-2 border-t border-dashed border-subtle flex items-center justify-between gap-2 ds-mono-sm text-ink-muted-on-subtle">
+                    <span id="hero-slip-footer-left">CUSTOMS PRE-CLEARED · ASN #408</span>
+                    <span>99.8% SLA</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deck Footer -->
+              <div class="pt-3.5 mt-3.5 border-t border-inverse flex flex-wrap items-center justify-between gap-2 text-label-xs text-ink-inverse-secondary">
+                <span id="hero-deck-audit" class="ds-mono-sm">
+                  Tamper-evident seal log · Black-box GPS buffer armed
+                </span>
+                <a href="#dispatch" class="font-medium text-ink-inverse underline underline-offset-4 hover:text-accent-on-dark shrink-0">
+                  Open Dispatch Console →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPLIANCE & SLA RULES: 3 Before/After Cards with Interactive Tests -->
+    <section id="compliance" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="max-w-prose mb-10">
+          <h2 class="ds-heading-1 text-ink-primary mb-3">
+            Border blind spots replaced with enforced cold-chain rules
+          </h2>
+          <p class="text-body-md text-ink-secondary leading-relaxed">
+            Paper manifests and driver phone calls fail when border queues stall or reefer doors open unlogged. Test each automated compliance rule below.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <!-- Rule 1: Excursion Alert (status.danger.soft) -->
+          <article class="rounded-lg bg-surface-subtle border border-subtle overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-subtle">
+              <div class="lg:col-span-4 p-6 bg-surface-muted-soft flex flex-col justify-between gap-4">
+                <div>
+                  <span class="inline-block ds-mono-sm text-accent-ink bg-accent-soft border border-accent-border px-3 py-1 rounded-pill mb-3">
+                    01 · THERMAL EXCURSION
+                  </span>
+                  <h3 class="ds-heading-2 text-ink-primary">
+                    2–8°C Excursion Lockout
+                  </h3>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <p class="ds-mono-sm text-ink-secondary">
+                    Dual-probe sampling · Instant customs hold
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="excursion"
+                    aria-expanded="false"
+                    class="min-h-tap-min self-start rounded-pill bg-ink-primary hover:bg-surface-inverse text-ink-inverse px-4 py-2 ds-mono-sm transition-colors"
+                  >
+                    Simulate +9.4°C Spike
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base">
+                <p class="ds-mono-sm text-status-danger-ink mb-2">BEFORE: DELAYED PAPER LOGS</p>
+                <p class="text-body-md text-ink-secondary leading-relaxed">
+                  Drivers discover spoiled vaccine or seafood pallets only after unloading at Bangkok or Phnom Penh, with no timestamped proof of where the compressor drifted.
+                </p>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base flex flex-col justify-between gap-4">
+                <div>
+                  <p class="ds-mono-sm text-status-success-ink mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-body-md text-ink-primary leading-relaxed">
+                    Any chamber breach above +8.0°C triggers an automatic customs-release hold, stamps GPS coordinates to the waybill, and freezes dispatch until supervisor review.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-excursion"
+                  class="hidden rounded-md border border-status-danger-border bg-status-danger-soft px-3.5 py-2.5 ds-mono-sm text-status-danger-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rule 2: Supervisor Seal Override (accent.soft) -->
+          <article class="rounded-lg bg-surface-subtle border border-subtle overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-subtle">
+              <div class="lg:col-span-4 p-6 bg-surface-muted-soft flex flex-col justify-between gap-4">
+                <div>
+                  <span class="inline-block ds-mono-sm text-accent-ink bg-accent-soft border border-accent-border px-3 py-1 rounded-pill mb-3">
+                    02 · CUSTOMS SEAL GUARD
+                  </span>
+                  <h3 class="ds-heading-2 text-ink-primary">
+                    Supervisor PIN Seal Clearance
+                  </h3>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <p class="ds-mono-sm text-ink-secondary">
+                    PIN 2048 audit trail · Zero unlogged breaks
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="clearance"
+                    aria-expanded="false"
+                    class="min-h-tap-min self-start rounded-pill bg-ink-primary hover:bg-surface-inverse text-ink-inverse px-4 py-2 ds-mono-sm transition-colors"
+                  >
+                    Test Seal Override
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base">
+                <p class="ds-mono-sm text-status-danger-ink mb-2">BEFORE: VERBAL BORDER OVERRIDES</p>
+                <p class="text-body-md text-ink-secondary leading-relaxed">
+                  Unlogged door openings at Bavet-Moc Bai or Sihanoukville Port break chain-of-custody records and trigger costly customs re-inspections.
+                </p>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base flex flex-col justify-between gap-4">
+                <div>
+                  <p class="ds-mono-sm text-status-success-ink mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-body-md text-ink-primary leading-relaxed">
+                    Customs seal inspection or post-excursion release requires Supervisor Clearance PIN 2048, appending an immutable officer ID and seal number to the manifest.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-clearance"
+                  class="hidden rounded-md border border-accent-border bg-accent-soft px-3.5 py-2.5 ds-mono-sm text-accent-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rule 3: Border Deadzone Black-Box Buffer (status.warning.soft) -->
+          <article class="rounded-lg bg-surface-subtle border border-subtle overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-subtle">
+              <div class="lg:col-span-4 p-6 bg-surface-muted-soft flex flex-col justify-between gap-4">
+                <div>
+                  <span class="inline-block ds-mono-sm text-accent-ink bg-accent-soft border border-accent-border px-3 py-1 rounded-pill mb-3">
+                    03 · BLACK-BOX GPS BUFFER
+                  </span>
+                  <h3 class="ds-heading-2 text-ink-primary">
+                    Cross-Border Deadzone Continuity
+                  </h3>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <p class="ds-mono-sm text-ink-secondary">
+                    72h local telemetry ring · Auto-flush on uplink
+                  </p>
+                  <button
+                    type="button"
+                    data-rule-btn="deadzone"
+                    aria-expanded="false"
+                    class="min-h-tap-min self-start rounded-pill bg-ink-primary hover:bg-surface-inverse text-ink-inverse px-4 py-2 ds-mono-sm transition-colors"
+                  >
+                    Simulate Border Deadzone
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base">
+                <p class="ds-mono-sm text-status-danger-ink mb-2">BEFORE: DROPPED TELEMETRY GAPS</p>
+                <p class="text-body-md text-ink-secondary leading-relaxed">
+                  SIM roaming handoffs between Cambodia and Thailand leave multi-hour telemetry blind spots that fail GDP pharma and export phytosanitary audits.
+                </p>
+              </div>
+              <div class="lg:col-span-4 p-6 bg-surface-base flex flex-col justify-between gap-4">
+                <div>
+                  <p class="ds-mono-sm text-status-success-ink mb-2">AFTER: ENFORCED SYSTEM RULE</p>
+                  <p class="text-body-md text-ink-primary leading-relaxed">
+                    On-board black-box storage buffers temperature, door-reed, and GPS packets every 30 seconds during signal blackouts and flushes the signed sequence once carrier uplink returns.
+                  </p>
+                </div>
+                <div
+                  id="rule-output-deadzone"
+                  class="hidden rounded-md border border-status-warning-border bg-status-warning-soft px-3.5 py-2.5 ds-mono-sm text-status-warning-ink"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DISPATCH & EXCURSION SIMULATOR: Surface Subtle + Inverse Bezel -->
+    <section id="dispatch" class="bg-surface-subtle border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-prose">
+            <h2 class="ds-heading-1 text-ink-primary mb-3">
+              Cold-chain dispatch, excursion guard, and black-box simulator
+            </h2>
+            <p class="text-body-md text-ink-secondary leading-relaxed">
+              Select a live corridor shipment, trigger a +9.4°C excursion, authorize clearance with Supervisor PIN 2048, toggle GPS blackout buffering, or test zero-result filtering.
+            </p>
+          </div>
+          <button
+            id="sim-reset-btn"
+            type="button"
+            class="kf-pill-tap self-start lg:self-auto inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+          >
+            Reset Fleet Telemetry
+          </button>
+        </div>
+
+        <!-- Hardware Bezel -->
+        <div data-surface="inverse" class="rounded-lg bg-surface-inverse p-3 sm:p-5 border border-dark-frame">
+          <!-- Top Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-inverse">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="ds-mono-sm text-ink-inverse tracking-wide">
+                KROMAH DISPATCH · PP-CORE-01
+              </span>
+              <span class="inline-flex items-center rounded-pill bg-surface-inverse-raised px-3 py-1 ds-mono-sm text-ink-inverse">
+                CORRIDORS: 4 ACTIVE
+              </span>
+              <span
+                id="sim-gps-pill"
+                class="inline-flex items-center gap-2 rounded-pill bg-status-success-fill px-3 py-1 ds-mono-sm text-ink-inverse"
+              >
+                <span class="w-2 h-2 rounded-pill bg-ink-inverse" aria-hidden="true"></span>
+                <span id="sim-gps-text">GPS UPLINK LIVE · 30S SYNC</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="gps-blackout-toggle"
+                type="button"
+                role="switch"
+                aria-checked="false"
+                class="kf-pill-tap inline-flex items-center gap-2.5 border border-inverse-strong bg-surface-inverse-raised hover:bg-surface-inverse-hover px-4 py-2 text-body-sm font-medium text-ink-inverse"
+              >
+                <span id="gps-toggle-dot" class="w-3 h-3 rounded-pill bg-surface-inverse-active border border-inverse-strong" aria-hidden="true"></span>
+                <span id="gps-toggle-label">Simulate GPS Blackout</span>
+              </button>
+              <button
+                id="sim-flush-btn"
+                type="button"
+                class="hidden kf-pill-tap items-center justify-center bg-accent-primary hover:bg-accent-hover px-4 py-2 ds-mono-sm text-ink-inverse"
+              >
+                Flush Buffer (<span id="sim-flush-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Sensor Bus Readiness Bar -->
+          <div class="flex flex-wrap items-center gap-2 py-3 mb-4 border-b border-inverse ds-mono-sm">
+            <span class="text-ink-inverse-muted mr-1 uppercase ds-mono-micro">Telemetry Bus:</span>
+            <span class="inline-flex items-center gap-2 rounded-pill bg-surface-inverse-raised border border-inverse px-3 py-1 text-ink-inverse">
+              <span class="w-2 h-2 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+              Probe A/B: Calibrated
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-pill bg-surface-inverse-raised border border-inverse px-3 py-1 text-ink-inverse">
+              <span class="w-2 h-2 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+              Seal Reed: Armed
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-pill bg-surface-inverse-raised border border-inverse px-3 py-1 text-ink-inverse">
+              <span class="w-2 h-2 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+              Waybill Thermal: Ready
+            </span>
+          </div>
+
+          <!-- Status Banner -->
+          <div id="sim-status-banner" class="hidden mb-4 rounded-md px-4 py-3 text-body-sm font-medium flex flex-wrap items-center justify-between gap-2" role="status" aria-live="polite">
+            <span id="sim-status-banner-text"></span>
+            <span id="sim-status-banner-meta" class="ds-mono-sm"></span>
+          </div>
+
+          <!-- Main 2-Pane Dispatch Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Left Pane: Shipment Data Table & Black-Box Buffer Log -->
+            <div class="lg:col-span-7 min-w-0 flex flex-col gap-4">
+              <div class="rounded-inner bg-surface-base border border-subtle p-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                  <h3 class="ds-heading-3 text-ink-primary">
+                    Active Corridor Manifest
+                  </h3>
+                  <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter shipments by status">
+                    <button type="button" data-filter="all" class="min-h-tap-min px-3 py-1.5 rounded-pill ds-mono-micro bg-ink-primary text-ink-inverse transition-colors">All (4)</button>
+                    <button type="button" data-filter="transit" class="min-h-tap-min px-3 py-1.5 rounded-pill ds-mono-micro bg-surface-subtle hover:bg-surface-muted border border-subtle text-ink-primary transition-colors">In Transit</button>
+                    <button type="button" data-filter="alert" class="min-h-tap-min px-3 py-1.5 rounded-pill ds-mono-micro bg-surface-subtle hover:bg-surface-muted border border-subtle text-ink-primary transition-colors">Alert</button>
+                    <button type="button" data-filter="quarantine" class="min-h-tap-min px-3 py-1.5 rounded-pill ds-mono-micro bg-surface-subtle hover:bg-surface-muted border border-subtle text-ink-primary transition-colors">Quarantine (0)</button>
+                  </div>
+                </div>
+
+                <!-- Search filter input -->
+                <div class="mb-3 flex items-center gap-2">
+                  <label for="sim-search-input" class="sr-only">Filter shipments by ID, corridor, or seal</label>
+                  <input
+                    id="sim-search-input"
+                    type="search"
+                    placeholder="Filter unit, corridor, or seal (e.g. Bavet, SL-BVT)..."
+                    class="kf-input w-full px-3 py-2 text-body-sm"
+                  />
+                </div>
+
+                <!-- Responsive Shipment Table -->
+                <div id="sim-table-wrap" class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse border-y border-subtle">
+                    <thead>
+                      <tr class="bg-surface-subtle border-b border-subtle ds-mono-micro uppercase text-ink-secondary">
+                        <th scope="col" class="py-2.5 px-3">Unit</th>
+                        <th scope="col" class="py-2.5 px-3">Corridor</th>
+                        <th scope="col" class="py-2.5 px-3 hidden sm:table-cell">Seal ID</th>
+                        <th scope="col" class="py-2.5 px-3 text-right">Temp</th>
+                        <th scope="col" class="py-2.5 px-3 text-right">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sim-shipment-tbody" class="divide-y divide-subtle text-body-sm">
+                      <!-- Populated by app.js -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Empty / Filter-Zero State -->
+                <div id="sim-empty-state" class="hidden rounded-md border border-dashed border-strong bg-surface-subtle p-6 text-center">
+                  <svg class="w-8 h-8 mx-auto mb-2.5 text-ink-muted-on-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path stroke-linecap="round" d="M20 20l-3.5-3.5M8 11h6" />
+                  </svg>
+                  <p class="ds-heading-4 text-ink-primary mb-1">No shipments match this corridor filter</p>
+                  <p class="text-body-sm text-ink-muted-on-subtle mb-4">
+                    Zero units are currently held in quarantine or matching your query. Reset filters to inspect active Phnom Penh, Bavet, Sihanoukville, and Bangkok loads.
+                  </p>
+                  <button
+                    id="sim-empty-reset-btn"
+                    type="button"
+                    class="kf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-4 py-2 text-body-sm font-medium text-ink-primary"
+                  >
+                    Reset Corridor Filters
+                  </button>
+                </div>
+              </div>
+
+              <!-- Black-Box GPS Buffer & Event Log -->
+              <div class="rounded-inner bg-surface-subtle border border-subtle p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="ds-heading-4 text-ink-primary">
+                    Black-Box GPS Buffer &amp; Audit Log
+                  </h3>
+                  <span id="sim-buffer-badge" class="ds-mono-micro px-2.5 py-1 rounded-pill bg-surface-base border border-subtle text-ink-secondary">
+                    0 buffered packets
+                  </span>
+                </div>
+                <div id="sim-buffer-log" class="flex flex-col gap-2 ds-mono-sm">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pane: Excursion Controls, Supervisor PIN (2048), Disabled Release CTA, & Perforated Waybill Slip -->
+            <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
+              <div class="rounded-inner bg-surface-base border border-subtle p-4 flex flex-col gap-4">
+                <!-- Selected Unit Header -->
+                <div class="flex items-start justify-between gap-3 pb-3 border-b border-subtle">
+                  <div class="min-w-0">
+                    <h3 id="sim-selected-title" class="ds-heading-3 text-ink-primary">
+                      Unit KF-408 · Bavet Corridor
+                    </h3>
+                    <p id="sim-selected-meta" class="ds-mono-sm text-ink-muted-on-subtle mt-0.5">
+                      Pharma 2–8°C · 4,280 kg · Seal SL-BVT-8841
+                    </p>
+                  </div>
+                  <span id="sim-selected-badge" class="shrink-0 rounded-pill bg-status-success-soft border border-status-success-border text-status-success-ink px-2.5 py-1 ds-mono-micro">
+                    NOMINAL
+                  </span>
+                </div>
+
+                <!-- Live Temp Readout & Trigger Excursion -->
+                <div class="rounded-md bg-surface-subtle border border-subtle p-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="block ds-mono-micro uppercase text-ink-muted-on-subtle">Live Chamber Probe</span>
+                    <span id="sim-selected-temp" class="ds-mono-kpi text-ink-primary">+3.4°C</span>
+                  </div>
+                  <button
+                    id="sim-excursion-btn"
+                    type="button"
+                    class="kf-pill-tap inline-flex items-center justify-center bg-status-danger-fill hover:bg-status-danger-hover px-4 py-2 ds-mono-sm text-ink-inverse"
+                  >
+                    Trigger +9.4°C Excursion
+                  </button>
+                </div>
+
+                <!-- Supervisor Clearance PIN (2048) Guard -->
+                <div class="pt-1 border-t border-subtle">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-label-xs font-medium text-ink-secondary">Supervisor Seal &amp; Excursion Clearance</span>
+                    <span id="sim-clearance-audit" class="ds-mono-micro text-ink-muted-on-subtle">Nominal state</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      id="sim-open-pin-btn"
+                      type="button"
+                      class="min-h-tap-min rounded-md border border-subtle bg-surface-subtle hover:bg-surface-muted px-3 py-2 ds-mono-sm text-ink-primary transition-colors"
+                    >
+                      Enter PIN 2048 Guard
+                    </button>
+                    <button
+                      id="sim-log-packet-btn"
+                      type="button"
+                      class="min-h-tap-min rounded-md border border-subtle bg-surface-subtle hover:bg-surface-muted px-3 py-2 ds-mono-sm text-ink-primary transition-colors"
+                    >
+                      Ping GPS Packet
+                    </button>
+                  </div>
+
+                  <!-- Inline PIN 2048 Panel -->
+                  <div
+                    id="sim-pin-guard"
+                    class="hidden mt-3 rounded-md border border-status-danger-border bg-status-danger-soft p-3 flex flex-col gap-2.5"
+                    role="region"
+                    aria-label="Supervisor clearance PIN authorization"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span id="sim-pin-title" class="ds-mono-sm text-status-danger-ink">
+                        SUPERVISOR PIN REQUIRED (2048)
+                      </span>
+                      <button
+                        id="sim-pin-autofill"
+                        type="button"
+                        class="min-h-[36px] px-2.5 rounded-pill border border-subtle bg-surface-base hover:bg-surface-muted ds-mono-micro text-accent-ink transition-colors"
+                      >
+                        Fill 2048
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <label for="sim-pin-input" class="sr-only">Enter 4-digit Supervisor Clearance PIN</label>
+                      <input
+                        id="sim-pin-input"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="4"
+                        autocomplete="off"
+                        placeholder="PIN 2048"
+                        class="kf-input w-full px-3 py-2 ds-mono-sm tracking-widest bg-surface-base"
+                      />
+                      <button
+                        id="sim-pin-verify"
+                        type="button"
+                        class="kf-pill-tap shrink-0 bg-accent-primary hover:bg-accent-hover px-4 py-2 text-label-xs font-medium text-ink-inverse"
+                      >
+                        Clear Hold
+                      </button>
+                      <button
+                        id="sim-pin-cancel"
+                        type="button"
+                        class="kf-pill-tap shrink-0 border border-subtle bg-surface-base hover:bg-surface-muted px-3 py-2 text-label-xs font-medium text-ink-primary"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <p id="sim-pin-error" class="hidden ds-mono-sm text-status-danger-ink" role="alert"></p>
+                  </div>
+                </div>
+
+                <!-- Release Customs Hold / Print Waybill CTA (Exercises Disabled State tokens) -->
+                <div class="flex flex-col gap-1.5">
+                  <button
+                    id="sim-release-btn"
+                    type="button"
+                    class="kf-pill-cta w-full bg-accent-primary hover:bg-accent-hover disabled:bg-state-disabled-bg disabled:text-state-disabled-ink disabled:border disabled:border-state-disabled-border disabled:cursor-not-allowed px-6 py-3 text-body-md font-medium text-ink-inverse ds-tabular"
+                  >
+                    Print &amp; Dispatch Waybill Slip
+                  </button>
+                  <p id="sim-release-hint" class="ds-mono-sm text-ink-muted-on-subtle">
+                    Waybill ready for thermal print &amp; customs release.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Perforated Cold-Chain Waybill Slip -->
+              <div class="rounded-inner bg-surface-subtle border border-subtle overflow-hidden">
+                <div class="px-4 py-2.5 bg-surface-muted border-b border-subtle flex items-center justify-between gap-2">
+                  <span class="ds-mono-sm text-ink-primary">COLD-CHAIN WAYBILL SLIP</span>
+                  <span id="sim-slip-stamp" class="ds-mono-micro px-2.5 py-0.5 rounded-pill bg-surface-base border border-subtle text-ink-primary">
+                    LIVE TELEMETRY
+                  </span>
+                </div>
+                <div class="p-3 pt-2 bg-surface-subtle">
+                  <div
+                    id="sim-waybill-slip"
+                    class="bg-surface-base border-x border-t border-subtle rounded-t-md p-4 pb-6 ds-mono-sm text-ink-primary space-y-2 ds-tabular ds-edge-perforated"
+                  >
+                    <!-- Populated by app.js -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROLLOUT: 4-Stage Corridor Activation Timeline + Verified Sensor Hardware Strip -->
+    <section id="rollout" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="max-w-prose mb-10">
+          <h2 class="ds-heading-1 text-ink-primary mb-3">
+            Four-stage corridor rollout from dry-port audit to cross-border live sync
+          </h2>
+          <p class="text-body-md text-ink-secondary leading-relaxed">
+            Every fleet activation follows a fixed calibration schedule so drivers, customs brokers, and supervisors validate probes and PIN locks before hauling cargo.
+          </p>
+        </div>
+
+        <div class="relative">
+          <div class="hidden lg:block absolute top-11 left-12 right-12 h-px bg-border-subtle" aria-hidden="true"></div>
+          <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+            <li class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-pill bg-ink-primary text-ink-inverse ds-mono-sm px-3 py-1.5">
+                  DAY 1
+                </span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">STAGE 01</span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">Corridor &amp; Reefer Audit</h3>
+              <p class="text-body-md text-ink-secondary leading-relaxed">
+                Map Phnom Penh, Bavet, Sihanoukville, and Bangkok lanes, cargo thermal bands, and customs seal escalation rules.
+              </p>
+            </li>
+
+            <li class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-pill bg-ink-primary text-ink-inverse ds-mono-sm px-3 py-1.5">
+                  DAY 3
+                </span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">STAGE 02</span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">Probe &amp; Seal Pairing</h3>
+              <p class="text-body-md text-ink-secondary leading-relaxed">
+                Install dual chamber probes, rear-door magnetic reeds, and tamper-evident customs seal readers on each reefer trailer.
+              </p>
+            </li>
+
+            <li class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-pill bg-ink-primary text-ink-inverse ds-mono-sm px-3 py-1.5">
+                  DAY 6
+                </span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">STAGE 03</span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">Blackout Dry Run</h3>
+              <p class="text-body-md text-ink-secondary leading-relaxed">
+                Verify excursion holds, Supervisor PIN 2048 overrides, and 72-hour GPS black-box buffering across simulated border deadzones.
+              </p>
+            </li>
+
+            <li class="rounded-lg bg-surface-subtle border border-accent-primary p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center justify-center rounded-pill bg-accent-primary text-ink-inverse ds-mono-sm px-3 py-1.5">
+                  GO-LIVE
+                </span>
+                <span class="ds-mono-sm text-accent-ink">STAGE 04</span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">24/7 Border Desk</h3>
+              <p class="text-body-md text-ink-secondary leading-relaxed">
+                Phnom Penh dispatch engineers monitor live thermal telemetry and pre-clear digital waybills ahead of customs arrival.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Verified Hardware Strip -->
+        <div class="mt-8 rounded-lg bg-surface-muted-soft border border-subtle p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-subtle">
+            <h3 class="ds-heading-3 text-ink-primary">
+              Verified Fleet Telemetry Hardware
+            </h3>
+            <span class="ds-mono-sm text-ink-muted-on-subtle">
+              ISO-17712 &amp; GDP calibrated at Khan Kambol Depot
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-md bg-surface-base border border-subtle p-3.5">
+              <p class="ds-heading-4 text-ink-primary">Dual PT1000 Probes</p>
+              <p class="ds-mono-sm text-ink-muted-on-subtle mt-1">±0.2°C supply &amp; return air logs</p>
+            </div>
+            <div class="rounded-md bg-surface-base border border-subtle p-3.5">
+              <p class="ds-heading-4 text-ink-primary">Reed Seal Sensor</p>
+              <p class="ds-mono-sm text-ink-muted-on-subtle mt-1">Instant door-open &amp; bolt-cut flag</p>
+            </div>
+            <div class="rounded-md bg-surface-base border border-subtle p-3.5">
+              <p class="ds-heading-4 text-ink-primary">4G + Black-Box Buffer</p>
+              <p class="ds-mono-sm text-ink-muted-on-subtle mt-1">72h encrypted offline ring memory</p>
+            </div>
+            <div class="rounded-md bg-surface-base border border-subtle p-3.5">
+              <p class="ds-heading-4 text-ink-primary">Cab Waybill Printer</p>
+              <p class="ds-mono-sm text-ink-muted-on-subtle mt-1">Perforated customs clearance slips</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DARK 2-PANE INCIDENT DIAGNOSTIC CONSOLE (surface.inverse) -->
+    <section id="diagnostics" data-surface="inverse" class="bg-surface-inverse text-ink-inverse border-b border-inverse">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="max-w-prose mb-10">
+          <h2 class="ds-heading-1 text-ink-inverse mb-3">
+            Border &amp; thermal incident diagnostic console
+          </h2>
+          <p class="text-body-md text-ink-inverse-secondary leading-relaxed">
+            Cross-border freight only earns shipper trust when compressors stall or customs seals mismatch. Select an incident protocol to inspect the live recovery trace.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left Pane: 3 Incident Tabs -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col gap-3" role="tablist" aria-label="Cold-chain incident scenarios">
+            <button
+              type="button"
+              role="tab"
+              id="diag-tab-compressor"
+              data-diag-tab="compressor"
+              aria-selected="true"
+              class="min-h-tile-min rounded-lg border border-accent-primary bg-accent-on-dark-tint p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="ds-mono-sm text-accent-on-dark">INCIDENT 01 · 04:18 ICT</span>
+                <span class="ds-mono-micro rounded-pill bg-status-danger-fill text-ink-inverse px-2.5 py-0.5">THERMAL SPIKE</span>
+              </div>
+              <span class="ds-heading-3 text-ink-inverse">Compressor Fault</span>
+              <span class="text-body-sm text-ink-inverse-secondary">Evaporator fan stalls 42 km west of Bavet; chamber climbs to +9.4°C.</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="diag-tab-seal"
+              data-diag-tab="seal"
+              aria-selected="false"
+              class="min-h-tile-min rounded-lg border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="ds-mono-sm text-ink-inverse-muted">INCIDENT 02 · 11:40 ICT</span>
+                <span class="ds-mono-micro rounded-pill bg-surface-inverse-active text-status-warning-on-dark px-2.5 py-0.5">SEAL GUARD</span>
+              </div>
+              <span class="ds-heading-3 text-ink-inverse">Border Seal Mismatch</span>
+              <span class="text-body-sm text-ink-inverse-secondary">Customs gate scan differs from waybill seal ID SL-BVT-8841 at Moc Bai.</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="diag-tab-reroute"
+              data-diag-tab="reroute"
+              aria-selected="false"
+              class="min-h-tile-min rounded-lg border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover p-5 text-left transition-colors flex flex-col justify-between gap-1.5"
+            >
+              <div class="flex items-center justify-between gap-2 w-full">
+                <span class="ds-mono-sm text-ink-inverse-muted">INCIDENT 03 · 15:05 ICT</span>
+                <span class="ds-mono-micro rounded-pill bg-surface-inverse-active text-status-success-on-dark px-2.5 py-0.5">PORT REROUTE</span>
+              </div>
+              <span class="ds-heading-3 text-ink-inverse">Port Reroute</span>
+              <span class="text-body-sm text-ink-inverse-secondary">Sihanoukville Berth 3 berth congestion forces dynamic Phnom Penh rail-road handoff.</span>
+            </button>
+          </div>
+
+          <!-- Right Pane: Diagnostic Trace Output -->
+          <div
+            id="diag-console-panel"
+            role="tabpanel"
+            aria-labelledby="diag-tab-compressor"
+            aria-live="polite"
+            class="lg:col-span-7 min-w-0 rounded-lg border border-inverse-strong bg-surface-inverse-recessed p-5 sm:p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-inverse">
+              <div>
+                <p id="diag-output-kicker" class="ds-mono-sm text-ink-inverse-muted">
+                  DIAGNOSTIC TRACE · UNIT KF-408
+                </p>
+                <h3 id="diag-output-title" class="ds-heading-2 text-ink-inverse mt-1">
+                  Secondary Reefer Relay &amp; Customs Hold
+                </h3>
+              </div>
+              <span id="diag-output-badge" class="rounded-pill bg-status-danger-fill px-3 py-1 ds-mono-micro text-ink-inverse">
+                PIN 2048 LOCKED
+              </span>
+            </div>
+
+            <div id="diag-output-log" class="space-y-2.5 ds-mono-sm">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="rounded-md border border-inverse bg-surface-inverse-raised p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="ds-mono-micro uppercase text-ink-inverse-muted">
+                  Corridor SLA Recovery
+                </p>
+                <p id="diag-output-guarantee" class="text-body-sm text-ink-inverse mt-1">
+                  Backup eutectic plates engage automatically while relay unit KF-419 dispatches from Bavet staging yard within 28 minutes.
+                </p>
+              </div>
+              <span id="diag-output-metric" class="ds-mono-sm text-status-success-on-dark shrink-0">
+                +2.9°C restored
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DISPATCH INTAKE FORM: Cargo Spec Chips + 4-Field Validation + Formatted Brief -->
+    <section id="intake" class="bg-surface-muted border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left: Direct Dispatch Desk & SLA -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col gap-6">
+            <div>
+              <h2 class="ds-heading-1 text-ink-primary mb-3">
+                Schedule a cross-border cold-chain lane
+              </h2>
+              <p class="text-body-md text-ink-secondary leading-relaxed">
+                Specify your thermal range, border corridor, and customs handling requirements. Our Khan Kambol dispatch desk allocates a calibrated reefer and issues a digital waybill within 20 minutes.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <a
+                href="mailto:dispatch@kromahfreight.com?subject=Cold-Chain%20Corridor%20Allocation"
+                class="kf-pill-cta inline-flex items-center justify-between bg-accent-primary hover:bg-accent-hover px-6 py-3 text-body-md font-medium text-ink-inverse"
+              >
+                <span>Email Dispatch Desk</span>
+                <span class="ds-mono-sm">dispatch@kromahfreight.com</span>
+              </a>
+              <a
+                href="tel:+85523890410"
+                class="kf-pill-cta inline-flex items-center justify-between border border-subtle bg-surface-base hover:bg-surface-subtle px-6 py-3 text-body-md font-medium text-ink-primary"
+              >
+                <span>Call Phnom Penh Control</span>
+                <span class="ds-mono-sm">+855 23 890 410</span>
+              </a>
+            </div>
+
+            <div class="rounded-lg bg-surface-base border border-subtle p-5 flex flex-col gap-2">
+              <h3 class="ds-heading-3 text-ink-primary">
+                Bonded Cross-Border SLA Guarantee
+              </h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                Every scheduled corridor includes dual-probe 30-second telemetry, ISO-17712 customs seal tracking, 72-hour GPS black-box buffering, and supervisor PIN-locked excursion governance across Phnom Penh, Bavet, Sihanoukville, and Bangkok.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Cargo Spec Chips + 4-Field Validation Form -->
+          <div class="lg:col-span-7 min-w-0">
+            <div class="rounded-lg bg-surface-base border border-subtle p-6 sm:p-8">
+              <h3 class="ds-heading-2 text-ink-primary mb-1">
+                4-Field Dispatch Intake Brief
+              </h3>
+              <p class="text-body-sm text-ink-secondary mb-5">
+                Select cargo spec chips below, then complete all four fields to generate a verified dispatch allocation brief.
+              </p>
+
+              <!-- Cargo Spec Chips -->
+              <div class="mb-6 pb-5 border-b border-subtle">
+                <p class="text-label-xs font-medium text-ink-secondary mb-2.5">
+                  Cargo Specification Chips (select all that apply):
+                </p>
+                <div id="cargo-chips-group" class="flex flex-wrap gap-2" role="group" aria-label="Cargo specification options">
+                  <button
+                    type="button"
+                    data-cargo-chip="2-8C Pharma"
+                    aria-pressed="false"
+                    class="kf-pill-tap border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-label-xs sm:text-body-sm font-medium text-ink-primary"
+                  >
+                    2-8C Pharma
+                  </button>
+                  <button
+                    type="button"
+                    data-cargo-chip="-20C Frozen"
+                    aria-pressed="false"
+                    class="kf-pill-tap border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-label-xs sm:text-body-sm font-medium text-ink-primary"
+                  >
+                    -20C Frozen
+                  </button>
+                  <button
+                    type="button"
+                    data-cargo-chip="Customs Brokerage"
+                    aria-pressed="false"
+                    class="kf-pill-tap border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-label-xs sm:text-body-sm font-medium text-ink-primary"
+                  >
+                    Customs Brokerage
+                  </button>
+                  <button
+                    type="button"
+                    data-cargo-chip="Multi-Drop"
+                    aria-pressed="false"
+                    class="kf-pill-tap border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-label-xs sm:text-body-sm font-medium text-ink-primary"
+                  >
+                    Multi-Drop
+                  </button>
+                </div>
+              </div>
+
+              <form id="intake-form" novalidate class="flex flex-col gap-4">
+                <div>
+                  <label for="shipperName" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    1. Shipper or Consignee Name
+                  </label>
+                  <input
+                    id="shipperName"
+                    name="shipperName"
+                    type="text"
+                    required
+                    placeholder="e.g. Mekong Biopharma Co. or Kampot Agri Export"
+                    aria-describedby="shipperName-error"
+                    class="kf-input w-full px-4 py-2.5 text-body-md"
+                  />
+                  <p id="shipperName-error" class="hidden mt-1.5 text-label-xs font-medium text-status-danger-ink" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="corridorScope" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    2. Origin, Border Corridor &amp; Pallet Count
+                  </label>
+                  <input
+                    id="corridorScope"
+                    name="corridorScope"
+                    type="text"
+                    required
+                    placeholder="e.g. Phnom Penh Dry Port to Bangkok, 14 Euro pallets"
+                    aria-describedby="corridorScope-error"
+                    class="kf-input w-full px-4 py-2.5 text-body-md"
+                  />
+                  <p id="corridorScope-error" class="hidden mt-1.5 text-label-xs font-medium text-status-danger-ink" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="cargoNotes" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    3. Thermal Band &amp; Customs Handling Notes
+                  </label>
+                  <textarea
+                    id="cargoNotes"
+                    name="cargoNotes"
+                    rows="3"
+                    required
+                    placeholder="e.g. Hold 2-8C continuous, pre-clear Bavet-Moc Bai phytosanitary and bond seal"
+                    aria-describedby="cargoNotes-error"
+                    class="kf-input w-full px-4 py-2.5 text-body-md"
+                  ></textarea>
+                  <p id="cargoNotes-error" class="hidden mt-1.5 text-label-xs font-medium text-status-danger-ink" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="dispatchContact" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    4. Operations Contact (Phone or Email)
+                  </label>
+                  <input
+                    id="dispatchContact"
+                    name="dispatchContact"
+                    type="text"
+                    required
+                    placeholder="e.g. ops@mekongbio.com or +855 12 440 810"
+                    aria-describedby="dispatchContact-error"
+                    class="kf-input w-full px-4 py-2.5 text-body-md"
+                  />
+                  <p id="dispatchContact-error" class="hidden mt-1.5 text-label-xs font-medium text-status-danger-ink" role="alert"></p>
+                </div>
+
+                <button
+                  type="submit"
+                  class="kf-pill-cta mt-2 w-full sm:w-auto sm:self-start bg-accent-primary hover:bg-accent-hover px-8 py-3 text-body-md font-medium text-ink-inverse"
+                >
+                  Generate Dispatch Brief
+                </button>
+              </form>
+
+              <!-- Formatted Dispatch Brief Confirmation -->
+              <div id="intake-confirmation" class="hidden rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col gap-4" role="status" aria-live="polite">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-pill bg-status-success-fill shrink-0" aria-hidden="true"></span>
+                  <h4 class="ds-heading-3 text-ink-primary">Dispatch Brief Ready</h4>
+                </div>
+                <p class="text-body-md text-ink-secondary leading-relaxed">
+                  Your cold-chain lane specification has been formatted below. Transmit it directly to <span class="ds-mono-sm text-ink-primary">dispatch@kromahfreight.com</span> or copy it for your customs broker.
+                </p>
+                <div id="intake-summary-box" class="rounded-md bg-surface-base border border-subtle p-4 ds-mono-sm text-ink-primary space-y-1.5"></div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <a
+                    id="intake-mailto-link"
+                    href="mailto:dispatch@kromahfreight.com"
+                    class="kf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-6 py-3 text-body-sm font-medium text-ink-inverse"
+                  >
+                    Open Email Dispatch Brief
+                  </a>
+                  <button
+                    id="intake-copy-btn"
+                    type="button"
+                    class="kf-pill-cta inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-6 py-3 text-body-sm font-medium text-ink-primary"
+                  >
+                    Copy Brief Text
+                  </button>
+                  <button
+                    id="intake-reset-btn"
+                    type="button"
+                    class="kf-pill-cta inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-6 py-3 text-body-sm font-medium text-ink-primary"
+                  >
+                    Edit Brief
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. DARK FOOTER (surface.inverse) -->
+  <footer data-surface="inverse" class="bg-surface-inverse text-ink-inverse pb-14">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1.5">
+        <p class="ds-heading-3 text-ink-inverse">Kromah Freight</p>
+        <p class="text-body-sm text-ink-inverse-secondary">Phnom Penh Dry Port, Khan Kambol, Phnom Penh, Cambodia</p>
+        <p class="ds-mono-sm text-ink-inverse-muted">
+          © 2026 Kromah Freight · dispatch@kromahfreight.com · +855 23 890 410
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-body-sm text-ink-inverse-secondary">
+        <a href="#compliance" class="hover:text-ink-inverse transition-colors py-1">Compliance Rules</a>
+        <a href="#dispatch" class="hover:text-ink-inverse transition-colors py-1">Dispatch Console</a>
+        <a href="#rollout" class="hover:text-ink-inverse transition-colors py-1">Corridor Rollout</a>
+        <a href="#diagnostics" class="hover:text-ink-inverse transition-colors py-1">Incident Trace</a>
+        <a href="#intake" class="hover:text-ink-inverse transition-colors py-1">Book Lane</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

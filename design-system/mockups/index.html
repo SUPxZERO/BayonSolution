@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vektor Foundry | 5-Philosophy Front-Page Comparison Launcher</title>
+  <meta name="description" content="Explore five distinct UX/UI front-page philosophies for Vektor Foundry built on an 80%+ strict operational design token system with 20% choreography leeway." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23141312'/%3E%3Cpath d='M8 9l6 10 6-10' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='14' cy='9' r='2.5' fill='%23006AFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Outfit:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-surface-base text-ink-primary font-sans antialiased">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-toast focus:rounded-pill focus:bg-accent-primary focus:px-5 focus:py-2.5 focus:text-body-sm focus:font-medium focus:text-ink-inverse"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-sticky bg-surface-glass backdrop-blur-sm border-b border-subtle">
+    <div class="max-w-container mx-auto px-3 sm:px-6 lg:px-8 h-header-height flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="#hero" class="inline-flex items-center gap-2 min-h-tap-min text-ink-primary font-display font-bold text-body-md sm:text-heading-3 tracking-tight shrink-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
+            <path d="M8 9.5L14 19l6-9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="9.5" r="2.5" fill="#006AFF" />
+          </svg>
+          <span>Vektor Foundry</span>
+        </a>
+        <span class="hidden min-[390px]:inline-flex items-center gap-1.5 rounded-pill bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-micro text-ink-secondary whitespace-nowrap shrink-0">
+          <span class="w-2 h-2 rounded-pill bg-accent-primary shrink-0" aria-hidden="true"></span>
+          <span class="xl:hidden">5 Archetypes</span>
+          <span class="hidden xl:inline">5 UX/UI Archetypes</span>
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6" aria-label="Primary navigation">
+        <a href="#archetypes" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Archetypes</a>
+        <a href="#matrix" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Governance</a>
+        <a href="#hybrid" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Hybrid Model</a>
+        <a href="../mockup-kromah-freight/" class="text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors py-2 whitespace-nowrap">Reference Build</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+        <a
+          href="#matrix"
+          class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 py-2 text-body-sm font-medium text-ink-primary whitespace-nowrap"
+        >
+          Token Matrix
+        </a>
+        <a
+          href="./01-command-workbench/"
+          class="vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2 text-body-sm font-medium text-ink-inverse whitespace-nowrap"
+        >
+          Launch 01
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center min-h-tap-min min-w-tap-min shrink-0 rounded-md border border-subtle bg-surface-subtle text-ink-primary hover:bg-surface-muted transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-scrim" class="hidden lg:hidden fixed inset-0 top-header-height z-dropdown bg-surface-scrim" aria-hidden="true"></div>
+    <div id="mobile-menu" class="hidden lg:hidden relative z-drawer border-t border-subtle bg-surface-base px-4 py-4">
+      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#archetypes" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Archetypes</a>
+        <a href="#matrix" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Governance Matrix</a>
+        <a href="#hybrid" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Hybrid Model</a>
+        <a href="../mockup-kromah-freight/" class="mobile-nav-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Reference Build</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-subtle flex flex-col gap-2.5">
+        <a
+          href="#matrix"
+          class="mobile-nav-link vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+        >
+          Token Matrix
+        </a>
+        <a
+          href="./01-command-workbench/"
+          class="mobile-nav-link vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2.5 text-body-sm font-medium text-ink-inverse"
+        >
+          Launch 01 Workbench
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO: 80%+ Strict Token Rule + 20% Leeway + Hybrid Consultation & SaaS Overview -->
+    <section id="hero" class="bg-surface-subtle border-b border-subtle ds-enter">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-hero-py-sm sm:py-14 lg:py-hero-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-7 min-w-0 flex flex-col gap-5">
+            <h1 class="ds-display-hero text-ink-primary">
+              Five UX/UI philosophies built on one operational design system.
+            </h1>
+
+            <p class="text-body-lg text-ink-secondary max-w-prose leading-relaxed">
+              Vektor Foundry combines automated workflows, multi-branch sync, and custom enterprise systems under a hybrid Consultation + SaaS model. Each of the five front-page archetypes opens with a <strong>Top 70% Plain-English Animated UI Storyboard</strong> for business owners, followed by a <strong>Bottom "For Your Tech Team" Live 2×-DPI Canvas</strong> for IT evaluators.
+            </p>
+
+            <div class="rounded-md bg-surface-base border border-subtle px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 max-w-prose">
+              <span class="inline-flex items-center gap-2 ds-mono-sm text-ink-primary">
+                <span class="w-2 h-2 rounded-pill bg-accent-primary shrink-0" aria-hidden="true"></span>
+                <span>Dual-Audience Flow: Plain-English Storyboard + Tech Team Canvas</span>
+              </span>
+              <a
+                href="#matrix"
+                class="min-h-tap-min inline-flex items-center px-2.5 rounded-pill text-label-xs font-medium text-accent-ink hover:bg-accent-soft transition-colors"
+              >
+                80/20 Governance →
+              </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+              <a
+                href="#archetypes"
+                class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-7 py-3 text-body-md font-medium text-ink-inverse"
+              >
+                Explore 5 Archetypes
+              </a>
+              <a
+                href="#matrix"
+                class="vf-pill-cta inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-7 py-3 text-body-md font-medium text-ink-primary"
+              >
+                Inspect 80 / 20 Matrix
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm text-ink-secondary pt-1">
+              <span class="inline-flex items-center gap-2 ds-mono-sm text-ink-secondary">
+                <span class="w-2 h-2 rounded-pill bg-status-success-fill" aria-hidden="true"></span>
+                <span>vektorfoundry.dev</span>
+              </span>
+              <span>Sandbox Free · Team Pro $149/mo · Scale Cluster $590/mo</span>
+              <a href="mailto:hello@vektorfoundry.dev" class="ds-mono-sm underline underline-offset-4 hover:text-accent-ink">
+                hello@vektorfoundry.dev
+              </a>
+            </div>
+          </div>
+
+          <!-- Dark Spec Card (surface.inverse) -->
+          <div class="lg:col-span-5 min-w-0">
+            <div data-surface="inverse" class="rounded-lg bg-surface-inverse border border-dark-frame p-5 sm:p-6 text-ink-inverse flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-inverse">
+                <span class="ds-heading-4 text-ink-inverse">System Governance Spec</span>
+                <span class="inline-flex items-center gap-1.5 rounded-pill bg-surface-inverse-raised border border-inverse px-2.5 py-1 ds-mono-micro text-status-success-on-dark">
+                  <span class="w-2 h-2 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+                  155 TOKENS LOCKED
+                </span>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-3 ds-tabular">
+                <div class="rounded-md bg-surface-inverse-raised border border-inverse p-3.5">
+                  <dt class="ds-mono-micro uppercase text-ink-inverse-muted">Strict Fidelity</dt>
+                  <dd class="ds-mono-kpi text-ink-inverse mt-1">80%+</dd>
+                </div>
+                <div class="rounded-md bg-surface-inverse-raised border border-inverse p-3.5">
+                  <dt class="ds-mono-micro uppercase text-ink-inverse-muted">Motion Leeway</dt>
+                  <dd class="ds-mono-kpi text-accent-on-dark mt-1">20%</dd>
+                </div>
+                <div class="rounded-md bg-surface-inverse-raised border border-inverse p-3.5">
+                  <dt class="ds-mono-micro uppercase text-ink-inverse-muted">Front Pages</dt>
+                  <dd class="ds-mono-kpi text-ink-inverse mt-1">5 Live</dd>
+                </div>
+                <div class="rounded-md bg-surface-inverse-raised border border-inverse p-3.5">
+                  <dt class="ds-mono-micro uppercase text-ink-inverse-muted">Box Shadows</dt>
+                  <dd class="ds-mono-kpi text-status-success-on-dark mt-1">0 px</dd>
+                </div>
+              </dl>
+
+              <p class="text-body-sm text-ink-inverse-secondary leading-relaxed pt-1 border-t border-inverse">
+                Every front page inherits <span class="ds-mono-sm text-ink-inverse">tokens.css</span> and <span class="ds-mono-sm text-ink-inverse">tailwind-preset.js</span>, maintaining WCAG AA contrast, concentric radii (<span class="ds-mono-sm text-ink-inverse">20→14→12px</span>), and light-dominant surface cadence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE PHILOSOPHY FILTER & 5 COMPARISON CARDS -->
+    <section id="archetypes" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-prose">
+            <h2 class="ds-heading-1 text-ink-primary mb-3">
+              Compare five front-page UX/UI archetypes
+            </h2>
+            <p class="text-body-md text-ink-secondary leading-relaxed">
+              Filter by interaction philosophy to inspect how each front page applies the 20% choreography budget and launches directly into a live Vektor Foundry build.
+            </p>
+          </div>
+          <span id="archetype-count" class="ds-mono-sm text-ink-muted-on-subtle shrink-0" aria-live="polite">
+            Showing 5 of 5 archetypes
+          </span>
+        </div>
+
+        <!-- Philosophy Filter Bar -->
+        <div
+          id="philosophy-filter-bar"
+          class="flex flex-wrap gap-2 mb-8"
+          role="group"
+          aria-label="Filter archetypes by UX/UI philosophy"
+        >
+          <button
+            type="button"
+            data-philosophy="all"
+            aria-pressed="true"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-ink-primary text-ink-inverse border border-dark-frame"
+          >
+            All (5)
+          </button>
+          <button
+            type="button"
+            data-philosophy="Direct Manipulation"
+            aria-pressed="false"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-primary border border-subtle"
+          >
+            Direct Manipulation
+          </button>
+          <button
+            type="button"
+            data-philosophy="Editorial"
+            aria-pressed="false"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-primary border border-subtle"
+          >
+            Editorial
+          </button>
+          <button
+            type="button"
+            data-philosophy="Modular Bento"
+            aria-pressed="false"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-primary border border-subtle"
+          >
+            Modular Bento
+          </button>
+          <button
+            type="button"
+            data-philosophy="Split Sticky"
+            aria-pressed="false"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-primary border border-subtle"
+          >
+            Split Sticky
+          </button>
+          <button
+            type="button"
+            data-philosophy="Scrollytelling"
+            aria-pressed="false"
+            class="vf-pill-tap px-4 py-2 text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-primary border border-subtle"
+          >
+            Scrollytelling
+          </button>
+        </div>
+
+        <!-- 5 Rich Comparison Cards -->
+        <div id="archetype-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 01 -->
+          <article
+            data-archetype-card="Direct Manipulation"
+            class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-soft border border-accent-border text-accent-ink px-2.5 py-1">
+                  01 · DIRECT MANIPULATION
+                </span>
+                <span class="ds-mono-micro text-ink-muted-on-subtle">WORKBENCH</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-primary">Command Workbench</h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                Plain-English order-to-dispatch story above the fold with tactile hold approval and an offline Wi-Fi drop resilience switch.
+              </p>
+            </div>
+
+            <dl class="border-t border-subtle pt-4 space-y-3 text-body-sm">
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Top 70% Plain-English Widget</dt>
+                <dd class="text-ink-primary mt-0.5 font-medium">Hold-to-Approve + Wi-Fi Cut</dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">GSAP + ScrollTrigger + Lenis</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                    Pinned Horizontal Storyboard Filmstrip
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Bottom Tech Team 2×-DPI Canvas</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary">
+                    Isometric Cluster
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="./01-command-workbench/"
+              class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              Launch 01 Command Workbench →
+            </a>
+          </article>
+
+          <!-- Card 02 -->
+          <article
+            data-archetype-card="Editorial"
+            class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-soft border border-accent-border text-accent-ink px-2.5 py-1">
+                  02 · EDITORIAL
+                </span>
+                <span class="ds-mono-micro text-ink-muted-on-subtle">MANIFESTO</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-primary">Editorial Manifesto</h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                Calm editorial story replacing scattered chats and fragile spreadsheets with one daily owner page and Day-1 clarity drawers.
+              </p>
+            </div>
+
+            <dl class="border-t border-subtle pt-4 space-y-3 text-body-sm">
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Top 70% Plain-English Widget</dt>
+                <dd class="text-ink-primary mt-0.5 font-medium">Draggable Before/After Wiper</dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">GSAP + ScrollTrigger + Lenis</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                    Word-by-Word Scrub &amp; Stacking Story Sheets
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Bottom Tech Team 2×-DPI Canvas</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary">
+                    Topographic Contour
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="./02-editorial-manifesto/"
+              class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              Launch 02 Editorial Manifesto →
+            </a>
+          </article>
+
+          <!-- Card 03 -->
+          <article
+            data-archetype-card="Modular Bento"
+            class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-soft border border-accent-border text-accent-ink px-2.5 py-1">
+                  03 · MODULAR BENTO
+                </span>
+                <span class="ds-mono-micro text-ink-muted-on-subtle">TELEMETRY</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-primary">Spatial Bento</h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                Modular morning-brief bento showing sales, stock, and billing in lockstep—tailored instantly to Owner, Ops, or Finance views.
+              </p>
+            </div>
+
+            <dl class="border-t border-subtle pt-4 space-y-3 text-body-sm">
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Top 70% Plain-English Widget</dt>
+                <dd class="text-ink-primary mt-0.5 font-medium">Role Lens + Everyday Event Chips</dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">GSAP + ScrollTrigger + Lenis</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                    Velocity Tilt &amp; 3D Bento Unfold
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Bottom Tech Team 2×-DPI Canvas</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary">
+                    Agent Constellation
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="./03-spatial-bento/"
+              class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              Launch 03 Spatial Bento →
+            </a>
+          </article>
+
+          <!-- Card 04 -->
+          <article
+            data-archetype-card="Split Sticky"
+            class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-soft border border-accent-border text-accent-ink px-2.5 py-1">
+                  04 · SPLIT STICKY
+                </span>
+                <span class="ds-mono-micro text-ink-muted-on-subtle">PLAYGROUND</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-primary">Split Playground</h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                50/50 sticky split screen watching an everyday office request fix itself live beside scrolling plain-English chapters.
+              </p>
+            </div>
+
+            <dl class="border-t border-subtle pt-4 space-y-3 text-body-sm">
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Top 70% Plain-English Widget</dt>
+                <dd class="text-ink-primary mt-0.5 font-medium">Sticky Chat-to-Action Preview</dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">GSAP + ScrollTrigger + Lenis</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                    Curtain-Wipe Scene Morph &amp; Sticky Split
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Bottom Tech Team 2×-DPI Canvas</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary">
+                    Telemetry Oscilloscope
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="./04-split-playground/"
+              class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              Launch 04 Split Playground →
+            </a>
+          </article>
+
+          <!-- Card 05 -->
+          <article
+            data-archetype-card="Scrollytelling"
+            class="rounded-lg bg-surface-subtle border border-subtle p-6 flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-soft border border-accent-border text-accent-ink px-2.5 py-1">
+                  05 · SCROLLYTELLING
+                </span>
+                <span class="ds-mono-micro text-ink-muted-on-subtle">BLUEPRINT</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-primary">Kinetic Blueprint</h3>
+              <p class="text-body-sm text-ink-secondary leading-relaxed">
+                Visual customer-request-to-paid-invoice flow map with a plain-English switchboard calculating weekly hours saved.
+              </p>
+            </div>
+
+            <dl class="border-t border-subtle pt-4 space-y-3 text-body-sm">
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Top 70% Plain-English Widget</dt>
+                <dd class="text-ink-primary mt-0.5 font-medium">Auto-Workflow Switchboard + Time-Saved Slip</dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">GSAP + ScrollTrigger + Lenis</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                    Pinned Visual Flow Assembly &amp; Printer Feed
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt class="ds-mono-micro uppercase text-ink-muted-on-subtle">Bottom Tech Team 2×-DPI Canvas</dt>
+                <dd class="mt-1">
+                  <span class="inline-block rounded-xs bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary">
+                    Signal-Beam Wireframe
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <a
+              href="./05-kinetic-blueprint/"
+              class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              Launch 05 Kinetic Blueprint →
+            </a>
+          </article>
+
+          <!-- Dark System Parity Summary Tile (#161514 spec card) -->
+          <article
+            id="archetype-parity-card"
+            data-surface="inverse"
+            class="rounded-lg bg-surface-inverse border border-dark-frame p-6 text-ink-inverse flex flex-col justify-between gap-5"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="ds-mono-micro rounded-pill bg-accent-on-dark-tint border border-accent-primary text-accent-on-dark px-2.5 py-1">
+                  SYSTEM INVARIANT
+                </span>
+                <span class="ds-mono-micro text-ink-inverse-muted">SHARED PRESET</span>
+              </div>
+              <h3 class="ds-heading-2 text-ink-inverse">One Token Preset</h3>
+              <p class="text-body-sm text-ink-inverse-secondary leading-relaxed">
+                Every archetype compiles against <span class="ds-mono-sm text-ink-inverse">tailwind-preset.js</span> and <span class="ds-mono-sm text-ink-inverse">tokens.css</span>—proving distinct UX choreography requires zero token drift.
+              </p>
+            </div>
+
+            <div class="border-t border-inverse pt-4 space-y-2 ds-mono-sm ds-tabular">
+              <div class="flex justify-between gap-2">
+                <span class="text-ink-inverse-muted">Primary Accent</span>
+                <span class="text-accent-on-dark">#006AFF</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ink-inverse-muted">Display / Body</span>
+                <span class="text-ink-inverse">Outfit / Work Sans</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-ink-inverse-muted">Reduced Motion</span>
+                <span class="text-status-success-on-dark">Instant Fallback</span>
+              </div>
+            </div>
+
+            <a
+              href="#matrix"
+              class="vf-pill-cta inline-flex items-center justify-center border border-inverse-strong bg-surface-inverse-raised hover:bg-surface-inverse-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+            >
+              View Governance Matrix ↓
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COMPACT 80% / 20% TOKEN GOVERNANCE MATRIX -->
+    <section id="matrix" class="bg-surface-subtle border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="max-w-prose mb-8">
+          <h2 class="ds-heading-1 text-ink-primary mb-3">
+            80% / 20% Token Governance Matrix
+          </h2>
+          <p class="text-body-md text-ink-secondary leading-relaxed">
+            Strict design-system invariants enforce brand cohesion, accessibility, and tactile precision across all five front pages while isolating variation to layout and motion.
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-surface-base border border-subtle p-2 sm:p-3">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-muted border-b border-subtle ds-mono-micro uppercase text-ink-secondary">
+                  <th scope="col" class="py-3.5 px-4">System Layer</th>
+                  <th scope="col" class="py-3.5 px-4 text-right">Locked Share</th>
+                  <th scope="col" class="py-3.5 px-4">80%+ Strict Invariants</th>
+                  <th scope="col" class="py-3.5 px-4">20% Archetype Leeway</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-subtle text-body-sm ds-tabular">
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Surfaces &amp; Inks</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">100%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Light-dominant alternation (<span class="ds-mono-sm">#FFFFFF / #F7F5F2 / #EDE9E3</span>), <span class="ds-mono-sm">#161514</span> bezels &amp; footer, WCAG AA &ge; 4.5:1.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Placement of inverse console wells or 24px schematic grid lines on <span class="ds-mono-sm">surface.subtle</span>.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Typography &amp; Scale</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">95%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Outfit (<span class="ds-mono-sm">-0.03em</span>), Work Sans (<span class="ds-mono-sm">16px / 1.6</span>), JetBrains Mono (<span class="ds-mono-sm">tabular-nums</span>), <span class="ds-mono-sm">1.06</span> hero line-height.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Editorial 65ch asymmetric columns vs. dense bento KPIs or chapter index numerals.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Elevation &amp; Radii</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">90%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Zero <span class="ds-mono-sm">box-shadow</span>, <span class="ds-mono-sm">1px #DDD8D0</span> hairline borders, concentric <span class="ds-mono-sm">20→14→12px</span> radii, <span class="ds-mono-sm">9999px</span> pills.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Sharp <span class="ds-mono-sm">4px / 8px</span> spec badges and cursor-tracked <span class="ds-mono-sm">1px</span> border sheen on hover.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Top 70% Storyboard</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">85%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">100% plain-English business copy + recognizable animated UI storyboards; zero developer jargon above the fold.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Hold-to-Approve + Wi-Fi Cut, Before/After Wiper, Role Lens + Event Chips, Chat-to-Action Split, or Auto-Workflow Switchboard.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Bottom Tech Canvas</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">80%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Dedicated "For Your Tech Team" band hosting 2x-DPI HTML5 Canvas + kinetic SVG in token palette; zero raster/GIFs.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Isometric Cluster, Topographic Contour, Agent Constellation, Telemetry Oscilloscope, or Signal-Beam Wireframe.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Motion &amp; Scroll</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">60%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary"><span class="ds-mono-sm">GSAP 3.12.5 + ScrollTrigger + Lenis</span>, <span class="ds-mono-sm">overflow-x: clip</span>, full <span class="ds-mono-sm">prefers-reduced-motion</span> instant fallback.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Pinned Horizontal Filmstrip, Word-by-Word Scrub &amp; Stacking Sheets, Velocity Tilt Bento, Curtain-Wipe Split, or Pinned Flow Assembly.</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 font-medium text-ink-primary whitespace-nowrap">Commercial Flow</td>
+                  <td class="py-3.5 px-4 ds-mono-sm text-right text-accent-ink whitespace-nowrap">85%</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">SaaS tiers (<span class="ds-mono-sm">$0 / $149 / $590</span>) + 4-field Custom Engineering consultation form with <span class="ds-mono-sm">status.danger.ink</span> validation.</td>
+                  <td class="py-3.5 px-4 text-ink-secondary">Presented as Monthly/Annual toggle, comparison table, slider estimator, or slip configurator.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HYBRID CONSULTATION + SAAS COMMERCIAL BASELINE -->
+    <section id="hybrid" class="bg-surface-muted border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm sm:py-section-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 min-w-0">
+            <h2 class="ds-heading-1 text-ink-primary mb-3">
+              Unified Vektor Foundry commercial baseline
+            </h2>
+            <p class="text-body-md text-ink-secondary max-w-prose mb-6 leading-relaxed">
+              Every front page demonstrates the same hybrid SaaS runtime pricing alongside custom architecture engagements so teams can benchmark UX clarity fairly.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 ds-tabular">
+              <div class="rounded-lg bg-surface-base border border-subtle p-5">
+                <p class="ds-mono-micro uppercase text-ink-muted-on-subtle">Tier 01</p>
+                <p class="ds-heading-3 text-ink-primary mt-1">Sandbox</p>
+                <p class="ds-mono-kpi text-ink-primary mt-2">Free</p>
+                <p class="text-body-sm text-ink-secondary mt-2">Local-first Edge SDK + 2 agent flows.</p>
+              </div>
+              <div class="rounded-lg bg-surface-base border border-accent-primary p-5">
+                <p class="ds-mono-micro uppercase text-accent-ink">Tier 02</p>
+                <p class="ds-heading-3 text-ink-primary mt-1">Team Pro</p>
+                <p class="ds-mono-kpi text-accent-ink mt-2">$149/mo</p>
+                <p class="text-body-sm text-ink-secondary mt-2">Multi-region agent mesh + audit logs.</p>
+              </div>
+              <div class="rounded-lg bg-surface-base border border-subtle p-5">
+                <p class="ds-mono-micro uppercase text-ink-muted-on-subtle">Tier 03</p>
+                <p class="ds-heading-3 text-ink-primary mt-1">Scale Cluster</p>
+                <p class="ds-mono-kpi text-ink-primary mt-2">$590/mo</p>
+                <p class="text-body-sm text-ink-secondary mt-2">Dedicated cloud nodes + 99.99% SLA.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0">
+            <div data-surface="inverse" class="rounded-lg bg-surface-inverse border border-dark-frame p-6 text-ink-inverse flex flex-col gap-4">
+              <h3 class="ds-heading-2 text-ink-inverse">Custom Engineering Pods</h3>
+              <p class="text-body-sm text-ink-inverse-secondary leading-relaxed">
+                Pair the Vektor Runtime with dedicated forward-deployed architects for custom enterprise migrations, private VPC deployments, and bespoke AI agent orchestration.
+              </p>
+              <div class="border-t border-inverse pt-4 flex flex-col sm:flex-row gap-3">
+                <a
+                  href="./01-command-workbench/"
+                  class="vf-pill-cta flex-1 inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+                >
+                  Open Mockup 01
+                </a>
+                <a
+                  href="./05-kinetic-blueprint/"
+                  class="vf-pill-cta flex-1 inline-flex items-center justify-center border border-inverse-strong bg-surface-inverse-raised hover:bg-surface-inverse-hover px-5 py-3 text-body-sm font-medium text-ink-inverse"
+                >
+                  Open Mockup 05
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer -->
+  <footer data-surface="inverse" class="bg-surface-inverse text-ink-inverse pb-14">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col gap-1.5">
+        <p class="ds-heading-3 text-ink-inverse">Vektor Foundry</p>
+        <p class="text-body-sm text-ink-inverse-secondary">Frontier Engineering Studio &amp; Runtime Platform</p>
+        <p class="ds-mono-sm text-ink-inverse-muted">
+          © 2026 Vektor Foundry · vektorfoundry.dev · hello@vektorfoundry.dev
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm text-ink-inverse-secondary">
+        <a href="./01-command-workbench/" class="hover:text-ink-inverse transition-colors py-1">01 Workbench</a>
+        <a href="./02-editorial-manifesto/" class="hover:text-ink-inverse transition-colors py-1">02 Manifesto</a>
+        <a href="./03-spatial-bento/" class="hover:text-ink-inverse transition-colors py-1">03 Bento</a>
+        <a href="./04-split-playground/" class="hover:text-ink-inverse transition-colors py-1">04 Playground</a>
+        <a href="./05-kinetic-blueprint/" class="hover:text-ink-inverse transition-colors py-1">05 Blueprint</a>
+        <a href="#matrix" class="hover:text-ink-inverse transition-colors py-1">Matrix</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

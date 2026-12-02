@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vektor Foundry | Watch Everyday Office Tasks Fix Themselves</title>
+  <meta name="description" content="See how Vektor Foundry handles late customer messages, checks stock and pricing rules, prepares one-tap approvals, and delivers your 7 PM profit summary." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23141312'/%3E%3Cpath d='M7 9l7 11 7-11' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='14' cy='9' r='2.5' fill='%23006AFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Outfit:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-surface-base text-ink-primary font-sans antialiased">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-toast focus:rounded-pill focus:bg-accent-primary focus:px-5 focus:py-2.5 focus:text-body-sm focus:font-medium focus:text-ink-inverse"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Glass Header (320px safe) -->
+  <header class="sticky top-0 z-sticky bg-surface-glass backdrop-blur-sm border-b border-subtle">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-header-height flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <a href="#split-playground" class="inline-flex items-center gap-2 min-h-tap-min text-ink-primary font-display font-bold text-body-md sm:text-heading-3 tracking-tight shrink-0 whitespace-nowrap">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
+            <path d="M7.5 9.5L14 19.5L20.5 9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="9" r="2.2" fill="#006AFF" />
+          </svg>
+          <span>Vektor Foundry</span>
+        </a>
+        <span
+          id="header-live-badge"
+          class="hidden min-[390px]:inline-flex items-center gap-1.5 rounded-pill bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-micro text-ink-secondary whitespace-nowrap shrink-0"
+        >
+          <span class="w-2 h-2 rounded-pill bg-status-success-fill shrink-0" aria-hidden="true"></span>
+          <span class="xl:hidden">Live</span>
+          <span class="hidden xl:inline">Live Demo</span>
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0" aria-label="Primary navigation">
+        <a href="#split-playground" class="inline-flex items-center min-h-tap-min text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors px-1 whitespace-nowrap">Live Story</a>
+        <a href="#tech-team" class="inline-flex items-center min-h-tap-min text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors px-1 whitespace-nowrap">Tech Specs</a>
+        <a href="#pricing" class="inline-flex items-center min-h-tap-min text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors px-1 whitespace-nowrap">Pricing</a>
+        <a href="#consult" class="inline-flex items-center min-h-tap-min text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors px-1 whitespace-nowrap">Walkthrough</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <button
+          id="cmd-palette-trigger"
+          type="button"
+          data-open-palette
+          aria-label="Open quick-jump command palette"
+          class="vf-pill-tap inline-flex items-center justify-center gap-1.5 border border-subtle bg-surface-subtle hover:bg-surface-muted px-3 text-mono-sm font-mono text-ink-primary whitespace-nowrap shrink-0"
+        >
+          <svg class="w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <span>⌘K</span>
+        </button>
+        <a
+          href="#pricing"
+          class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-subtle px-4 text-body-sm font-medium text-ink-primary whitespace-nowrap shrink-0"
+        >
+          See Plans
+        </a>
+        <a
+          href="#consult"
+          class="vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover active:bg-accent-active px-4 text-body-sm font-medium text-ink-inverse whitespace-nowrap shrink-0"
+        >
+          Book Walkthrough
+        </a>
+      </div>
+
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        <button
+          id="cmd-palette-trigger-mobile"
+          type="button"
+          data-open-palette
+          aria-label="Open quick-jump command palette"
+          class="vf-pill-tap inline-flex items-center justify-center gap-1.5 border border-subtle bg-surface-subtle hover:bg-surface-muted px-3 min-w-tap-min text-mono-sm font-mono text-ink-primary whitespace-nowrap shrink-0"
+        >
+          <svg class="w-4 h-4 text-ink-secondary shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <span>⌘K</span>
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          class="inline-flex items-center justify-center w-11 h-11 min-h-tap-min min-w-tap-min rounded-pill border border-subtle bg-surface-base hover:bg-surface-subtle text-ink-primary shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-drawer-title">
+    <div id="mobile-drawer-scrim" class="absolute inset-0 bg-surface-scrim"></div>
+    <aside class="relative ml-auto h-full w-full max-w-xs bg-surface-base border-l border-subtle p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between gap-3 pb-4 border-b border-subtle">
+          <span id="mobile-drawer-title" class="font-display font-bold text-heading-3 text-ink-primary">Vektor Foundry</span>
+          <button
+            id="mobile-drawer-close"
+            type="button"
+            aria-label="Close navigation menu"
+            class="inline-flex items-center justify-center w-11 h-11 min-h-tap-min min-w-tap-min rounded-pill border border-subtle bg-surface-subtle hover:bg-surface-muted text-ink-primary"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-5 space-y-1.5" aria-label="Mobile navigation">
+          <a href="#split-playground" data-drawer-link class="flex items-center justify-between min-h-tap-min px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">
+            <span>Live Story</span>
+            <span class="font-mono text-mono-micro text-ink-muted">01–04</span>
+          </a>
+          <a href="#tech-team" data-drawer-link class="flex items-center justify-between min-h-tap-min px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">
+            <span>For Your Tech Team</span>
+            <span class="font-mono text-mono-micro text-ink-muted">SLA</span>
+          </a>
+          <a href="#pricing" data-drawer-link class="flex items-center justify-between min-h-tap-min px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">
+            <span>Plans &amp; Pricing</span>
+            <span class="font-mono text-mono-micro text-ink-muted">$0–$590</span>
+          </a>
+          <a href="#consult" data-drawer-link class="flex items-center justify-between min-h-tap-min px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">
+            <span>Book a Walkthrough</span>
+            <span class="font-mono text-mono-micro text-ink-muted">Form</span>
+          </a>
+        </nav>
+
+        <div class="mt-6 pt-5 border-t border-subtle">
+          <p class="font-mono text-mono-micro text-ink-muted uppercase">4-Step Story</p>
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <a href="#chapter-01" data-drawer-link data-jump-chapter="01" class="inline-flex items-center min-h-tap-min px-3 rounded-md border border-subtle bg-surface-subtle text-body-sm font-medium text-ink-primary">01 Late Msg</a>
+            <a href="#chapter-02" data-drawer-link data-jump-chapter="02" class="inline-flex items-center min-h-tap-min px-3 rounded-md border border-subtle bg-surface-subtle text-body-sm font-medium text-ink-primary">02 Rule Check</a>
+            <a href="#chapter-03" data-drawer-link data-jump-chapter="03" class="inline-flex items-center min-h-tap-min px-3 rounded-md border border-subtle bg-surface-subtle text-body-sm font-medium text-ink-primary">03 1-Tap OK</a>
+            <a href="#chapter-04" data-drawer-link data-jump-chapter="04" class="inline-flex items-center min-h-tap-min px-3 rounded-md border border-subtle bg-surface-subtle text-body-sm font-medium text-ink-primary">04 7 PM Digest</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-subtle space-y-2.5">
+        <a href="#pricing" data-drawer-link class="vf-pill-cta w-full inline-flex items-center justify-center border border-subtle bg-surface-base text-body-sm font-medium text-ink-primary">
+          See Plans
+        </a>
+        <a href="#consult" data-drawer-link class="vf-pill-cta w-full inline-flex items-center justify-center bg-accent-primary text-body-sm font-medium text-ink-inverse">
+          Book Walkthrough
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <!-- Band 01: Plain-English 50/50 Sticky Split-Viewport Storyboard -->
+    <section id="split-playground" class="bg-surface-subtle border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-hero-py-sm md:py-hero-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Left Scrolling Column (5 cols on lg) -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Hero Intro Block -->
+            <div class="ds-enter pb-2">
+              <h1 class="ds-display-hero text-ink-primary max-w-headline">
+                Watch an everyday office headache fix itself — live.
+              </h1>
+              <p class="mt-4 text-body-lg text-ink-secondary max-w-prose">
+                See what happens when a late customer request comes in after hours. Scroll the four everyday steps below while trying the live assistant beside you.
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#consult"
+                  class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover active:bg-accent-active px-6 text-body-sm font-medium text-ink-inverse"
+                >
+                  Book a Walkthrough
+                </a>
+                <button
+                  type="button"
+                  data-open-palette
+                  class="vf-pill-cta inline-flex items-center justify-center gap-2 border border-subtle bg-surface-base hover:bg-surface-muted px-5 text-body-sm font-medium text-ink-primary"
+                >
+                  <span>Quick Jump</span>
+                  <span class="font-mono text-mono-micro text-ink-muted-on-subtle bg-surface-subtle border border-subtle rounded-xs px-1.5 py-0.5">⌘K</span>
+                </button>
+              </div>
+
+              <!-- Live Chapter Step Indicator Bar -->
+              <div class="mt-7 pt-5 border-t border-subtle">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-label-xs font-medium text-ink-muted-on-subtle">Everyday Workflow Story</span>
+                  <span id="left-chapter-counter" class="font-mono text-mono-sm text-ink-primary ds-tabular">Step 01 / 04</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="navigation" aria-label="Story step progress">
+                  <button type="button" data-step-pill="01" aria-current="step" class="vf-pill-tap inline-flex items-center justify-center gap-1.5 px-2.5 border border-accent-primary bg-accent-soft text-accent-ink font-mono text-mono-sm ds-tabular">
+                    <span>01</span>
+                    <span class="font-sans font-medium">Inbox</span>
+                  </button>
+                  <button type="button" data-step-pill="02" class="vf-pill-tap inline-flex items-center justify-center gap-1.5 px-2.5 border border-subtle bg-surface-base hover:bg-surface-muted text-ink-secondary font-mono text-mono-sm ds-tabular">
+                    <span>02</span>
+                    <span class="font-sans font-medium">Checks</span>
+                  </button>
+                  <button type="button" data-step-pill="03" class="vf-pill-tap inline-flex items-center justify-center gap-1.5 px-2.5 border border-subtle bg-surface-base hover:bg-surface-muted text-ink-secondary font-mono text-mono-sm ds-tabular">
+                    <span>03</span>
+                    <span class="font-sans font-medium">Approve</span>
+                  </button>
+                  <button type="button" data-step-pill="04" class="vf-pill-tap inline-flex items-center justify-center gap-1.5 px-2.5 border border-subtle bg-surface-base hover:bg-surface-muted text-ink-secondary font-mono text-mono-sm ds-tabular">
+                    <span>04</span>
+                    <span class="font-sans font-medium">Summary</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chapter 01 -->
+            <article
+              id="chapter-01"
+              data-chapter="01"
+              class="vf-chapter-card rounded-lg border border-accent-primary bg-surface-base p-6 sm:p-8 min-h-[340px] flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent-soft border border-accent-border font-mono text-mono-sm text-accent-ink ds-tabular shrink-0">01</span>
+                    <h2 class="ds-heading-2 text-ink-primary">A customer messages late</h2>
+                  </div>
+                  <span data-chapter-badge="01" class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-accent-soft text-accent-ink border border-accent-border ds-tabular">Active</span>
+                </div>
+                <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                  At 8:42 PM, a regular buyer texts asking to move tomorrow's delivery to 3:00 PM — or a store manager requests a $180 discount before closing. Nobody has to stay glued to their phone.
+                </p>
+                <div class="mt-5 pt-4 border-t border-subtle grid grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-label-xs text-ink-muted">First Reply</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">Instant</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Missed Messages</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-activate-chapter="01"
+                  class="vf-pill-tap inline-flex items-center justify-center gap-2 border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 text-body-sm font-medium text-ink-primary"
+                >
+                  <span>Preview Step 01</span>
+                </button>
+                <span class="font-mono text-mono-sm text-ink-muted ds-tabular">After-Hours Inbox</span>
+              </div>
+            </article>
+
+            <!-- Chapter 02 -->
+            <article
+              id="chapter-02"
+              data-chapter="02"
+              class="vf-chapter-card rounded-lg border border-subtle bg-surface-base p-6 sm:p-8 min-h-[340px] flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-subtle border border-subtle font-mono text-mono-sm text-ink-primary ds-tabular shrink-0">02</span>
+                    <h2 class="ds-heading-2 text-ink-primary">The system checks stock &amp; rules</h2>
+                  </div>
+                  <span data-chapter-badge="02" class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-subtle text-ink-muted-on-subtle border border-subtle ds-tabular">Standby</span>
+                </div>
+                <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                  Before alerting you, the assistant automatically checks warehouse inventory, driver availability for the 3:00 PM slot, and your profit-margin guardrails so nothing violates company policy.
+                </p>
+                <div class="mt-5 pt-4 border-t border-subtle grid grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Rules Verified</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">4 Checks</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Pricing Mistakes</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">0</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-activate-chapter="02"
+                  class="vf-pill-tap inline-flex items-center justify-center gap-2 border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 text-body-sm font-medium text-ink-primary"
+                >
+                  <span>Preview Step 02</span>
+                </button>
+                <span class="font-mono text-mono-sm text-ink-muted ds-tabular">Stock &amp; Margin Safe</span>
+              </div>
+            </article>
+
+            <!-- Chapter 03 -->
+            <article
+              id="chapter-03"
+              data-chapter="03"
+              class="vf-chapter-card rounded-lg border border-subtle bg-surface-base p-6 sm:p-8 min-h-[340px] flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-subtle border border-subtle font-mono text-mono-sm text-ink-primary ds-tabular shrink-0">03</span>
+                    <h2 class="ds-heading-2 text-ink-primary">You approve in one tap</h2>
+                  </div>
+                  <span data-chapter-badge="03" class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-subtle text-ink-muted-on-subtle border border-subtle ds-tabular">Standby</span>
+                </div>
+                <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                  Instead of three spreadsheets and five phone calls, you get one calm action card with all the facts. Tap Approve or Decline once — the customer, driver, and invoice update together.
+                </p>
+                <div class="mt-5 pt-4 border-t border-subtle grid grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Approval Time</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">3 sec</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Manual Re-Entry</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">None</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-activate-chapter="03"
+                  class="vf-pill-tap inline-flex items-center justify-center gap-2 border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 text-body-sm font-medium text-ink-primary"
+                >
+                  <span>Preview Step 03</span>
+                </button>
+                <span class="font-mono text-mono-sm text-ink-muted ds-tabular">One-Tap Control</span>
+              </div>
+            </article>
+
+            <!-- Chapter 04 -->
+            <article
+              id="chapter-04"
+              data-chapter="04"
+              class="vf-chapter-card rounded-lg border border-subtle bg-surface-base p-6 sm:p-8 min-h-[340px] flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-subtle border border-subtle font-mono text-mono-sm text-ink-primary ds-tabular shrink-0">04</span>
+                    <h2 class="ds-heading-2 text-ink-primary">Daily summary lands at 7 PM</h2>
+                  </div>
+                  <span data-chapter-badge="04" class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-subtle text-ink-muted-on-subtle border border-subtle ds-tabular">Standby</span>
+                </div>
+                <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                  Every evening at 7:00 PM, a crisp summary lands with orders fulfilled, discounts approved, stock alerts handled, and today's true net profit — zero chasing staff for updates.
+                </p>
+                <div class="mt-5 pt-4 border-t border-subtle grid grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Evening Digest</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">7:00 PM</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-muted">Admin Time Saved</div>
+                    <div class="mt-1 font-mono text-mono-kpi text-ink-primary ds-tabular">11 hrs/wk</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  data-activate-chapter="04"
+                  class="vf-pill-tap inline-flex items-center justify-center gap-2 border border-subtle bg-surface-subtle hover:bg-surface-muted px-4 text-body-sm font-medium text-ink-primary"
+                >
+                  <span>Preview Step 04</span>
+                </button>
+                <span class="font-mono text-mono-sm text-ink-muted ds-tabular">Full Team Sync</span>
+              </div>
+            </article>
+
+            <!-- Post-Chapter Transition Card (keeps sticky playground pinned through Chapter 04) -->
+            <div class="hidden lg:flex flex-col justify-between rounded-lg border border-subtle bg-surface-muted-soft p-6 min-h-[440px] lg:min-h-[520px]">
+              <div>
+                <div class="font-mono text-mono-micro text-ink-muted-on-subtle uppercase">End of Storyboard</div>
+                <h3 class="mt-2 ds-heading-2 text-ink-primary">Ready to try it with your own workflows?</h3>
+                <p class="mt-3 text-body-md text-ink-secondary max-w-prose">
+                  Click any of the three everyday prompts in the app preview beside you, review the engineering proof below for your tech team, or book a guided walkthrough.
+                </p>
+              </div>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a href="#tech-team" class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-subtle px-5 text-body-sm font-medium text-ink-primary">
+                  For Your Tech Team
+                </a>
+                <a href="#consult" class="vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 text-body-sm font-medium text-ink-inverse">
+                  Book a Walkthrough
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Interactive "Chat-to-Action" App Preview (7 cols on lg) -->
+          <div class="lg:sticky lg:top-20 lg:col-span-7" data-surface="inverse">
+            <div
+              id="vektor-playground"
+              data-active-stage="01"
+              data-decision-state="pending"
+              class="rounded-lg bg-surface-inverse border border-dark-frame p-4 text-ink-inverse"
+            >
+              <!-- Bezel Top Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-inverse">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="relative inline-flex items-center justify-center w-3 h-3 shrink-0" aria-hidden="true">
+                    <span id="pg-beacon-ring" class="absolute inset-0 rounded-pill bg-status-success-on-dark ds-status-pulse"></span>
+                    <span id="pg-beacon-core" class="relative w-2 h-2 rounded-pill bg-status-success-on-dark"></span>
+                  </span>
+                  <span class="font-display font-semibold text-body-md text-ink-inverse whitespace-nowrap">Vektor Chat-to-Action</span>
+                  <span id="pg-chapter-readout" class="font-mono text-mono-sm text-ink-inverse-muted ds-tabular truncate">01 / 04 · Late Message</span>
+                </div>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="inline-flex items-center gap-1.5" title="Story progress">
+                    <svg class="w-7 h-7 shrink-0 -rotate-90" viewBox="0 0 32 32" aria-hidden="true">
+                      <circle cx="16" cy="16" r="12" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2.5" />
+                      <circle
+                        id="pg-chapter-ring"
+                        cx="16"
+                        cy="16"
+                        r="12"
+                        fill="none"
+                        stroke="#006AFF"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-dasharray="75.398"
+                        stroke-dashoffset="56.55"
+                      />
+                    </svg>
+                    <span id="pg-ring-pct" class="font-mono text-mono-micro text-ink-inverse-muted ds-tabular">25%</span>
+                  </div>
+
+                  <div
+                    id="pg-status-badge"
+                    aria-live="polite"
+                    class="inline-flex items-center gap-1.5 rounded-pill px-3 py-1 border border-inverse-strong bg-surface-inverse-raised font-mono text-mono-micro text-status-success-on-dark ds-tabular whitespace-nowrap"
+                  >
+                    <span id="pg-status-dot" class="w-1.5 h-1.5 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+                    <span id="pg-status-text">ONLINE · WATCHING INBOX</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stage Switcher Tabs + Prompt Buttons -->
+              <div class="mt-3 space-y-2.5">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="App preview step">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-stage-01"
+                    data-stage-tab="01"
+                    aria-selected="true"
+                    class="vf-pill-tap px-2.5 border border-inverse-strong bg-accent-on-dark-tint text-ink-inverse font-mono text-mono-sm ds-tabular flex items-center justify-center gap-1.5"
+                  >
+                    <span>01</span>
+                    <span class="font-sans font-medium">Inbox</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-stage-02"
+                    data-stage-tab="02"
+                    aria-selected="false"
+                    class="vf-pill-tap px-2.5 border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary font-mono text-mono-sm ds-tabular flex items-center justify-center gap-1.5"
+                  >
+                    <span>02</span>
+                    <span class="font-sans font-medium">Checks</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-stage-03"
+                    data-stage-tab="03"
+                    aria-selected="false"
+                    class="vf-pill-tap px-2.5 border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary font-mono text-mono-sm ds-tabular flex items-center justify-center gap-1.5"
+                  >
+                    <span>03</span>
+                    <span class="font-sans font-medium">Approve</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-stage-04"
+                    data-stage-tab="04"
+                    aria-selected="false"
+                    class="vf-pill-tap px-2.5 border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary font-mono text-mono-sm ds-tabular flex items-center justify-center gap-1.5"
+                  >
+                    <span>04</span>
+                    <span class="font-sans font-medium">Summary</span>
+                  </button>
+                </div>
+
+                <!-- 3 Everyday Prompt Buttons -->
+                <div class="pt-0.5">
+                  <div class="font-mono text-mono-micro text-ink-inverse-muted uppercase mb-1.5">Try an everyday message</div>
+                  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Try everyday prompt">
+                    <button
+                      type="button"
+                      data-prompt-btn="delivery"
+                      aria-pressed="true"
+                      class="vf-pill-tap px-3.5 text-body-sm font-medium bg-accent-on-dark-tint text-ink-inverse border border-inverse-strong"
+                    >
+                      "Move tomorrow's delivery to 3 PM"
+                    </button>
+                    <button
+                      type="button"
+                      data-prompt-btn="discount"
+                      aria-pressed="false"
+                      class="vf-pill-tap px-3.5 text-body-sm font-medium bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary border border-inverse"
+                    >
+                      "Staff requests $180 discount"
+                    </button>
+                    <button
+                      type="button"
+                      data-prompt-btn="summary"
+                      aria-pressed="false"
+                      class="vf-pill-tap px-3.5 text-body-sm font-medium bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary border border-inverse"
+                    >
+                      "Send me today's profit summary"
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recessed Interactive Inbox & Live Action Card Well (Curtain-Wipe Target) -->
+              <div class="mt-3 rounded-inner bg-surface-inverse-recessed border border-inverse p-3.5">
+                <div id="pg-stage-panel" class="vf-stage-panel">
+                  <div class="flex flex-wrap items-start justify-between gap-2.5 pb-2.5 border-b border-inverse">
+                    <div>
+                      <div id="pg-stage-title" class="ds-heading-3 text-ink-inverse">01 · Customer &amp; Staff Inbox</div>
+                      <p id="pg-stage-subtitle" class="mt-0.5 text-body-sm text-ink-inverse-secondary">Incoming request captured after hours with calm reply drafted.</p>
+                    </div>
+                    <span id="pg-scenario-pill" class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-inverse-raised border border-inverse text-accent-on-dark ds-tabular">Order #1042</span>
+                  </div>
+
+                  <!-- Dynamic Mini-UI Scene (Chat Bubble + Live Action Card) -->
+                  <div id="pg-stage-view" class="mt-3">
+                    <!-- Populated dynamically by app.js -->
+                  </div>
+
+                  <!-- Live Business Impact Strip -->
+                  <div class="mt-3 pt-3 border-t border-inverse grid grid-cols-3 gap-3">
+                    <div>
+                      <div class="text-label-xs text-ink-inverse-muted">Order / Item</div>
+                      <div id="pg-kpi-order" class="mt-0.5 font-mono text-mono-sm text-ink-inverse ds-tabular">#1042 · Slot</div>
+                    </div>
+                    <div>
+                      <div class="text-label-xs text-ink-inverse-muted">Rule Check</div>
+                      <div id="pg-kpi-rule" class="mt-0.5 font-mono text-mono-sm text-status-success-on-dark ds-tabular">Margin OK</div>
+                    </div>
+                    <div>
+                      <div class="text-label-xs text-ink-inverse-muted">Decision</div>
+                      <div id="pg-kpi-decision" class="mt-0.5 font-mono text-mono-sm text-status-warning-on-dark ds-tabular">Needs 1-Tap OK</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recessed Plain-English Activity Feed -->
+              <div class="mt-2.5 rounded-inner bg-surface-inverse-recessed border border-inverse p-3">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-inverse">
+                  <span class="font-mono text-mono-micro text-ink-inverse-muted uppercase">Live Action Timeline</span>
+                  <span id="pg-feed-status" class="font-mono text-mono-micro text-accent-on-dark ds-tabular">Auto-synced</span>
+                </div>
+                <div id="pg-activity-feed" class="vf-log-scroll mt-2 h-20 overflow-y-auto space-y-1 font-mono text-mono-sm ds-tabular" aria-live="polite">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02: For Your Tech Team · Architecture & SLA Proof (Oscilloscope + Regional Stress Drill) -->
+    <section id="tech-team" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm md:py-section-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Engineering Proof & Controls (5 cols) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+                For Your Tech Team · Architecture &amp; SLA Proof
+              </h2>
+              <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                While your operations team sees calm plain-English approvals, your engineers get deterministic execution, local-first CRDT edge sync, and multi-region failover built to survive 10x traffic bursts.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-subtle bg-surface-subtle divide-y divide-border-subtle">
+              <div class="p-4 flex items-center justify-between gap-3">
+                <span class="text-body-sm font-medium text-ink-primary">AI Agent Orchestration</span>
+                <span class="font-mono text-mono-sm text-ink-secondary ds-tabular">Bit-exact replay</span>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <span class="text-body-sm font-medium text-ink-primary">Local-First Edge Sync SDK</span>
+                <span class="font-mono text-mono-sm text-ink-secondary ds-tabular">0.4 ms local write</span>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <span class="text-body-sm font-medium text-ink-primary">Distributed Cloud SLA</span>
+                <span class="font-mono text-mono-sm text-ink-secondary ds-tabular">99.99% uptime</span>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <span class="text-body-sm font-medium text-ink-primary">Enterprise VPC &amp; Audit</span>
+                <span class="font-mono text-mono-sm text-ink-secondary ds-tabular">SOC 2 · Zero-Trust</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hardware Bezel with #vf-scope-canvas & Interactive Stress Controls (7 cols) -->
+          <div class="lg:col-span-7" data-surface="inverse">
+            <div
+              id="vektor-tech-console"
+              data-spike-state="nominal"
+              class="rounded-lg bg-surface-inverse border border-dark-frame p-4 sm:p-5 text-ink-inverse"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-inverse">
+                <div class="flex items-center gap-2.5">
+                  <span id="tech-beacon-dot" class="w-2.5 h-2.5 rounded-pill bg-status-success-on-dark shrink-0" aria-hidden="true"></span>
+                  <span class="font-display font-semibold text-body-md text-ink-inverse">Runtime Telemetry &amp; Spike Lab</span>
+                </div>
+                <div
+                  id="tech-status-badge"
+                  aria-live="polite"
+                  class="inline-flex items-center gap-1.5 rounded-pill px-3 py-1 border border-inverse-strong bg-surface-inverse-raised font-mono text-mono-micro text-status-success-on-dark ds-tabular whitespace-nowrap"
+                >
+                  <span id="tech-status-dot" class="w-1.5 h-1.5 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>
+                  <span id="tech-status-text">NOMINAL · 99.99% OK</span>
+                </div>
+              </div>
+
+              <!-- Region Switcher, Model Router & 10x Spike Button -->
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="inline-flex items-center gap-1 rounded-pill border border-inverse bg-surface-inverse-recessed p-1" role="group" aria-label="Edge region selector">
+                    <button type="button" data-region-btn="sgp-01" aria-pressed="true" class="min-h-tap-min px-3 rounded-pill font-mono text-mono-sm ds-tabular bg-accent-on-dark-tint text-ink-inverse border border-inverse-strong">sgp-01</button>
+                    <button type="button" data-region-btn="tok-02" aria-pressed="false" class="min-h-tap-min px-3 rounded-pill font-mono text-mono-sm ds-tabular text-ink-inverse-secondary hover:bg-surface-inverse-hover border border-transparent">tok-02</button>
+                    <button type="button" data-region-btn="fra-01" aria-pressed="false" class="min-h-tap-min px-3 rounded-pill font-mono text-mono-sm ds-tabular text-ink-inverse-secondary hover:bg-surface-inverse-hover border border-transparent">fra-01</button>
+                  </div>
+
+                  <div class="inline-flex items-center gap-1 rounded-pill border border-inverse bg-surface-inverse-recessed p-1" role="group" aria-label="Model router policy">
+                    <button type="button" data-router-btn="deterministic" aria-pressed="true" class="min-h-tap-min px-3 rounded-pill text-body-sm font-medium bg-surface-inverse-active text-ink-inverse border border-inverse-strong">Deterministic</button>
+                    <button type="button" data-router-btn="multi-model" aria-pressed="false" class="min-h-tap-min px-3 rounded-pill text-body-sm font-medium text-ink-inverse-secondary hover:bg-surface-inverse-hover border border-transparent">Multi-Model</button>
+                  </div>
+                </div>
+
+                <button
+                  id="pg-spike-btn"
+                  type="button"
+                  class="vf-pill-tap inline-flex items-center justify-center gap-2 px-4 border border-inverse-strong bg-surface-inverse-raised hover:bg-surface-inverse-hover text-status-warning-on-dark font-mono text-mono-sm ds-tabular whitespace-nowrap"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M11 2L4.5 11H10l-1 7 6.5-9H10l1-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  </svg>
+                  <span id="pg-spike-btn-label">Simulate 10x Spike</span>
+                </button>
+              </div>
+
+              <!-- 2x-DPI Multi-Channel Oscilloscope & FFT Canvas Well -->
+              <div class="mt-3 rounded-inner bg-surface-inverse-recessed border border-inverse p-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-inverse">
+                  <span class="font-mono text-mono-micro text-ink-inverse-muted uppercase">Oscilloscope · 3-Ch &amp; FFT Spectrum</span>
+                  <div class="flex items-center gap-3 font-mono text-mono-micro ds-tabular">
+                    <span class="inline-flex items-center gap-1 text-accent-on-dark"><span class="w-1.5 h-1.5 rounded-pill bg-accent-on-dark" aria-hidden="true"></span>p50</span>
+                    <span class="inline-flex items-center gap-1 text-status-success-on-dark"><span class="w-1.5 h-1.5 rounded-pill bg-status-success-on-dark" aria-hidden="true"></span>sync</span>
+                    <span class="inline-flex items-center gap-1 text-status-warning-on-dark"><span class="w-1.5 h-1.5 rounded-pill bg-status-warning-on-dark" aria-hidden="true"></span>queue</span>
+                  </div>
+                </div>
+                <canvas id="vf-scope-canvas" aria-hidden="true" class="block w-full h-[136px] mt-2"></canvas>
+
+                <!-- Live Technical Telemetry KPIs -->
+                <div class="mt-3 pt-3 border-t border-inverse grid grid-cols-3 gap-3">
+                  <div>
+                    <div class="text-label-xs text-ink-inverse-muted">P99 Latency</div>
+                    <div id="tech-kpi-latency" class="mt-0.5 font-mono text-mono-kpi text-ink-inverse ds-tabular">14 ms</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-inverse-muted">Throughput</div>
+                    <div id="tech-kpi-rps" class="mt-0.5 font-mono text-mono-kpi text-ink-inverse ds-tabular">1,240 req/s</div>
+                  </div>
+                  <div>
+                    <div class="text-label-xs text-ink-inverse-muted">Packet Drop</div>
+                    <div id="tech-kpi-drop" class="mt-0.5 font-mono text-mono-kpi text-status-success-on-dark ds-tabular">0.00%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recessed Technical Streaming Log -->
+              <div class="mt-3 rounded-inner bg-surface-inverse-recessed border border-inverse p-3">
+                <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-inverse">
+                  <span class="font-mono text-mono-micro text-ink-inverse-muted uppercase">Edge POP Execution Trace</span>
+                  <span id="tech-log-pop" class="font-mono text-mono-sm text-accent-on-dark ds-tabular">POP: sgp-01 · Deterministic</span>
+                </div>
+                <div id="tech-log-output" class="vf-log-scroll mt-2 h-24 overflow-y-auto space-y-1 font-mono text-mono-sm ds-tabular" aria-live="polite">
+                  <!-- Populated by app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 03: Plain-English SaaS Plans (Subtle Stone Surface) -->
+    <section id="pricing" class="bg-surface-subtle border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm md:py-section-py-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+              Simple Plans That Grow With Your Team
+            </h2>
+            <p class="mt-3 text-body-md text-ink-secondary max-w-prose">
+              Start free with one workflow, upgrade as daily volume grows, or add a dedicated engineering pod to connect custom legacy software.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-1 rounded-pill border border-subtle bg-surface-base p-1 shrink-0 self-start md:self-auto" role="group" aria-label="Billing interval">
+            <button type="button" data-billing-btn="monthly" aria-pressed="true" class="min-h-tap-min px-4 rounded-pill text-body-sm font-medium bg-ink-primary text-ink-inverse">Monthly</button>
+            <button type="button" data-billing-btn="annual" aria-pressed="false" class="min-h-tap-min px-4 rounded-pill text-body-sm font-medium text-ink-secondary hover:text-ink-primary">Annual (-15%)</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Tier 1: Sandbox -->
+          <div class="rounded-lg border border-subtle bg-surface-base p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-3 text-ink-primary">Starter</h3>
+                <span class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-subtle border border-subtle text-ink-muted-on-subtle">Free</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span data-plan-price="sandbox" class="font-display font-bold text-heading-1 text-ink-primary ds-tabular">$0</span>
+                <span class="text-body-sm text-ink-muted">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                Test after-hours customer replies and one-tap approvals on a single store or team inbox.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-body-sm text-ink-secondary border-t border-subtle pt-5">
+                <li class="flex items-center justify-between gap-2">
+                  <span>Automated updates</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">50,000 / mo</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Connected locations</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">1 Branch</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Activity history</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">7 days</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-plan="Starter ($0/mo)"
+              data-select-track="Late Customer Messages"
+              class="vf-pill-cta mt-7 w-full inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 text-body-sm font-medium text-ink-primary"
+            >
+              Start Free
+            </button>
+          </div>
+
+          <!-- Tier 2: Team Pro -->
+          <div class="rounded-lg border border-accent-primary bg-surface-base p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-3 text-ink-primary">Team Pro</h3>
+                <span class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-accent-soft border border-accent-border text-accent-ink">Most Popular</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span data-plan-price="pro" class="font-display font-bold text-heading-1 text-ink-primary ds-tabular">$149</span>
+                <span class="text-body-sm text-ink-muted">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                Connect customer chat, warehouse stock checks, one-tap manager approvals, and 7 PM profit summaries.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-body-sm text-ink-secondary border-t border-subtle pt-5">
+                <li class="flex items-center justify-between gap-2">
+                  <span>Automated updates</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">2,000,000 / mo</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Connected locations</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">Unlimited</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Activity history</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">30 days</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-plan="Team Pro ($149/mo)"
+              data-select-track="Order & Pricing Approvals"
+              class="vf-pill-cta mt-7 w-full inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover active:bg-accent-active px-5 text-body-sm font-medium text-ink-inverse"
+            >
+              Choose Team Pro
+            </button>
+          </div>
+
+          <!-- Tier 3: Scale Cluster -->
+          <div class="rounded-lg border border-subtle bg-surface-base p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-3 text-ink-primary">Scale + Pod</h3>
+                <span class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-subtle border border-subtle text-ink-muted-on-subtle">Custom</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span data-plan-price="scale" class="font-display font-bold text-heading-1 text-ink-primary ds-tabular">$590</span>
+                <span class="text-body-sm text-ink-muted">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                Dedicated infrastructure, private company data hosting, and hands-on engineering support for custom tools.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-body-sm text-ink-secondary border-t border-subtle pt-5">
+                <li class="flex items-center justify-between gap-2">
+                  <span>Automated updates</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">15,000,000 / mo</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Hosting isolation</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">Private Cloud</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                  <span>Activity history</span>
+                  <span class="font-mono text-mono-sm text-ink-primary ds-tabular">365 days</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-plan="Scale + Pod ($590/mo)"
+              data-select-track="Branch Stock & Sync"
+              class="vf-pill-cta mt-7 w-full inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 text-body-sm font-medium text-ink-primary"
+            >
+              Scope Scale + Pod
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 04: 4-Field Walkthrough & Custom Engineering Pod Form (Muted Stone Surface) -->
+    <section id="consult" class="bg-surface-muted border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm md:py-section-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left Brief -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+                Book a Custom Walkthrough
+              </h2>
+              <p class="mt-4 text-body-md text-ink-secondary max-w-prose">
+                Tell us which manual routine slows your team down most. Our product specialists and engineers will show you a live setup tailored to your actual tools.
+              </p>
+            </div>
+
+            <div class="rounded-lg border border-subtle bg-surface-base p-5 space-y-4">
+              <div class="flex items-center justify-between gap-3 pb-3 border-b border-subtle">
+                <span class="text-body-sm font-medium text-ink-secondary">Selected Plan</span>
+                <span id="consult-selected-plan" class="font-mono text-mono-sm text-accent-ink ds-tabular">Team Pro ($149/mo)</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-body-sm text-ink-secondary">Direct Desk</span>
+                <a href="mailto:hello@vektorfoundry.dev" class="inline-flex items-center min-h-tap-min font-mono text-mono-sm text-ink-primary hover:text-accent-ink underline underline-offset-4">hello@vektorfoundry.dev</a>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-body-sm text-ink-secondary">Reply Time</span>
+                <span class="font-mono text-mono-sm text-ink-primary ds-tabular">&lt; 1 business day</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-body-sm text-ink-secondary">Setup Pace</span>
+                <span class="font-mono text-mono-sm text-ink-primary ds-tabular">2-week launch</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4-Field Consultation Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-lg border border-subtle bg-surface-base p-6 sm:p-8">
+              <form id="pod-consult-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="field-email" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                      Work Email
+                    </label>
+                    <input
+                      id="field-email"
+                      name="email"
+                      type="email"
+                      required
+                      autocomplete="email"
+                      placeholder="alex@company.dev"
+                      class="vf-input w-full px-4"
+                      aria-describedby="error-email"
+                    />
+                    <p id="error-email" class="mt-1.5 text-body-sm text-status-danger-ink hidden" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <label for="field-org" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                      Your Name &amp; Business
+                    </label>
+                    <input
+                      id="field-org"
+                      name="org"
+                      type="text"
+                      required
+                      autocomplete="organization"
+                      placeholder="Maya Lin · Meridian Supply"
+                      class="vf-input w-full px-4"
+                      aria-describedby="error-org"
+                    />
+                    <p id="error-org" class="mt-1.5 text-body-sm text-status-danger-ink hidden" role="alert"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="field-track" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    First Routine to Automate
+                  </label>
+                  <select
+                    id="field-track"
+                    name="track"
+                    class="vf-input w-full px-4"
+                  >
+                    <option value="Late Customer Messages">Late Customer Messages</option>
+                    <option value="Order &amp; Pricing Approvals">Order &amp; Pricing Approvals</option>
+                    <option value="Branch Stock &amp; Sync">Branch Stock &amp; Sync</option>
+                    <option value="Daily Profit &amp; Staff Reports">Daily Profit &amp; Staff Reports</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="field-brief" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    What Would You Like to Simplify?
+                  </label>
+                  <textarea
+                    id="field-brief"
+                    name="brief"
+                    rows="3"
+                    required
+                    placeholder="Share your team size, current tools, or the bottlenecks you want off your plate..."
+                    class="vf-input w-full px-4 py-3"
+                    aria-describedby="error-brief"
+                  ></textarea>
+                  <p id="error-brief" class="mt-1.5 text-body-sm text-status-danger-ink hidden" role="alert"></p>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover active:bg-accent-active px-7 text-body-sm font-medium text-ink-inverse"
+                  >
+                    Book My Walkthrough
+                  </button>
+                  <span class="text-body-sm text-ink-muted">No hard pitch — just a live workflow demo.</span>
+                </div>
+              </form>
+
+              <!-- Form Confirmation State -->
+              <div id="consult-success" class="hidden rounded-md border border-status-success-border bg-status-success-soft p-6 space-y-4" aria-live="polite">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-mono-micro rounded-pill px-2.5 py-1 bg-surface-base border border-status-success-border text-status-success-ink ds-tabular">REQUEST LOGGED</span>
+                  <span id="consult-ref-id" class="font-mono text-mono-sm text-status-success-ink ds-tabular">REF: VF-POD-4082</span>
+                </div>
+                <div>
+                  <h3 class="ds-heading-3 text-ink-primary">Walkthrough request received</h3>
+                  <p id="consult-summary" class="mt-1.5 text-body-sm text-ink-secondary">
+                    We will reply within one business day with a custom walkthrough link.
+                  </p>
+                </div>
+                <button
+                  id="consult-reset-btn"
+                  type="button"
+                  class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-subtle px-5 text-body-sm font-medium text-ink-primary"
+                >
+                  Send Another Request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Matte-Black Hardware Footer -->
+  <footer class="bg-surface-inverse text-ink-inverse border-t border-dark-frame" data-surface="inverse">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-inverse">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="7" fill="#0B0A0A" stroke="rgba(255,255,255,0.28)" />
+              <path d="M7.5 9.5L14 19.5L20.5 9.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="14" cy="9" r="2.2" fill="#60A5FA" />
+            </svg>
+            <span class="font-display font-bold text-heading-3 text-ink-inverse">Vektor Foundry</span>
+          </div>
+          <p class="text-body-sm text-ink-inverse-secondary max-w-prose">
+            Calm business automation paired with engineering-grade reliability.
+          </p>
+          <div class="font-mono text-mono-sm text-ink-inverse-muted ds-tabular">
+            vektorfoundry.dev · hello@vektorfoundry.dev
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2">
+          <div class="font-mono text-mono-micro text-ink-inverse-muted uppercase">Sections</div>
+          <div class="grid grid-cols-2 gap-1.5 text-body-sm">
+            <a href="#chapter-01" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">01 Late Message</a>
+            <a href="#chapter-02" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">02 Rule Checks</a>
+            <a href="#chapter-03" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">03 1-Tap Approve</a>
+            <a href="#chapter-04" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">04 7 PM Summary</a>
+            <a href="#tech-team" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">Tech Specs</a>
+            <a href="#pricing" class="inline-flex items-center min-h-tap-min text-ink-inverse-secondary hover:text-ink-inverse">Pricing</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2">
+          <div class="font-mono text-mono-micro text-ink-inverse-muted uppercase">Archetype</div>
+          <p class="text-body-sm text-ink-inverse-secondary">
+            04 · Split-Canvas Storyboard
+          </p>
+          <a href="../" class="vf-pill-tap inline-flex items-center justify-center border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover px-4 text-body-sm font-medium text-ink-inverse">
+            Compare All 5 Mockups
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-body-sm text-ink-inverse-muted">
+        <span>&copy; 2026 Vektor Foundry. Interactive preview built for live evaluation.</span>
+        <span class="font-mono text-mono-micro ds-tabular">sgp-01 · tok-02 · fra-01</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ctrl+K / / Quick-Jump Command Palette Modal -->
+  <div id="cmd-palette-modal" class="fixed inset-0 z-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title">
+    <div id="cmd-palette-scrim" class="absolute inset-0 bg-surface-scrim"></div>
+    <div class="relative z-raised flex items-start justify-center pt-16 sm:pt-24 px-4">
+      <div class="w-full max-w-xl rounded-lg border border-subtle bg-surface-base p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-subtle">
+          <div>
+            <h2 id="cmd-palette-title" class="ds-heading-4 text-ink-primary">Quick Jump</h2>
+            <p class="text-label-xs text-ink-muted">Try a chat prompt, jump to a story step, or view plans.</p>
+          </div>
+          <button
+            id="cmd-palette-close"
+            type="button"
+            aria-label="Close command palette"
+            class="inline-flex items-center justify-center min-h-tap-min min-w-tap-min px-3 rounded-pill border border-subtle bg-surface-subtle hover:bg-surface-muted font-mono text-mono-sm text-ink-primary"
+          >
+            Esc
+          </button>
+        </div>
+
+        <div class="mt-3">
+          <label for="cmd-palette-input" class="sr-only">Filter commands</label>
+          <input
+            id="cmd-palette-input"
+            type="text"
+            placeholder="Try 'chat', 'delivery', 'discount', 'tech', or 'plans'..."
+            autocomplete="off"
+            class="vf-input w-full px-4"
+          />
+        </div>
+
+        <div id="cmd-palette-list" role="listbox" aria-label="Available commands" class="mt-3 max-h-72 overflow-y-auto divide-y divide-border-subtle border-t border-subtle">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

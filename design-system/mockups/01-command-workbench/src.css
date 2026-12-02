@@ -1,0 +1,121 @@
+@import '../../tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  section[id] {
+    scroll-margin-top: var(--ds-layout-header-height);
+  }
+}
+
+@layer components {
+  .vf-pill-cta {
+    min-height: var(--ds-layout-cta-height);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-pill-cta:active:not(:disabled) {
+    transform: translateY(var(--ds-state-press-y));
+  }
+
+  .vf-pill-tap {
+    min-height: var(--ds-layout-tap-min);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-pill-tap:active:not(:disabled) {
+    transform: translateY(var(--ds-state-press-y));
+  }
+
+  .vf-input {
+    min-height: var(--ds-layout-tap-min);
+    border-radius: var(--ds-radius-md);
+    border: 1px solid var(--ds-border-subtle);
+    background-color: var(--ds-surface-input);
+    color: var(--ds-ink-primary);
+    transition-property: border-color, background-color;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-input::placeholder {
+    color: var(--ds-ink-muted-on-subtle);
+  }
+
+  .vf-input:focus {
+    background-color: var(--ds-surface-base);
+    border-color: var(--ds-accent-primary);
+  }
+
+  .vf-input:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .vf-input-invalid {
+    border-color: var(--ds-status-danger-border);
+    background-color: var(--ds-status-danger-soft);
+  }
+
+  /* Floating Desktop Scroll-Spy Step-Rail */
+  .vf-step-rail {
+    background-color: var(--ds-surface-glass);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: var(--ds-radius-pill);
+  }
+
+  .vf-step-indicator {
+    will-change: transform, width;
+  }
+
+  /* Scrubbed Horizontal Rack Progress Rail */
+  .vf-rack-progress-fill {
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    will-change: transform;
+  }
+
+  /* Hold-to-Approve Button Progress Track */
+  .vf-hold-progress {
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  /* Progressive Staggered Reveals (never stuck invisible) */
+  .js-anim-ready .vf-reveal-card:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .vf-reveal-card {
+    transition-property: opacity, transform, border-color;
+    transition-duration: var(--ds-motion-duration-enter), var(--ds-motion-duration-enter), var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+    transition-delay: var(--vf-stagger, 0ms), var(--vf-stagger, 0ms), 0ms;
+  }
+
+  .vf-reveal-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim-ready .vf-reveal-card:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vf-reveal-card {
+    transition: none;
+  }
+}

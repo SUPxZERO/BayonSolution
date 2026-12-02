@@ -1,0 +1,186 @@
+@import '../../tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    scrollbar-color: var(--ds-border-strong) var(--ds-surface-subtle);
+    scrollbar-width: thin;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--ds-layout-header-height);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--ds-accent-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ds-surface-subtle);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ds-border-strong);
+    border-radius: var(--ds-radius-pill);
+    border: 2px solid var(--ds-surface-subtle);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ds-ink-muted-on-subtle);
+  }
+}
+
+@layer components {
+  .vf-blueprint-grid {
+    background-color: var(--ds-surface-subtle);
+    background-image:
+      linear-gradient(to right, rgb(var(--ds-border-subtle-rgb) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--ds-border-subtle-rgb) / 0.45) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: top center;
+  }
+
+  .vf-pill-cta {
+    min-height: var(--ds-layout-cta-height);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-pill-cta:active:not(:disabled) {
+    transform: translateY(var(--ds-state-press-y));
+  }
+
+  .vf-pill-tap {
+    min-height: var(--ds-layout-tap-min);
+    border-radius: var(--ds-radius-pill);
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-pill-tap:active:not(:disabled) {
+    transform: translateY(var(--ds-state-press-y));
+  }
+
+  .vf-input {
+    min-height: var(--ds-layout-tap-min);
+    border-radius: var(--ds-radius-md);
+    border: 1px solid var(--ds-border-subtle);
+    background-color: var(--ds-surface-input);
+    color: var(--ds-ink-primary);
+    transition-property: border-color, background-color;
+    transition-duration: var(--ds-motion-duration-fast);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-input::placeholder {
+    color: var(--ds-ink-muted-on-subtle);
+  }
+
+  .vf-input:focus {
+    background-color: var(--ds-surface-base);
+    border-color: var(--ds-accent-primary);
+  }
+
+  .vf-input:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .vf-input-invalid {
+    border-color: var(--ds-status-danger-fill);
+    background-color: var(--ds-status-danger-soft);
+  }
+
+  .vf-topology-card {
+    transition-property: border-color, background-color;
+    transition-duration: var(--ds-motion-duration-medium);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-topology-card[data-lit='true'] {
+    border-color: var(--ds-accent-primary);
+  }
+
+  .vf-topology-tag {
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ds-motion-duration-medium);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-topology-card[data-lit='true'] .vf-topology-tag {
+    background-color: var(--ds-accent-soft);
+    border-color: var(--ds-accent-border);
+    color: var(--ds-accent-ink);
+  }
+
+  .vf-topology-dot {
+    transition-property: background-color, border-color, transform;
+    transition-duration: var(--ds-motion-duration-medium);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-topology-card[data-lit='true'] .vf-topology-dot {
+    background-color: var(--ds-accent-primary);
+    border-color: var(--ds-accent-primary);
+  }
+
+  .vf-check-pill {
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--ds-motion-duration-medium);
+    transition-timing-function: var(--ds-motion-ease);
+  }
+
+  .vf-topology-card[data-lit='true'] .vf-check-pill {
+    background-color: var(--ds-status-success-soft);
+    border-color: var(--ds-status-success-border);
+    color: var(--ds-status-success-ink);
+  }
+
+  .vf-parallax-card {
+    will-change: transform;
+  }
+
+  @media (max-width: 1023px) {
+    .vf-parallax-card {
+      transform: none !important;
+      will-change: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vf-parallax-card {
+      transform: none !important;
+      will-change: auto;
+    }
+
+    .vf-topology-card,
+    .vf-topology-tag,
+    .vf-topology-dot,
+    .vf-pill-cta,
+    .vf-pill-tap,
+    .vf-input {
+      transition: none;
+    }
+  }
+}

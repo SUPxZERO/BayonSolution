@@ -1,0 +1,469 @@
+/* ============================================================================
+   Operational Command Design System — CSS Custom Properties & Reusable Motifs
+   Source lineage: Concept 02 (Shop-Floor Command), domain-agnostic 2-tier system
+   ============================================================================ */
+
+:root {
+  /* 1. Surfaces & Inverse Ladder */
+  --ds-surface-base: #FFFFFF;
+  --ds-surface-base-rgb: 255 255 255;
+  --ds-surface-subtle: #F7F5F2;
+  --ds-surface-subtle-rgb: 247 245 242;
+  --ds-surface-muted: #EDE9E3;
+  --ds-surface-muted-rgb: 237 233 227;
+  --ds-surface-muted-soft: rgba(237, 233, 227, 0.55);
+  --ds-surface-glass: rgba(255, 255, 255, 0.95);
+  --ds-surface-input: rgba(247, 245, 242, 0.65);
+  --ds-surface-scrim: rgba(20, 19, 18, 0.56);
+
+  --ds-surface-inverse: #161514;
+  --ds-surface-inverse-rgb: 22 21 20;
+  --ds-surface-inverse-recessed: #0B0A0A;
+  --ds-surface-inverse-recessed-rgb: 11 10 10;
+  --ds-surface-inverse-raised: rgba(255, 255, 255, 0.06);
+  --ds-surface-inverse-hover: rgba(255, 255, 255, 0.12);
+  --ds-surface-inverse-active: rgba(255, 255, 255, 0.16);
+
+  /* Inks */
+  --ds-ink-primary: #141312;
+  --ds-ink-primary-rgb: 20 19 18;
+  --ds-ink-secondary: #4A4744;
+  --ds-ink-secondary-rgb: 74 71 68;
+  --ds-ink-muted: #76716B;
+  --ds-ink-muted-rgb: 118 113 107;
+  --ds-ink-muted-on-subtle: #66615B;
+  --ds-ink-muted-on-subtle-rgb: 102 97 91;
+  --ds-ink-inverse: #FFFFFF;
+  --ds-ink-inverse-rgb: 255 255 255;
+  --ds-ink-inverse-secondary: rgba(255, 255, 255, 0.80);
+  --ds-ink-inverse-muted: rgba(255, 255, 255, 0.68);
+
+  /* Borders */
+  --ds-border-subtle: #DDD8D0;
+  --ds-border-subtle-rgb: 221 216 208;
+  --ds-border-strong: #C4BEB4;
+  --ds-border-strong-rgb: 196 190 180;
+  --ds-border-dark-frame: #141312;
+  --ds-border-dark-frame-rgb: 20 19 18;
+  --ds-border-inverse: rgba(255, 255, 255, 0.16);
+  --ds-border-inverse-strong: rgba(255, 255, 255, 0.28);
+
+  /* 2. Accent & 4-Status x 5-Role Matrix */
+  --ds-accent-primary: #006AFF;
+  --ds-accent-primary-rgb: 0 106 255;
+  --ds-accent-hover: #0052CC;
+  --ds-accent-hover-rgb: 0 82 204;
+  --ds-accent-active: #0041A3;
+  --ds-accent-active-rgb: 0 65 163;
+  --ds-accent-ink: #0052CC;
+  --ds-accent-ink-rgb: 0 82 204;
+  --ds-accent-soft: #E6F0FF;
+  --ds-accent-soft-rgb: 230 240 255;
+  --ds-accent-border: #99C2FF;
+  --ds-accent-border-rgb: 153 194 255;
+  --ds-accent-on-dark: #60A5FA;
+  --ds-accent-on-dark-rgb: 96 165 250;
+  --ds-accent-on-dark-tint: rgba(0, 106, 255, 0.25);
+
+  --ds-status-success-fill: #15803D;
+  --ds-status-success-fill-rgb: 21 128 61;
+  --ds-status-success-ink: #166534;
+  --ds-status-success-ink-rgb: 22 101 52;
+  --ds-status-success-soft: #ECFDF3;
+  --ds-status-success-soft-rgb: 236 253 243;
+  --ds-status-success-border: #86EFAC;
+  --ds-status-success-border-rgb: 134 239 172;
+  --ds-status-success-on-dark: #4ADE80;
+  --ds-status-success-on-dark-rgb: 74 222 128;
+
+  --ds-status-warning-fill: #B45309;
+  --ds-status-warning-fill-rgb: 180 83 9;
+  --ds-status-warning-ink: #92400E;
+  --ds-status-warning-ink-rgb: 146 64 14;
+  --ds-status-warning-soft: #FEF3C7;
+  --ds-status-warning-soft-rgb: 254 243 199;
+  --ds-status-warning-border: #FCD34D;
+  --ds-status-warning-border-rgb: 252 211 77;
+  --ds-status-warning-on-dark: #FBBF24;
+  --ds-status-warning-on-dark-rgb: 251 191 36;
+
+  --ds-status-danger-fill: #B83200;
+  --ds-status-danger-fill-rgb: 184 50 0;
+  --ds-status-danger-hover: #962800;
+  --ds-status-danger-hover-rgb: 150 40 0;
+  --ds-status-danger-ink: #B83200;
+  --ds-status-danger-ink-rgb: 184 50 0;
+  --ds-status-danger-soft: #FFF1EB;
+  --ds-status-danger-soft-rgb: 255 241 235;
+  --ds-status-danger-border: #FDBA9A;
+  --ds-status-danger-border-rgb: 253 186 154;
+  --ds-status-danger-graphic: #FF4C00;
+  --ds-status-danger-graphic-rgb: 255 76 0;
+  --ds-status-danger-on-dark: #FF8A5B;
+  --ds-status-danger-on-dark-rgb: 255 138 91;
+
+  --ds-status-info-fill: #0052CC;
+  --ds-status-info-fill-rgb: 0 82 204;
+  --ds-status-info-ink: #0052CC;
+  --ds-status-info-ink-rgb: 0 82 204;
+  --ds-status-info-soft: #E6F0FF;
+  --ds-status-info-soft-rgb: 230 240 255;
+  --ds-status-info-border: #99C2FF;
+  --ds-status-info-border-rgb: 153 194 255;
+  --ds-status-info-on-dark: #93C5FD;
+  --ds-status-info-on-dark-rgb: 147 197 253;
+
+  /* 3. Concentric Radius Scale */
+  --ds-radius-none: 0px;
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-inner: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-pill: 9999px;
+
+  /* 4. Typography Families, Tracking, Scale & Measure */
+  --ds-font-display: 'Outfit', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+  --ds-font-sans: 'Work Sans', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', 'Noto Sans Khmer', ui-monospace, SFMono-Regular, monospace;
+
+  --ds-tracking-display: -0.03em;
+  --ds-tracking-mono-micro: 0.04em;
+
+  --ds-text-display-hero: 52px;
+  --ds-text-display-hero-mobile: 30px;
+  --ds-leading-display-hero: 1.06;
+
+  --ds-text-heading-1: 36px;
+  --ds-text-heading-1-mobile: 30px;
+  --ds-leading-heading-1: 1.12;
+
+  --ds-text-heading-2: 24px;
+  --ds-leading-heading-2: 1.25;
+
+  --ds-text-heading-3: 20px;
+  --ds-leading-heading-3: 1.3;
+
+  --ds-text-heading-4: 16px;
+  --ds-leading-heading-4: 1.4;
+
+  --ds-text-body-lg: 18px;
+  --ds-leading-body-lg: 1.6;
+
+  --ds-text-body-md: 16px;
+  --ds-leading-body-md: 1.6;
+
+  --ds-text-body-sm: 14px;
+  --ds-leading-body-sm: 1.5;
+
+  --ds-text-label-xs: 12px;
+  --ds-leading-label-xs: 1.35;
+
+  --ds-text-mono-kpi: 20px;
+  --ds-leading-mono-kpi: 1.2;
+
+  --ds-text-mono-sm: 12px;
+  --ds-leading-mono-sm: 1.35;
+
+  --ds-text-mono-micro: 11px;
+  --ds-leading-mono-micro: 1.25;
+
+  --ds-measure-prose: 65ch;
+  --ds-measure-headline: 24ch;
+
+  /* 5. States, Focus & Selection */
+  --ds-state-disabled-bg: #EDE9E3;
+  --ds-state-disabled-bg-rgb: 237 233 227;
+  --ds-state-disabled-bg-inverse: rgba(255, 255, 255, 0.06);
+  --ds-state-disabled-ink: #66615B;
+  --ds-state-disabled-ink-rgb: 102 97 91;
+  --ds-state-disabled-ink-inverse: rgba(255, 255, 255, 0.40);
+  --ds-state-disabled-border: #DDD8D0;
+  --ds-state-disabled-border-rgb: 221 216 208;
+  --ds-state-disabled-border-inverse: rgba(255, 255, 255, 0.12);
+  --ds-state-press-y: 1px;
+
+  --ds-focus-ring: #006AFF;
+  --ds-focus-ring-rgb: 0 106 255;
+  --ds-focus-ring-inverse: #60A5FA;
+  --ds-focus-ring-inverse-rgb: 96 165 250;
+  --ds-focus-width: 2px;
+  --ds-focus-offset: 2px;
+
+  --ds-selection-bg: #E6F0FF;
+  --ds-selection-bg-rgb: 230 240 255;
+  --ds-selection-ink: #141312;
+  --ds-selection-ink-rgb: 20 19 18;
+
+  /* 6. Spacing, Layout, Z-Index & Motion */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-14: 56px;
+  --ds-space-16: 64px;
+  --ds-space-20: 80px;
+  --ds-space-24: 96px;
+
+  --ds-layout-container-max: 1280px;
+  --ds-layout-container-narrow: 768px;
+  --ds-layout-header-height: 64px;
+  --ds-layout-tap-min: 44px;
+  --ds-layout-cta-height: 48px;
+  --ds-layout-tile-min: 88px;
+  --ds-layout-section-py-sm: 56px;
+  --ds-layout-section-py-lg: 80px;
+  --ds-layout-hero-py-sm: 40px;
+  --ds-layout-hero-py-lg: 64px;
+
+  --ds-breakpoint-xs: 320px;
+  --ds-breakpoint-sm: 640px;
+  --ds-breakpoint-md: 768px;
+  --ds-breakpoint-lg: 1024px;
+  --ds-breakpoint-xl: 1280px;
+  --ds-breakpoint-2xl: 1440px;
+
+  --ds-z-base: 0;
+  --ds-z-raised: 10;
+  --ds-z-dropdown: 30;
+  --ds-z-sticky: 40;
+  --ds-z-drawer: 50;
+  --ds-z-modal: 60;
+  --ds-z-toast: 70;
+
+  --ds-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-motion-duration-fast: 150ms;
+  --ds-motion-duration-medium: 280ms;
+  --ds-motion-duration-enter: 420ms;
+  --ds-motion-duration-pulse: 1800ms;
+
+  /* 7. Concept 02 Compatibility Alias CSS Variables */
+  --ds-alias-canvas: var(--ds-surface-base);
+  --ds-alias-stone: var(--ds-surface-subtle);
+  --ds-alias-panel: var(--ds-surface-muted);
+  --ds-alias-hardware: var(--ds-surface-inverse);
+  --ds-alias-ink: var(--ds-ink-primary);
+  --ds-alias-ink-secondary: var(--ds-ink-secondary);
+  --ds-alias-ink-muted: var(--ds-ink-muted);
+  --ds-alias-electric: var(--ds-accent-primary);
+  --ds-alias-electric-hover: var(--ds-accent-hover);
+  --ds-alias-electric-ink: var(--ds-accent-ink);
+  --ds-alias-electric-soft: var(--ds-accent-soft);
+  --ds-alias-signal: var(--ds-status-danger-graphic);
+  --ds-alias-signal-ink: var(--ds-status-danger-ink);
+  --ds-alias-signal-fill: var(--ds-status-danger-fill);
+  --ds-alias-safe: var(--ds-status-success-fill);
+  --ds-alias-amber: var(--ds-status-warning-fill);
+  --ds-alias-rule: var(--ds-border-subtle);
+  --ds-alias-tile: var(--ds-radius-md);
+  --ds-alias-frame: var(--ds-radius-lg);
+}
+
+/* Base Defaults */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ds-surface-base);
+  color: var(--ds-ink-primary);
+  font-family: var(--ds-font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--ds-surface-base);
+  color: var(--ds-ink-primary);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-body-md);
+  line-height: var(--ds-leading-body-md);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--ds-selection-bg);
+  color: var(--ds-selection-ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--ds-font-display);
+  letter-spacing: var(--ds-tracking-display);
+}
+
+:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-offset);
+}
+
+.bg-surface-inverse :focus-visible,
+.bg-surface-inverse-recessed :focus-visible,
+[data-surface="inverse"] :focus-visible {
+  outline-color: var(--ds-focus-ring-inverse);
+}
+
+/* Typography Helper Classes (lock line-height & tracking across breakpoints) */
+.ds-display-hero {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-display-hero-mobile);
+  line-height: var(--ds-leading-display-hero);
+  letter-spacing: var(--ds-tracking-display);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .ds-display-hero {
+    font-size: var(--ds-text-display-hero);
+  }
+}
+
+.ds-heading-1 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-1-mobile);
+  line-height: var(--ds-leading-heading-1);
+  letter-spacing: var(--ds-tracking-display);
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .ds-heading-1 {
+    font-size: var(--ds-text-heading-1);
+  }
+}
+
+.ds-heading-2 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-2);
+  line-height: var(--ds-leading-heading-2);
+  letter-spacing: var(--ds-tracking-display);
+  font-weight: 700;
+}
+
+.ds-heading-3 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-3);
+  line-height: var(--ds-leading-heading-3);
+  letter-spacing: var(--ds-tracking-display);
+  font-weight: 600;
+}
+
+.ds-heading-4 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-heading-4);
+  line-height: var(--ds-leading-heading-4);
+  letter-spacing: var(--ds-tracking-display);
+  font-weight: 600;
+}
+
+.ds-mono-kpi {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-mono-kpi);
+  line-height: var(--ds-leading-mono-kpi);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-mono-sm {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-mono-sm);
+  line-height: var(--ds-leading-mono-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-mono-micro {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-mono-micro);
+  line-height: var(--ds-leading-mono-micro);
+  letter-spacing: var(--ds-tracking-mono-micro);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reusable Motifs: Perforated Slip Edges, Status Pulse, Enter & Reveal Motion */
+.ds-edge-perforated {
+  background-image:
+    linear-gradient(45deg, var(--ds-perforated-cut-bg, var(--ds-surface-subtle)) 50%, transparent 50%),
+    linear-gradient(315deg, var(--ds-perforated-cut-bg, var(--ds-surface-subtle)) 50%, transparent 50%);
+  background-position: bottom left;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.ds-edge-perforated-inverse {
+  background-image:
+    linear-gradient(45deg, var(--ds-perforated-cut-bg, var(--ds-surface-inverse-recessed)) 50%, transparent 50%),
+    linear-gradient(315deg, var(--ds-perforated-cut-bg, var(--ds-surface-inverse-recessed)) 50%, transparent 50%);
+  background-position: bottom left;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+@keyframes dsEnter {
+  from {
+    opacity: 0.92;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dsReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dsStatusPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.ds-enter {
+  animation: dsEnter var(--ds-motion-duration-enter) var(--ds-motion-ease) both;
+}
+
+.ds-reveal {
+  animation: dsReveal var(--ds-motion-duration-medium) var(--ds-motion-ease) both;
+}
+
+.ds-status-pulse {
+  animation: dsStatusPulse var(--ds-motion-duration-pulse) var(--ds-motion-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ds-enter,
+  .ds-reveal,
+  .ds-status-pulse {
+    animation: none;
+  }
+}

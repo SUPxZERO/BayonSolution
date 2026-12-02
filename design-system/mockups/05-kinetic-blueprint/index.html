@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vektor Foundry | Automated Order-to-Cash Workflows &amp; Visual Blueprints</title>
+  <meta name="description" content="See how work moves from customer request to paid invoice automatically with Vektor Foundry. Plain-English team automation backed by verifiable architecture for your tech team." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23141312'/%3E%3Cpath d='M7 9l7 11 7-11' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='14' cy='9' r='2.5' fill='%23006AFF'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Outfit:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="bg-surface-base text-ink-primary font-sans antialiased">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-toast focus:rounded-pill focus:bg-accent-primary focus:px-5 focus:py-2.5 focus:text-body-sm focus:font-medium focus:text-ink-inverse"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-sticky bg-surface-glass backdrop-blur-sm border-b border-subtle">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-header-height flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a
+          href="#hero"
+          class="inline-flex items-center gap-2 min-h-tap-min text-ink-primary font-display font-bold text-body-md sm:text-heading-3 tracking-tight shrink-0"
+        >
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#141312" />
+            <path d="M7.5 9.5L14 20l6.5-10.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="14" cy="9.5" r="2.25" fill="#006AFF" />
+          </svg>
+          <span>Vektor Foundry</span>
+        </a>
+        <span class="hidden min-[390px]:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 rounded-pill bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary whitespace-nowrap shrink-0">
+          <span class="w-2 h-2 rounded-pill bg-status-success-fill shrink-0" aria-hidden="true"></span>
+          <span>Live Demo</span>
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-3.5 xl:gap-7" aria-label="Primary navigation">
+        <a href="#topology" class="min-h-tap-min min-w-tap-min inline-flex items-center justify-center px-1.5 text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap">How It Flows</a>
+        <a href="#configurator" class="min-h-tap-min min-w-tap-min inline-flex items-center justify-center px-1.5 text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap">Time Saver</a>
+        <a href="#tech-proof" class="min-h-tap-min min-w-tap-min inline-flex items-center justify-center px-1.5 text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap">Tech Team</a>
+        <a href="#pricing" class="min-h-tap-min min-w-tap-min inline-flex items-center justify-center px-1.5 text-body-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap">Plans</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2 xl:gap-2.5 shrink-0">
+        <a
+          href="#configurator"
+          class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-3.5 xl:px-4 py-2 text-body-sm font-medium text-ink-primary whitespace-nowrap"
+        >
+          Estimate Savings
+        </a>
+        <a
+          href="#brief"
+          class="vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-4 xl:px-5 py-2 text-body-sm font-medium text-ink-inverse whitespace-nowrap"
+        >
+          Book Walkthrough
+        </a>
+      </div>
+
+      <button
+        id="vf-mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center min-h-tap-min min-w-tap-min shrink-0 rounded-md border border-subtle bg-surface-subtle text-ink-primary hover:bg-surface-muted transition-colors"
+        aria-expanded="false"
+        aria-controls="vf-mobile-drawer"
+        aria-label="Open navigation menu"
+      >
+        <svg id="vf-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="vf-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="vf-mobile-scrim" class="hidden lg:hidden fixed inset-0 top-header-height z-dropdown bg-surface-scrim" aria-hidden="true"></div>
+    <div id="vf-mobile-drawer" class="hidden lg:hidden relative z-drawer border-t border-subtle bg-surface-base px-4 py-4">
+      <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#topology" class="vf-mobile-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">How It Flows</a>
+        <a href="#configurator" class="vf-mobile-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Time Saver</a>
+        <a href="#tech-proof" class="vf-mobile-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Tech Team</a>
+        <a href="#pricing" class="vf-mobile-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Plans</a>
+        <a href="#brief" class="vf-mobile-link min-h-tap-min flex items-center px-3 rounded-md text-body-md font-medium text-ink-primary hover:bg-surface-subtle">Book Walkthrough</a>
+      </nav>
+      <div class="mt-4 pt-4 border-t border-subtle flex flex-col gap-2.5">
+        <a
+          href="#configurator"
+          class="vf-mobile-link vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+        >
+          Estimate Savings
+        </a>
+        <a
+          href="#brief"
+          class="vf-mobile-link vf-pill-tap inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2.5 text-body-sm font-medium text-ink-inverse"
+        >
+          Book Walkthrough
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Band 01: Plain-English Hero + 4-Station Animated Customer Journey Mini-UI Map -->
+    <section id="hero" class="vf-blueprint-grid border-b border-subtle ds-enter">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-hero-py-sm lg:py-hero-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Plain-English Narrative -->
+          <div class="lg:col-span-6 min-w-0 flex flex-col gap-5">
+            <h1 class="ds-display-hero text-ink-primary max-w-headline">
+              See how work moves from customer request to paid invoice.
+            </h1>
+
+            <p class="text-body-lg text-ink-secondary max-w-prose">
+              Automatically, with zero dropped balls. Vektor Foundry turns messy customer messages, price checks, owner sign-offs, and final receipts into one calm workflow.
+            </p>
+
+            <div class="flex flex-col gap-2.5">
+              <p class="text-body-sm font-medium text-ink-secondary">Click any step on the journey to preview what happens automatically:</p>
+              <div
+                role="tablist"
+                aria-label="Customer journey stations"
+                class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-lg bg-surface-base border border-subtle"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="vf-journey-tab-0"
+                  data-journey-step="0"
+                  aria-selected="true"
+                  class="vf-journey-tab min-h-tap-min px-3 py-2 rounded-pill text-body-sm font-medium bg-ink-primary text-ink-inverse transition-colors"
+                >
+                  1. Message In
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="vf-journey-tab-1"
+                  data-journey-step="1"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="vf-journey-tab min-h-tap-min px-3 py-2 rounded-pill text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-secondary hover:text-ink-primary transition-colors"
+                >
+                  2. Smart Check
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="vf-journey-tab-2"
+                  data-journey-step="2"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="vf-journey-tab min-h-tap-min px-3 py-2 rounded-pill text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-secondary hover:text-ink-primary transition-colors"
+                >
+                  3. Owner OK
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="vf-journey-tab-3"
+                  data-journey-step="3"
+                  aria-selected="false"
+                  tabindex="-1"
+                  class="vf-journey-tab min-h-tap-min px-3 py-2 rounded-pill text-body-sm font-medium bg-surface-subtle hover:bg-surface-muted text-ink-secondary hover:text-ink-primary transition-colors"
+                >
+                  4. Paid &amp; Logged
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#configurator"
+                class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-6 text-body-sm font-medium text-ink-inverse"
+              >
+                Build Your Auto-Workflow
+              </a>
+              <a
+                href="#topology"
+                class="vf-pill-cta inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-6 text-body-sm font-medium text-ink-primary"
+              >
+                Watch It Flow
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive 4-Station Animated Customer Journey Mini-UI Map -->
+          <div class="lg:col-span-6 min-w-0" data-surface="inverse">
+            <aside aria-label="Interactive customer journey preview" class="bg-surface-inverse text-ink-inverse rounded-lg border border-dark-frame overflow-hidden">
+              <div class="p-5 sm:p-6 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-inverse">
+                  <div class="flex items-center gap-2.5">
+                    <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                      <span class="ds-status-pulse absolute inline-flex h-full w-full rounded-pill bg-status-success-on-dark"></span>
+                      <span class="relative inline-flex rounded-pill h-2.5 w-2.5 bg-status-success-on-dark"></span>
+                    </span>
+                    <span class="ds-mono-sm text-ink-inverse">ORDER #VF-204 · LIVE JOURNEY</span>
+                  </div>
+                  <span id="vf-journey-badge" class="rounded-sm bg-accent-on-dark-tint border border-inverse-strong px-2.5 py-1 ds-mono-sm text-accent-on-dark">
+                    STEP 1 OF 4
+                  </span>
+                </div>
+
+                <!-- Clickable 4-Station Map Inside Hardware Frame -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4" aria-label="Journey station map">
+                  <button
+                    type="button"
+                    data-journey-card="0"
+                    class="vf-journey-card min-h-tap-min rounded-md border border-inverse-strong bg-accent-on-dark-tint p-2.5 text-left transition-colors"
+                  >
+                    <span class="block ds-mono-sm text-accent-on-dark">01</span>
+                    <span class="block text-body-sm font-medium text-ink-inverse">Message In</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-journey-card="1"
+                    class="vf-journey-card min-h-tap-min rounded-md border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover p-2.5 text-left transition-colors"
+                  >
+                    <span class="block ds-mono-sm text-ink-inverse-muted">02</span>
+                    <span class="block text-body-sm font-medium text-ink-inverse-secondary">Smart Check</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-journey-card="2"
+                    class="vf-journey-card min-h-tap-min rounded-md border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover p-2.5 text-left transition-colors"
+                  >
+                    <span class="block ds-mono-sm text-ink-inverse-muted">03</span>
+                    <span class="block text-body-sm font-medium text-ink-inverse-secondary">Owner OK</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-journey-card="3"
+                    class="vf-journey-card min-h-tap-min rounded-md border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover p-2.5 text-left transition-colors"
+                  >
+                    <span class="block ds-mono-sm text-ink-inverse-muted">04</span>
+                    <span class="block text-body-sm font-medium text-ink-inverse-secondary">Paid &amp; Logged</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Realistic Mini-UI Preview Stage -->
+              <div class="bg-surface-inverse-recessed border-t border-inverse p-5 sm:p-6">
+                <div id="vf-journey-preview" aria-live="polite">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-inverse">
+                    <span id="vf-preview-kicker" class="ds-mono-sm text-accent-on-dark">CUSTOMER MESSAGE RECEIVED · 09:14 AM</span>
+                    <span id="vf-preview-status" class="rounded-pill bg-surface-inverse-raised border border-inverse px-2.5 py-0.5 ds-mono-sm text-status-success-on-dark">
+                      REPLIED IN 4 SEC
+                    </span>
+                  </div>
+                  <h2 id="vf-preview-title" class="ds-heading-3 text-ink-inverse">
+                    &ldquo;Hi! Can we book 450 cases for Friday morning delivery?&rdquo;
+                  </h2>
+                  <p id="vf-preview-body" class="mt-2 text-body-sm text-ink-inverse-secondary">
+                    Your inbox captures the item, quantity, and delivery date automatically, then sends a polite confirmation right away—even after business hours.
+                  </p>
+                  <dl id="vf-preview-rows" class="mt-4 pt-3 border-t border-inverse grid grid-cols-1 sm:grid-cols-3 gap-3 ds-mono-sm ds-tabular">
+                    <div>
+                      <dt class="text-ink-inverse-muted">CUSTOMER</dt>
+                      <dd class="mt-0.5 text-ink-inverse">Narin Fresh Market</dd>
+                    </div>
+                    <div>
+                      <dt class="text-ink-inverse-muted">REQUESTED</dt>
+                      <dd class="mt-0.5 text-ink-inverse">450 Cases · Friday</dd>
+                    </div>
+                    <div>
+                      <dt class="text-ink-inverse-muted">NEXT ACTION</dt>
+                      <dd class="mt-0.5 text-status-success-on-dark">Check stock &amp; price</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 02: GSAP Pinned Visual Flow Assembly (4 Plain-English Stations + Green Checkmarks) -->
+    <section id="topology" class="bg-surface-base border-b border-subtle relative z-base">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+              Watch every handoff lock in green before your team lifts a finger
+            </h2>
+            <p class="mt-2.5 text-body-md text-ink-secondary max-w-prose">
+              Scroll to trace a single customer order across four clear checkpoints—from first hello to money in the bank.
+            </p>
+          </div>
+          <div class="shrink-0 inline-flex items-center gap-3 rounded-sm bg-surface-subtle border border-subtle px-3.5 py-2.5 ds-mono-sm text-ink-primary self-start lg:self-auto">
+            <span class="text-ink-muted-on-subtle">ORDER FLOW</span>
+            <span id="vf-trace-percent" class="ds-tabular font-semibold text-ink-primary">0%</span>
+            <span class="text-border-strong" aria-hidden="true">|</span>
+            <span id="vf-trace-stage" class="text-accent-ink">01 STANDBY</span>
+          </div>
+        </div>
+
+        <!-- Desktop Scroll-Drawn Multi-Branch SVG Flow Connector -->
+        <div class="hidden lg:block mb-4" aria-hidden="true">
+          <svg id="vf-topology-svg" class="w-full h-20 overflow-visible" viewBox="0 0 1200 80" fill="none" preserveAspectRatio="none">
+            <path
+              d="M 150 32 L 260 32 L 284 14 L 426 14 L 450 32 L 560 32 L 584 50 L 726 50 L 750 32 L 860 32 L 884 14 L 1026 14 L 1050 32"
+              stroke="#DDD8D0"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M 150 32 L 150 76" stroke="#DDD8D0" stroke-width="2" stroke-linecap="round" />
+            <path d="M 450 32 L 450 76" stroke="#DDD8D0" stroke-width="2" stroke-linecap="round" />
+            <path d="M 750 32 L 750 76" stroke="#DDD8D0" stroke-width="2" stroke-linecap="round" />
+            <path d="M 1050 32 L 1050 76" stroke="#DDD8D0" stroke-width="2" stroke-linecap="round" />
+
+            <path
+              id="vf-topology-path"
+              d="M 150 32 L 260 32 L 284 14 L 426 14 L 450 32 L 560 32 L 584 50 L 726 50 L 750 32 L 860 32 L 884 14 L 1026 14 L 1050 32"
+              stroke="#006AFF"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path data-svg-branch="0" d="M 150 32 L 150 76" stroke="#006AFF" stroke-width="2.5" stroke-linecap="round" />
+            <path data-svg-branch="1" d="M 450 32 L 450 76" stroke="#006AFF" stroke-width="2.5" stroke-linecap="round" />
+            <path data-svg-branch="2" d="M 750 32 L 750 76" stroke="#006AFF" stroke-width="2.5" stroke-linecap="round" />
+            <path data-svg-branch="3" d="M 1050 32 L 1050 76" stroke="#006AFF" stroke-width="2.5" stroke-linecap="round" />
+
+            <circle data-svg-node="0" cx="150" cy="32" r="7" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node="1" cx="450" cy="32" r="7" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node="2" cx="750" cy="32" r="7" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node="3" cx="1050" cy="32" r="7" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- Mobile/Tablet Compact Scroll-Drawn SVG Connector -->
+        <div class="lg:hidden mb-5" aria-hidden="true">
+          <svg class="w-full h-7 overflow-visible" viewBox="0 0 400 24" fill="none" preserveAspectRatio="none">
+            <path d="M 24 12 L 376 12" stroke="#DDD8D0" stroke-width="2" stroke-linecap="round" />
+            <path id="vf-topology-path-mobile" d="M 24 12 L 376 12" stroke="#006AFF" stroke-width="2.5" stroke-linecap="round" />
+            <circle data-svg-node-mobile="0" cx="24" cy="12" r="5" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node-mobile="1" cx="141" cy="12" r="5" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node-mobile="2" cx="258" cy="12" r="5" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+            <circle data-svg-node-mobile="3" cx="376" cy="12" r="5" fill="#FFFFFF" stroke="#C4BEB4" stroke-width="2" />
+          </svg>
+        </div>
+
+        <!-- 4 Plain-English Visual Workflow Station Cards -->
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <li
+            class="vf-topology-card rounded-lg border border-subtle bg-surface-base p-5 flex flex-col justify-between gap-4"
+            data-node-index="0"
+            data-lit="false"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="vf-topology-tag inline-flex items-center gap-1.5 rounded-sm border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                  <span class="vf-topology-dot w-2 h-2 rounded-pill border border-strong bg-surface-base" aria-hidden="true"></span>
+                  STEP 01
+                </span>
+                <span class="vf-check-pill inline-flex items-center gap-1 rounded-pill border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-muted-on-subtle">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-6" /></svg>
+                  <span>WAITING</span>
+                </span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">01 Message Received</h3>
+              <p class="text-body-sm text-ink-secondary">
+                Customer chats, emails, and web forms turn into one clean draft order with zero manual retyping.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-subtle ds-mono-sm text-ink-primary">
+              Instant reply sent to buyer
+            </div>
+          </li>
+
+          <li
+            class="vf-topology-card rounded-lg border border-subtle bg-surface-base p-5 flex flex-col justify-between gap-4"
+            data-node-index="1"
+            data-lit="false"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="vf-topology-tag inline-flex items-center gap-1.5 rounded-sm border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                  <span class="vf-topology-dot w-2 h-2 rounded-pill border border-strong bg-surface-base" aria-hidden="true"></span>
+                  STEP 02
+                </span>
+                <span class="vf-check-pill inline-flex items-center gap-1 rounded-pill border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-muted-on-subtle">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-6" /></svg>
+                  <span>WAITING</span>
+                </span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">02 Quote Checked</h3>
+              <p class="text-body-sm text-ink-secondary">
+                Verifies live warehouse stock, customer discount rules, and profit margin before any quote leaves your desk.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-subtle ds-mono-sm text-ink-primary">
+              Zero pricing mistakes shipped
+            </div>
+          </li>
+
+          <li
+            class="vf-topology-card rounded-lg border border-subtle bg-surface-base p-5 flex flex-col justify-between gap-4"
+            data-node-index="2"
+            data-lit="false"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="vf-topology-tag inline-flex items-center gap-1.5 rounded-sm border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                  <span class="vf-topology-dot w-2 h-2 rounded-pill border border-strong bg-surface-base" aria-hidden="true"></span>
+                  STEP 03
+                </span>
+                <span class="vf-check-pill inline-flex items-center gap-1 rounded-pill border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-muted-on-subtle">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-6" /></svg>
+                  <span>WAITING</span>
+                </span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">03 Owner Approved</h3>
+              <p class="text-body-sm text-ink-secondary">
+                Sends a simple one-tap phone prompt only when an order is unusual, urgent, or above your limit.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-subtle ds-mono-sm text-ink-primary">
+              One tap clears dispatch
+            </div>
+          </li>
+
+          <li
+            class="vf-topology-card rounded-lg border border-subtle bg-surface-base p-5 flex flex-col justify-between gap-4"
+            data-node-index="3"
+            data-lit="false"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="vf-topology-tag inline-flex items-center gap-1.5 rounded-sm border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                  <span class="vf-topology-dot w-2 h-2 rounded-pill border border-strong bg-surface-base" aria-hidden="true"></span>
+                  STEP 04
+                </span>
+                <span class="vf-check-pill inline-flex items-center gap-1 rounded-pill border border-subtle bg-surface-subtle px-2.5 py-1 ds-mono-sm text-ink-muted-on-subtle">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l3 3 6-6" /></svg>
+                  <span>WAITING</span>
+                </span>
+              </div>
+              <h3 class="ds-heading-3 text-ink-primary">04 Paid &amp; Logged</h3>
+              <p class="text-body-sm text-ink-secondary">
+                Issues the receipt, updates stock across every branch, and rolls the sale into your 7 PM profit digest.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-subtle ds-mono-sm text-ink-primary">
+              Every branch stays in sync
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Band 03: Everyday Business Relief (Blueprint Grid + Bounded Calm Parallax) -->
+    <section id="specs" class="vf-blueprint-grid border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-section-py-lg">
+        <div class="max-w-prose mb-10">
+          <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+            Four daily headaches removed from your team&rsquo;s plate
+          </h2>
+          <p class="mt-3 text-body-md text-ink-secondary">
+            Built for owners, operations leads, and finance teams who want clear answers without chasing spreadsheets across five chat threads.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <article class="lg:col-span-6 vf-parallax-card bg-surface-base rounded-lg border border-subtle p-6 flex flex-col gap-4" data-parallax-dir="-1">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-sm bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                01 · CUSTOMER INBOX
+              </span>
+              <span class="ds-mono-sm text-ink-muted-on-subtle">24/7 COVERAGE</span>
+            </div>
+            <h3 class="ds-heading-2 text-ink-primary">Instant Replies, Day or Night</h3>
+            <p class="text-body-md text-ink-secondary">
+              Every customer inquiry receives a friendly, accurate answer with stock availability and delivery dates—even at 11 PM on a Sunday.
+            </p>
+            <dl class="grid grid-cols-2 divide-x divide-subtle border-t border-subtle pt-4">
+              <div class="pr-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">FIRST RESPONSE</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">Under 5 sec</dd>
+              </div>
+              <div class="pl-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">MISSED LEADS</dt>
+                <dd class="mt-1 ds-mono-kpi text-status-success-ink ds-tabular">0</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="lg:col-span-6 vf-parallax-card bg-surface-base rounded-lg border border-subtle p-6 flex flex-col gap-4" data-parallax-dir="1">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-sm bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                02 · MARGIN GUARD
+              </span>
+              <span class="ds-mono-sm text-ink-muted-on-subtle">BEFORE SENDING</span>
+            </div>
+            <h3 class="ds-heading-2 text-ink-primary">Flag Pricing Mistakes Early</h3>
+            <p class="text-body-md text-ink-secondary">
+              Outdated price lists and accidental double discounts are caught before a quote ever reaches the customer, protecting your margin on every deal.
+            </p>
+            <dl class="grid grid-cols-2 divide-x divide-subtle border-t border-subtle pt-4">
+              <div class="pr-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">QUOTE CHECK</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">100%</dd>
+              </div>
+              <div class="pl-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">OVERRIDE RULE</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">Owner 1-Tap</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="lg:col-span-6 vf-parallax-card bg-surface-base rounded-lg border border-subtle p-6 flex flex-col gap-4" data-parallax-dir="-1">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-sm bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">
+                03 · MULTI-BRANCH
+              </span>
+              <span class="ds-mono-sm text-ink-muted-on-subtle">SHARED VIEW</span>
+            </div>
+            <h3 class="ds-heading-2 text-ink-primary">Keep Every Branch Synced</h3>
+            <p class="text-body-md text-ink-secondary">
+              Even when warehouse Wi-Fi flickers, tablets keep taking orders and automatically settle everyone&rsquo;s inventory counts the moment signal returns.
+            </p>
+            <dl class="grid grid-cols-2 divide-x divide-subtle border-t border-subtle pt-4">
+              <div class="pr-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">OFFLINE SAFE</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">Auto-Retry</dd>
+              </div>
+              <div class="pl-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">DOUBLE BOOKINGS</dt>
+                <dd class="mt-1 ds-mono-kpi text-status-success-ink ds-tabular">Prevented</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="lg:col-span-6 vf-parallax-card bg-surface-base rounded-lg border border-subtle p-6 flex flex-col gap-4" data-parallax-dir="1">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-sm bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">
+                04 · OWNER DIGEST
+              </span>
+              <span class="ds-mono-sm text-ink-muted-on-subtle">7:00 PM DAILY</span>
+            </div>
+            <h3 class="ds-heading-2 text-ink-primary">7 PM Daily Profit Digest</h3>
+            <p class="text-body-md text-ink-secondary">
+              Finish your day with one clear summary: paid invoices, pending approvals, and low-stock warnings—without digging through spreadsheets.
+            </p>
+            <dl class="grid grid-cols-2 divide-x divide-subtle border-t border-subtle pt-4">
+              <div class="pr-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">REPORT TIME</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">19:00 Sharp</dd>
+              </div>
+              <div class="pl-4">
+                <dt class="ds-mono-sm text-ink-muted-on-subtle uppercase">RECONCILIATION</dt>
+                <dd class="mt-1 ds-mono-kpi text-ink-primary ds-tabular">Automatic</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 04: Build Your Auto-Workflow Switchboard + Weekly Time-Saved Summary Slip -->
+    <section id="configurator" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-section-py-lg">
+        <div class="max-w-prose mb-8">
+          <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+            Build your auto-workflow and see the hours you get back
+          </h2>
+          <p class="mt-3 text-body-md text-ink-secondary">
+            Toggle the everyday automations your team needs and pick your team size to print a live weekly time-saved estimate.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Switchboard Controls -->
+          <div class="lg:col-span-7 min-w-0 flex flex-col gap-6">
+            <!-- Step 1: 4 Everyday Business Automations -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="ds-heading-4 text-ink-primary">1. Pick Everyday Automations</span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">TOGGLE ANY</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Everyday business automations">
+                <button
+                  type="button"
+                  data-module-id="auto-reply"
+                  aria-pressed="true"
+                  class="vf-module-btn min-h-tile-min rounded-md border border-accent-primary bg-accent-soft p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-semibold text-body-md text-ink-primary">Auto-Reply Customer Inquiries</span>
+                    <span class="vf-module-badge rounded-pill bg-accent-primary text-ink-inverse px-2 py-0.5 ds-mono-micro shrink-0">ON</span>
+                  </div>
+                  <div class="text-body-sm text-ink-secondary">Polite, accurate answers in seconds 24/7</div>
+                  <div class="ds-mono-sm text-accent-ink ds-tabular">+6 hrs/wk saved</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-module-id="flag-pricing"
+                  aria-pressed="true"
+                  class="vf-module-btn min-h-tile-min rounded-md border border-accent-primary bg-accent-soft p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-semibold text-body-md text-ink-primary">Flag Pricing Mistakes</span>
+                    <span class="vf-module-badge rounded-pill bg-accent-primary text-ink-inverse px-2 py-0.5 ds-mono-micro shrink-0">ON</span>
+                  </div>
+                  <div class="text-body-sm text-ink-secondary">Catches wrong prices &amp; stock gaps early</div>
+                  <div class="ds-mono-sm text-accent-ink ds-tabular">+4 hrs/wk saved</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-module-id="branch-sync"
+                  aria-pressed="false"
+                  class="vf-module-btn min-h-tile-min rounded-md border border-subtle bg-surface-base hover:border-strong p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-semibold text-body-md text-ink-primary">Keep Every Branch Synced</span>
+                    <span class="vf-module-badge rounded-pill bg-surface-subtle border border-subtle text-ink-secondary px-2 py-0.5 ds-mono-micro shrink-0">OFF</span>
+                  </div>
+                  <div class="text-body-sm text-ink-secondary">One shared stock &amp; order view everywhere</div>
+                  <div class="ds-mono-sm text-ink-primary ds-tabular">+5 hrs/wk saved</div>
+                </button>
+
+                <button
+                  type="button"
+                  data-module-id="profit-digest"
+                  aria-pressed="false"
+                  class="vf-module-btn min-h-tile-min rounded-md border border-subtle bg-surface-base hover:border-strong p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-display font-semibold text-body-md text-ink-primary">7 PM Daily Profit Digest</span>
+                    <span class="vf-module-badge rounded-pill bg-surface-subtle border border-subtle text-ink-secondary px-2 py-0.5 ds-mono-micro shrink-0">OFF</span>
+                  </div>
+                  <div class="text-body-sm text-ink-secondary">Evening cash, orders &amp; sign-off summary</div>
+                  <div class="ds-mono-sm text-ink-primary ds-tabular">+2 hrs/wk saved</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Team Size Pills -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="ds-heading-4 text-ink-primary">2. Choose Your Team Size</span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">SELECT ONE</span>
+              </div>
+              <div class="inline-flex flex-wrap gap-2" role="radiogroup" aria-label="Team Size">
+                <button
+                  type="button"
+                  role="radio"
+                  data-scale-id="small"
+                  aria-checked="true"
+                  class="vf-scale-btn min-h-tap-min px-4 py-2 rounded-pill border border-ink-primary bg-ink-primary text-ink-inverse text-body-sm font-medium transition-colors"
+                >
+                  1–10 Staff
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  data-scale-id="medium"
+                  aria-checked="false"
+                  tabindex="-1"
+                  class="vf-scale-btn min-h-tap-min px-4 py-2 rounded-pill border border-subtle bg-surface-subtle hover:bg-surface-muted text-ink-primary text-body-sm font-medium transition-colors"
+                >
+                  11–50 Staff
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  data-scale-id="large"
+                  aria-checked="false"
+                  tabindex="-1"
+                  class="vf-scale-btn min-h-tap-min px-4 py-2 rounded-pill border border-subtle bg-surface-subtle hover:bg-surface-muted text-ink-primary text-body-sm font-medium transition-colors"
+                >
+                  50+ Staff
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Onboarding / Setup Support -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="ds-heading-4 text-ink-primary">3. How Would You Like to Launch?</span>
+                <span class="ds-mono-sm text-ink-muted-on-subtle">SELECT ONE</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Launch Support Option">
+                <button
+                  type="button"
+                  role="radio"
+                  data-track-id="guided-setup"
+                  aria-checked="true"
+                  class="vf-track-btn min-h-tile-min rounded-md border border-accent-primary bg-accent-soft p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <span class="font-display font-semibold text-body-md text-ink-primary">2-Week Guided Setup</span>
+                  <div class="text-body-sm text-ink-secondary">We configure your first flow with you</div>
+                  <div class="ds-mono-sm text-accent-ink ds-tabular">$2,400 one-time</div>
+                </button>
+
+                <button
+                  type="button"
+                  role="radio"
+                  data-track-id="dedicated-team"
+                  aria-checked="false"
+                  tabindex="-1"
+                  class="vf-track-btn min-h-tile-min rounded-md border border-subtle bg-surface-base hover:border-strong p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <span class="font-display font-semibold text-body-md text-ink-primary">Done-For-You Team</span>
+                  <div class="text-body-sm text-ink-secondary">Hands-on specialists manage every step</div>
+                  <div class="ds-mono-sm text-ink-primary ds-tabular">$6,500 / mo</div>
+                </button>
+
+                <button
+                  type="button"
+                  role="radio"
+                  data-track-id="branch-rollout"
+                  aria-checked="false"
+                  tabindex="-1"
+                  class="vf-track-btn min-h-tile-min rounded-md border border-subtle bg-surface-base hover:border-strong p-4 text-left flex flex-col justify-between gap-2 transition-colors"
+                >
+                  <span class="font-display font-semibold text-body-md text-ink-primary">Multi-Branch Rollout</span>
+                  <div class="text-body-sm text-ink-secondary">Full staff training &amp; private setup</div>
+                  <div class="ds-mono-sm text-ink-primary ds-tabular">$14,000 one-time</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Perforated "Your Weekly Time-Saved Summary" Slip -->
+          <div class="lg:col-span-5 min-w-0">
+            <aside aria-label="Weekly time-saved summary" class="rounded-lg bg-surface-subtle border border-subtle p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="ds-mono-sm text-ink-muted-on-subtle">YOUR WEEKLY TIME-SAVED SUMMARY</span>
+                <span id="vf-slip-id" class="rounded-sm bg-surface-base border border-subtle px-2.5 py-1 ds-mono-sm text-ink-primary ds-tabular">
+                  EST-01
+                </span>
+              </div>
+
+              <!-- Perforated Slip Paper (GSAP Printer-Feed Curtain Reveal) -->
+              <div
+                id="vf-spec-slip"
+                class="bg-surface-base rounded-t-md border-t border-x border-subtle p-5 pb-8 ds-edge-perforated"
+                style="--ds-perforated-cut-bg: #F7F5F2;"
+                aria-live="polite"
+              >
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-subtle">
+                  <div>
+                    <div class="ds-mono-sm text-ink-muted-on-subtle">WEEKLY HOURS SAVED</div>
+                    <div id="vf-slip-hours" class="ds-heading-1 text-ink-primary ds-tabular">10 hrs / wk</div>
+                  </div>
+                  <span id="vf-slip-errors" class="rounded-pill bg-status-success-soft border border-status-success-border px-2.5 py-1 ds-mono-sm text-status-success-ink ds-tabular">
+                    ~16 errors prevented/mo
+                  </span>
+                </div>
+
+                <div class="mt-4">
+                  <div class="ds-mono-sm text-ink-muted-on-subtle mb-2">ACTIVE AUTOMATIONS</div>
+                  <div id="vf-slip-modules" class="space-y-2 ds-mono-sm text-ink-primary ds-tabular">
+                    <!-- Populated by app.js -->
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-subtle">
+                  <div class="ds-mono-sm text-ink-muted-on-subtle mb-1">LAUNCH SUPPORT</div>
+                  <div class="flex items-baseline justify-between gap-2 ds-mono-sm ds-tabular">
+                    <span id="vf-slip-track-name" class="text-ink-primary font-semibold">2-Week Guided Setup</span>
+                    <span id="vf-slip-track-cost" class="text-ink-primary">$2,400 one-time</span>
+                  </div>
+                  <div id="vf-slip-track-timeline" class="mt-1 text-body-sm text-ink-secondary">
+                    Live in 14 days with your real customer messages
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-dashed border-strong space-y-2 ds-mono-sm ds-tabular">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-ink-secondary">Recommended Plan</span>
+                    <span id="vf-slip-plan" class="text-accent-ink font-semibold">Starter Flow ($190 / mo)</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-ink-secondary">Team Envelope</span>
+                    <span id="vf-slip-team" class="text-ink-primary font-semibold">1–10 Staff</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+                <a
+                  id="vf-apply-slip-btn"
+                  href="#brief"
+                  class="vf-pill-tap flex-1 inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-4 py-2 text-body-sm font-medium text-ink-inverse text-center"
+                >
+                  Send With Walkthrough Request
+                </a>
+                <button
+                  id="vf-copy-slip-btn"
+                  type="button"
+                  class="vf-pill-tap inline-flex items-center justify-center border border-subtle bg-surface-base hover:bg-surface-muted px-4 py-2 text-body-sm font-medium text-ink-primary"
+                >
+                  Copy Summary
+                </button>
+              </div>
+              <p id="vf-copy-status" class="mt-2 ds-mono-sm text-status-success-ink min-h-[18px]" aria-live="polite"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 05: For Your Tech Team · Architecture & SLA Proof (#vf-blueprint-canvas) -->
+    <section id="tech-proof" class="vf-blueprint-grid border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-section-py-lg">
+        <div class="max-w-prose mb-8">
+          <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+            For your tech team: architecture &amp; SLA proof
+          </h2>
+          <p class="mt-3 text-body-md text-ink-secondary">
+            Hand this section to your IT lead or security reviewer. Every plain-English workflow runs on deterministic DAG orchestration, local-first CRDT edge sync, and isolated private VPC compute.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Generative 2x-DPI Orthographic Wireframe & Signal-Beam Canvas -->
+          <div class="lg:col-span-7 min-w-0" data-surface="inverse">
+            <aside aria-label="Live technical architecture wireframe" class="bg-surface-inverse text-ink-inverse rounded-lg border border-dark-frame overflow-hidden">
+              <div class="p-5 sm:p-6 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-inverse">
+                  <div class="flex items-center gap-2.5">
+                    <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                      <span class="ds-status-pulse absolute inline-flex h-full w-full rounded-pill bg-status-success-on-dark"></span>
+                      <span class="relative inline-flex rounded-pill h-2.5 w-2.5 bg-status-success-on-dark"></span>
+                    </span>
+                    <span id="vf-tech-term-title" class="ds-mono-sm text-ink-inverse">RUNTIME TELEMETRY · LIVE</span>
+                  </div>
+                  <span id="vf-tech-term-node" class="rounded-sm bg-surface-inverse-raised border border-inverse px-2.5 py-1 ds-mono-sm text-accent-on-dark">
+                    NODE-01 · ORCHESTRATION
+                  </span>
+                </div>
+
+                <!-- Interactive Node Domain Tabs inside Tech Proof -->
+                <div role="tablist" aria-label="Technical subsystem inspection" class="flex flex-wrap gap-2 mt-4">
+                  <button
+                    type="button"
+                    role="tab"
+                    data-tech-domain="agent"
+                    aria-selected="true"
+                    class="vf-tech-tab min-h-tap-min px-3.5 py-1.5 rounded-pill border border-inverse-strong bg-accent-on-dark-tint text-ink-inverse ds-mono-sm transition-colors"
+                  >
+                    Agent Runtime
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-tech-domain="edge"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="vf-tech-tab min-h-tap-min px-3.5 py-1.5 rounded-pill border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary ds-mono-sm transition-colors"
+                  >
+                    Edge CRDT
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-tech-domain="cloud"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="vf-tech-tab min-h-tap-min px-3.5 py-1.5 rounded-pill border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary ds-mono-sm transition-colors"
+                  >
+                    Raft &amp; HNSW
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-tech-domain="vpc"
+                    aria-selected="false"
+                    tabindex="-1"
+                    class="vf-tech-tab min-h-tap-min px-3.5 py-1.5 rounded-pill border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover text-ink-inverse-secondary ds-mono-sm transition-colors"
+                  >
+                    Private VPC
+                  </button>
+                </div>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-inverse mt-4 border-t border-inverse">
+                  <div class="pt-3.5 sm:pr-4">
+                    <dt id="vf-tech-m1-label" class="ds-mono-sm text-ink-inverse-muted uppercase">P99 ROUTING</dt>
+                    <dd id="vf-tech-m1-val" class="mt-1 ds-mono-kpi text-ink-inverse ds-tabular">11.4 ms</dd>
+                  </div>
+                  <div class="pt-3.5 sm:px-4">
+                    <dt id="vf-tech-m2-label" class="ds-mono-sm text-ink-inverse-muted uppercase">REPLAY INTEGRITY</dt>
+                    <dd id="vf-tech-m2-val" class="mt-1 ds-mono-kpi text-status-success-on-dark ds-tabular">100.0%</dd>
+                  </div>
+                  <div class="pt-3.5 sm:pl-4">
+                    <dt id="vf-tech-m3-label" class="ds-mono-sm text-ink-inverse-muted uppercase">ISOLATION</dt>
+                    <dd id="vf-tech-m3-val" class="mt-1 ds-mono-kpi text-accent-on-dark ds-tabular">WASM + mTLS</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="bg-surface-inverse-recessed border-t border-inverse p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-inverse">
+                  <span id="vf-tech-file" class="ds-mono-sm text-ink-inverse-muted">blueprint://vektor/agent-router.toml</span>
+                  <span class="ds-mono-sm text-status-success-on-dark">VERIFIED</span>
+                </div>
+                <canvas id="vf-blueprint-canvas" class="block w-full h-[220px] sm:h-[240px] cursor-crosshair" aria-hidden="true"></canvas>
+                <div id="vf-tech-trace" class="mt-3 pt-3 border-t border-inverse space-y-1.5 ds-mono-sm text-ink-inverse-secondary ds-tabular" aria-live="polite">
+                  <div><span class="text-accent-on-dark">[01]</span> dag.dispatch(plan_id="vf-9482", timeout_ms=250)</div>
+                  <div><span class="text-status-info-on-dark">[02]</span> edge.crdt_merge(delta_bytes=1420, drift_ms=3.2)</div>
+                  <div><span class="text-status-success-on-dark">[03]</span> vpc.kms_attest(enclave="us-east-1a", status="PASS")</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Right: Security, Encryption & VPC Checklist -->
+          <div class="lg:col-span-5 min-w-0 bg-surface-base rounded-lg border border-subtle p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-subtle">
+              <h3 class="ds-heading-3 text-ink-primary">Security &amp; VPC Checklist</h3>
+              <span class="rounded-pill bg-status-success-soft border border-status-success-border px-2.5 py-1 ds-mono-sm text-status-success-ink">
+                SOC2 READY
+              </span>
+            </div>
+
+            <ul class="space-y-4 text-body-sm text-ink-secondary">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-status-success-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                <div>
+                  <strong class="block text-ink-primary font-semibold">Single-Tenant VPC &amp; PrivateLink</strong>
+                  Run the agent router and vector cache inside your AWS or GCP VPC with zero public egress.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-status-success-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                <div>
+                  <strong class="block text-ink-primary font-semibold">Customer-Managed Encryption (BYO-KMS)</strong>
+                  SQLite edge stores and cloud snapshots encrypt with AES-256-GCM under your own KMS keys.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-status-success-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                <div>
+                  <strong class="block text-ink-primary font-semibold">Deterministic Span Replay &amp; Audit Trail</strong>
+                  Every automated decision emits OpenTelemetry spans with immutable actor and policy signatures.
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-status-success-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                <div>
+                  <strong class="block text-ink-primary font-semibold">99.95%–99.99% Uptime SLA</strong>
+                  Multi-AZ Raft consensus failover keeps active workflows available during regional maintenance.
+                </div>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-subtle flex items-center justify-between gap-2 ds-mono-sm text-ink-primary ds-tabular">
+              <span>Terraform + OpenTelemetry</span>
+              <span class="text-accent-ink">v4.2 LTS Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 06: Transparent Plain-English SaaS Plans -->
+    <section id="pricing" class="bg-surface-base border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-section-py-lg">
+        <div class="max-w-prose mb-8">
+          <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+            Simple monthly plans with clear setup options
+          </h2>
+          <p class="mt-3 text-body-md text-ink-secondary">
+            Start with the automations your team uses today, and add guided setup or multi-branch rollout whenever you are ready.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Plan 1 -->
+          <div class="bg-surface-base rounded-lg border border-subtle p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-2 text-ink-primary">Starter Flow</h3>
+                <span class="rounded-sm bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">1–10 STAFF</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="ds-heading-1 text-ink-primary ds-tabular">$190</span>
+                <span class="text-body-sm text-ink-secondary">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                Ideal for single-location teams automating customer replies and quote checks.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary border-t border-subtle pt-4">
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Auto-Reply + Pricing Guardrails</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Up to 2,500 orders / month</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>7 PM Daily Profit Digest included</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-tier="starter"
+              class="vf-pill-tap w-full inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+            >
+              Load Starter in Switchboard
+            </button>
+          </div>
+
+          <!-- Plan 2 -->
+          <div class="bg-surface-base rounded-lg border border-accent-primary p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-2 text-ink-primary">Growth Team</h3>
+                <span class="rounded-pill bg-accent-soft border border-accent-border px-2.5 py-1 ds-mono-sm text-accent-ink">POPULAR</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="ds-heading-1 text-ink-primary ds-tabular">$490</span>
+                <span class="text-body-sm text-ink-secondary">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                All four automations across multiple staff members, warehouses, and storefronts.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary border-t border-subtle pt-4">
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>All 4 everyday automations active</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Multi-branch offline sync included</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Priority human support within 4 hrs</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-tier="growth"
+              class="vf-pill-tap w-full inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-5 py-2.5 text-body-sm font-medium text-ink-inverse"
+            >
+              Load Growth Team
+            </button>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="bg-surface-base rounded-lg border border-subtle p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="ds-heading-2 text-ink-primary">Multi-Branch Scale</h3>
+                <span class="rounded-sm bg-surface-subtle border border-subtle px-2.5 py-1 ds-mono-sm text-ink-secondary">50+ STAFF</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="ds-heading-1 text-ink-primary ds-tabular">$1,250</span>
+                <span class="text-body-sm text-ink-secondary">/ month</span>
+              </div>
+              <p class="mt-3 text-body-sm text-ink-secondary">
+                Dedicated private cloud setup, custom ERP links, and full branch training.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-body-sm text-ink-primary border-t border-subtle pt-4">
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Unlimited branches &amp; staff seats</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>Private VPC + custom security keys</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 mt-0.5 text-accent-ink shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10l4 4 8-8" /></svg>
+                  <span>99.99% uptime SLA &amp; 24/7 hotline</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-select-tier="scale"
+              class="vf-pill-tap w-full inline-flex items-center justify-center border border-subtle bg-surface-subtle hover:bg-surface-muted px-5 py-2.5 text-body-sm font-medium text-ink-primary"
+            >
+              Scope Multi-Branch Scale
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 07: 4-Field Walkthrough & Scoping Form -->
+    <section id="brief" class="bg-surface-muted border-b border-subtle">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-section-py-sm lg:py-section-py-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <h2 class="ds-heading-1 text-ink-primary max-w-headline">
+              Book a 20-minute workflow walkthrough
+            </h2>
+            <p class="text-body-md text-ink-secondary max-w-prose">
+              Share which tasks slow your team down today. We will reply within one business day with a clear 14-day rollout plan tailored to your business.
+            </p>
+
+            <div class="bg-surface-base rounded-lg border border-subtle p-5 flex flex-col gap-4">
+              <div>
+                <div class="ds-mono-sm text-ink-muted-on-subtle uppercase">DIRECT TEAM INBOX</div>
+                <a
+                  href="mailto:hello@vektorfoundry.dev"
+                  class="mt-1 min-h-tap-min inline-flex items-center ds-mono-sm text-accent-ink hover:underline font-medium"
+                >
+                  hello@vektorfoundry.dev
+                </a>
+              </div>
+              <div class="pt-3 border-t border-subtle">
+                <div class="ds-mono-sm text-ink-muted-on-subtle uppercase">YOUR SELECTED SUMMARY</div>
+                <div id="vf-brief-config-preview" class="mt-2 ds-mono-sm text-ink-primary ds-tabular">
+                  10 hrs/wk saved · 1–10 Staff · 2-Week Guided Setup
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="vf-scoping-form" novalidate class="bg-surface-base rounded-lg border border-subtle p-6 sm:p-8 flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="vf-field-name" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    id="vf-field-name"
+                    name="leadName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Sora Takahashi"
+                    required
+                    class="vf-input w-full px-4 py-2.5 text-body-md"
+                  />
+                  <p id="vf-error-name" role="alert" class="hidden mt-1.5 text-body-sm text-status-danger-ink"></p>
+                </div>
+
+                <div>
+                  <label for="vf-field-email" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                    Work Email
+                  </label>
+                  <input
+                    id="vf-field-email"
+                    name="workEmail"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="sora@company.dev"
+                    required
+                    class="vf-input w-full px-4 py-2.5 text-body-md"
+                  />
+                  <p id="vf-error-email" role="alert" class="hidden mt-1.5 text-body-sm text-status-danger-ink"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="vf-field-scope" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                  Selected Automations &amp; Team Size
+                </label>
+                <input
+                  id="vf-field-scope"
+                  name="runtimeScope"
+                  type="text"
+                  value="Auto-Reply Customer Inquiries + Flag Pricing Mistakes | 1–10 Staff | 2-Week Guided Setup"
+                  required
+                  class="vf-input w-full px-4 py-2.5 text-body-md"
+                />
+                <p id="vf-error-scope" role="alert" class="hidden mt-1.5 text-body-sm text-status-danger-ink"></p>
+              </div>
+
+              <div>
+                <label for="vf-field-notes" class="block text-body-sm font-medium text-ink-primary mb-1.5">
+                  What Would You Like Automated First?
+                </label>
+                <textarea
+                  id="vf-field-notes"
+                  name="workloadNotes"
+                  rows="4"
+                  placeholder="Tell us about your order volume, branches, or any approval bottleneck you want to fix first..."
+                  required
+                  class="vf-input w-full px-4 py-3 text-body-md"
+                ></textarea>
+                <p id="vf-error-notes" role="alert" class="hidden mt-1.5 text-body-sm text-status-danger-ink"></p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                <span class="ds-mono-sm text-ink-muted-on-subtle">REPLY WITHIN 1 BUSINESS DAY</span>
+                <button
+                  type="submit"
+                  class="vf-pill-cta inline-flex items-center justify-center bg-accent-primary hover:bg-accent-hover px-6 text-body-sm font-medium text-ink-inverse"
+                >
+                  Request Walkthrough
+                </button>
+              </div>
+            </form>
+
+            <div
+              id="vf-form-success"
+              class="hidden rounded-lg bg-status-success-soft border border-status-success-border p-6 sm:p-8"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="ds-mono-sm font-semibold text-status-success-ink">WALKTHROUGH REQUEST SENT</span>
+                <span id="vf-dispatch-ref" class="ds-mono-sm text-status-success-ink ds-tabular">REF: VF-BRF-4092</span>
+              </div>
+              <pre id="vf-dispatch-summary" class="mt-3 whitespace-pre-wrap break-words ds-mono-sm text-ink-primary bg-surface-base rounded-sm border border-status-success-border p-4 ds-tabular"></pre>
+              <button
+                id="vf-reset-form-btn"
+                type="button"
+                class="mt-4 vf-pill-tap inline-flex items-center justify-center border border-status-success-border bg-surface-base hover:bg-surface-subtle px-4 py-2 text-body-sm font-medium text-status-success-ink"
+              >
+                Edit &amp; Resubmit Request
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Hardware Footer -->
+  <footer class="bg-surface-inverse text-ink-inverse border-t border-dark-frame" data-surface="inverse">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-inverse">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2 font-display font-bold text-heading-3 text-ink-inverse">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="26" height="26" rx="7" fill="#0B0A0A" stroke="rgba(255,255,255,0.22)" />
+              <path d="M7.5 9.5L14 20l6.5-10.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="14" cy="9.5" r="2.25" fill="#60A5FA" />
+            </svg>
+            <span>Vektor Foundry</span>
+          </div>
+          <p class="text-body-sm text-ink-inverse-secondary max-w-prose">
+            Calm order-to-cash automation for business teams, built on verifiable infrastructure your IT team can inspect.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-1 ds-mono-sm">
+            <span class="text-ink-inverse-muted">vektorfoundry.dev</span>
+            <a href="mailto:hello@vektorfoundry.dev" class="min-h-tap-min inline-flex items-center text-accent-on-dark hover:underline">
+              hello@vektorfoundry.dev
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="ds-mono-sm uppercase text-ink-inverse-muted mb-2">Explore</h3>
+          <ul class="flex flex-col text-body-sm">
+            <li><a href="#topology" class="min-h-tap-min min-w-tap-min inline-flex items-center text-ink-inverse-secondary hover:text-ink-inverse">How It Flows</a></li>
+            <li><a href="#configurator" class="min-h-tap-min min-w-tap-min inline-flex items-center text-ink-inverse-secondary hover:text-ink-inverse">Time Saver</a></li>
+            <li><a href="#tech-proof" class="min-h-tap-min min-w-tap-min inline-flex items-center text-ink-inverse-secondary hover:text-ink-inverse">For Your Tech Team</a></li>
+            <li><a href="#pricing" class="min-h-tap-min min-w-tap-min inline-flex items-center text-ink-inverse-secondary hover:text-ink-inverse">Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="ds-mono-sm uppercase text-ink-inverse-muted mb-2">Platform Guarantees</h3>
+          <ul class="space-y-2 ds-mono-sm text-ink-inverse-secondary">
+            <li>24/7 Customer Inquiry Replies</li>
+            <li>Pre-Send Pricing &amp; Stock Checks</li>
+            <li>Private VPC &amp; BYO-KMS Ready</li>
+            <li>99.95%–99.99% Uptime SLA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <p class="ds-mono-sm text-ink-inverse-muted">
+          &copy; 2026 Vektor Foundry · Operational Command System
+        </p>
+        <a
+          href="#hero"
+          class="vf-pill-tap inline-flex items-center justify-center border border-inverse bg-surface-inverse-raised hover:bg-surface-inverse-hover px-4 text-body-sm font-medium text-ink-inverse"
+        >
+          Back to top
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

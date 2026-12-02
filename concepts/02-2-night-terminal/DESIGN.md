@@ -1,72 +1,61 @@
-# Concept 2.2 — Night-Shift Dark Terminal (`DESIGN.md`)
+# Concept 2.2 — Left-Rail Counter Cockpit (`DESIGN.md`)
 
 > **Brand:** BayonSolution · Toul Tom Poung, Chamkarmon, Phnom Penh, Cambodia
 > **Variation ID:** `2.2` (`concepts/02-2-night-terminal/`)
-> **Persona:** Low-glare 24/7 Pharmacy & Night Counter Terminal
+> **Front Page:** Unified Concept 02 Left-Rail Counter Cockpit (`index.html`, light `#F7F5F2` Stone + `#161514` Hardware Rail & Counter Deck)
+> **Subpages:** Dark Night-Shift Terminal preserved on `demos.html`, `solutions.html`, `rollout.html`, and `contact.html`
 
 ---
 
-## 1. Concept & Target Counter
+## 1. Concept & Layout Architecture (2.2)
 
-**Night-Shift Dark Terminal** is built for Cambodian businesses that do not close at sundown: 24/7 pharmacies, overnight mini-marts, and late-night coffee/loan counters. Rather than bright white daytime dashboards that blind staff at 3:00 AM, every surface sits on stepped obsidian layers with cyan focus hairlines and zero drop shadows.
-
-All copy defaults to natural **Khmer (`<html lang="km">`)** with an instant `ខ្មែរ / EN` toggle (`[data-lang-toggle]`) backed by `shared/bayon-2x-i18n.js` (`localStorage['bayon_lang']`). All three simulators and live SVG charts read from and mutate the shared `sessionStorage['bayon_2x_state']` store (`shared/bayon-2x-engine.js`), so a sale rung on `demos.html` updates `index.html` and `solutions.html` immediately.
+Variation **2.2** serves as **Concept 02 · Left-Rail Counter Cockpit & Wide Stage**:
+- **Front Page (`index.html`):** Built in Concept 02's unified visual family (`Stone #F7F5F2`, `Canvas #FFFFFF`, `Hardware #161514`, `Electric #006AFF` / `#0052CC` ink, `Signal #B83200`, `Safe #15803D`, `Rule #DDD8D0`) with `<body class="c02-front" data-page="index" data-variant="2.2">` powered by `shared/bayon-2x-front.js`.
+- **Dark Subpages (`demos.html`, `solutions.html`, `rollout.html`, `contact.html`):** Retain the existing low-glare dark terminal palette (`#090A0C` / `#101216` / `#38BDF8`) powered by `./app.js`, with all existing Tailwind keys and CSS layers preserved intact (`body.c02-front` scopes all Concept 02 light/hardware front-page styles).
+- **Bilingual & Shared State:** Defaults to natural **Khmer (`<html lang="km">`)** with instant `ខ្មែរ / EN` toggle (`[data-lang-toggle]`) backed by `shared/bayon-2x-i18n.js` (`localStorage['bayon_lang']`). Quick-Ring sales on `index.html` and full registers on `demos.html` share `sessionStorage['bayon_2x_state']` via `shared/bayon-2x-engine.js`.
 
 ---
 
 ## 2. Visual & Typographic System
 
-### 2.1 Color Tokens (Strictly Zero Purple / Violet)
+### 2.1 Concept 02 Unified Front-Page Tokens (`body.c02-front`)
 
-| Token | Value | Role |
+| Token / Tailwind Key | Value | Role |
 | :--- | :--- | :--- |
-| `--obsidian` | `#090A0C` | Page floor, input wells, receipt cutout background |
-| `--surface` | `#101216` | Left-rail navigation, secondary containers, table wells |
-| `--panel` | `#14171D` | Bento frames, modal dialog, action panels |
-| `--raised` | `#1A1E26` | Button/tile hover elevation |
-| `--cyan` | `#38BDF8` | Primary CTA fill, crosshair, active borders, Chart A line |
-| `--emerald` | `#22C55E` | Online/verified state, rush-hour band, "After" series, on-time loans |
-| `--amber` | `#F59E0B` | Offline queue, PIN prompt, low-stock (`<= 5`), "Before" series |
-| `--alert` / `--alert-ink` | `#EF4444` / `#F87171` | Expired FEFO locks, wrong PIN, overdue loans (`>= 4.5:1` AA ink) |
-| `--ink-1` / `--ink-2` / `--ink-3` | `#F4F6F8` / `#B0B7C3` / `#8E97A8` | Primary, secondary, and muted text (`>= 4.5:1` on dark panels) |
-| `--hair` | `rgba(255, 255, 255, 0.1)` | 1px structural borders (`box-shadow: none` everywhere) |
+| `c02stone` / `--c02-stone` | `#F7F5F2` | Page canvas floor |
+| `c02canvas` / `--c02-canvas` | `#FFFFFF` | Top utility bar, KPI cards, simulator launchers, chart cards, footer |
+| `c02panel` / `--c02-panel` | `#EDE9E3` | Secondary warm panels and hardware checklist well |
+| `c02rig` / `--c02-rig` | `#161514` | Collapsible left rail, 12-col Counter Deck, 6 PM diagnostic console |
+| `c02ink` / `c02ink2` | `#141312` / `#4A4744` | Primary and secondary ink on light surfaces (`>= 4.5:1` AA contrast) |
+| `c02electric` / `c02electricInk` | `#006AFF` / `#0052CC` | Pill CTA fill (`#006AFF` + `#FFFFFF`) and accessible blue text (`#0052CC`) |
+| `c02electricSoft` | `#E6F0FF` | Selection highlight and electric soft badge fill |
+| `c02signal` / `c02safe` / `c02amber` | `#B83200` / `#15803D` / `#B45309` | Before series / alerts, verified / after series, and low-stock warnings |
+| `c02rule` | `#DDD8D0` | 1px hairline borders and animated `.c02-rule-draw` dividers |
 
-### 2.2 Typography & Khmer Script Guardrail
+### 2.2 Typography, Shape & Khmer Guardrail
 
-- **Fonts:** `Noto Sans Khmer` + `Sora` (display) + `IBM Plex Sans` (UI/body) + `JetBrains Mono` (`tabular-nums` for USD, KHR, barcodes, PINs, and clock).
-- **Khmer Guardrail:** `html[lang="km"]` sets `line-height: 1.75` globally and `letter-spacing: 0` (`line-height: 1.55`) on `h1–h4` so Khmer subscripts (*ជើង*) and upper/lower vowels never clip. `html[lang="en"]` uses `-0.02em` display tracking.
-- **Shape Language:** `6px` buttons/inputs/tiles, `10px` outer frames, `2px` 80mm paper thermal receipt card, zero drop shadows.
-
----
-
-## 3. Navigation, Motion & Interaction Signature
-
-- **Collapsible Left-Rail (`lg:` >= 1024px):** Persistent `264px` / `72px` collapsed left rail (`localStorage['bayon22_rail']`) with active-page cyan indicator (`aria-current="page"`) and live vertical **scroll-spy** section indicator (`.spy-ind`). Below `1024px` (`375px` mobile safe), switches to a clean sticky top bar with a focus-trapped slide-out drawer (`#drawer`).
-- **Terminal Scan-Reveal:** Sections and panels use `clip-path: inset(0 0 100% 0)` -> `inset(-12px)` via `IntersectionObserver` (`[data-reveal]`), with instant visibility under `prefers-reduced-motion: reduce`.
-- **Border Illumination & Cursor Spotlight:** `.lit` surfaces illuminate a localized cyan radial border and subtle glow strictly inside `@media (hover: hover) and (pointer: fine)` (plus `:focus-within`).
-- **Keyboard Shortcuts:** Keys `1–4` switch register tabs on `demos.html` (ignored inside form inputs or open modals/drawers); arrow keys scrub Chart A's crosshair and focus bars/segments across Charts B and C.
-- **Page Transitions:** `@view-transition { navigation: auto; }` across all 5 HTML pages.
+- **Front-Page Fonts:** `Kantumruy Pro` (Khmer), `Outfit` (headings), `Work Sans` (UI/body), `JetBrains Mono` (`tabular-nums` for USD, KHR, clock, and receipt figures).
+- **Shape Tokens:** `9999px` pill keys (CTAs, vertical tabs, stress-test buttons, badges), `12px` tiles and cards, `20px` hardware rig/console frames, and CSS serrated 80mm thermal receipt edge (`.c02-serrated`).
+- **Khmer Guardrail:** `html[lang="km"]` preserves `line-height: 1.75` and `letter-spacing: 0` on headings so Khmer subscripts (*ជើង*) and vowels never clip.
 
 ---
 
-## 4. Five-Page Contract (`concepts/02-2-night-terminal/`)
+## 3. Navigation, Chrome & Stage Structure (`index.html`)
 
-1. **`index.html` (Home):** 24/7 Pharmacy & Night Counter command hero with live Asia/Phnom Penh clock, interactive **Chart A** (glowing cyan/emerald line-area SVG with vertical crosshair), 6 live telemetry KPIs, **Chart B**, 3 AM operational pillars, and 4 destination cards.
-2. **`demos.html` (Live Demos):** 4 keyboard-accessible registers (`1–4`):
-   - **1 · Coffee POS:** `M`/`L` (+$0.50), `0%/50%/100%` ice & sugar, mixed USD + KHR (`1 USD = 4,050 ៛`, `100 ៛` rounding), **Bakong KHQR Verify Popup** (`<dialog>`), and bilingual 80mm thermal receipt (`print-in` clip reveal + receipt-only `@media print`).
-   - **2 · Mini-Mart / Pharmacy Counter:** Barcode scanner input + 6 SKU tiles with live stock deduction, **Manager PIN (`4050`)** modal guard for `> 5%` discounts or line voids, and **Simulate Wi-Fi Drop** offline queue + auto-sync.
-   - **3 · Pawn & Micro-Loan Desk:** Principal/term/rate sliders, `Flat` vs `Reducing` repayment table in USD + KHR, and **Simulate Day +1 Overdue** updating Chart C and previewing the bilingual Telegram reminder (`#PK-804`).
-   - **4 · Shift Ledger:** Live cross-register night-shift digest and low-stock alert chips.
-   - **Inline SVG Charts:** Chart A (line-area + vertical crosshair), Chart B (Before vs After horizontal comparison), Chart C (Loan health ring + Stock threshold bar).
-3. **`solutions.html` (Solutions & Rules):** Interactive rule break tests (`Try 15% Discount`, `Simulate Day +1 Overdue`, `Transfer 20 Units`), interactive **FEFO (First Expiry, First Out)** batch picker locking expired/later lots, **Blind Shift Close** drawer count test (`EXPECTED_CASH = $1,284.50`), and live **Chart B**.
-4. **`rollout.html` (Rollout & Hardware):** 4-stage cutover timeline (`Day 1` -> `Day 4` -> `Day 8` -> `Go-Live` at quiet 03:00 AM window), 3-step interactive **24/7 Offline Queue Drill** synced with `BAYON_2X_ENGINE`, and Phnom Penh dark-counter hardware specs (`Xprinter/Epson 80mm`, `2D USB/BT Scanner`, `Bakong KHQR Stand`, `Dark Touch POS`, `Cash Drawer`).
-5. **`contact.html` (Contact):** Toul Tom Poung 24/7 engineering support desk, data-ownership & zero-lock-in guarantee, zero fixed public prices, and a 4-field consultation form generating a prefilled Khmer/English `@BayonSolution` Telegram URL + direct `+855 12 888 999` link.
+- **Collapsible Left Vertical Rail (`#c02-rail`):** `248px` `#161514` desktop sidebar (`lg` >= `1024px`) collapsing cleanly to `76px` via `[data-c02-rail-toggle]` (`localStorage['bayon22_rail']`). Includes `BayonSolution 2.2` identity, 5-page navigation, `01–04` vertical scroll-spy (`[data-c02-spy]`), live Asia/Phnom Penh clock (`[data-c02-clock]`), and primary `Open POS Demo -> demos.html` pill CTA. On mobile/tablet (`< 1024px`), `[data-c02-menu-btn]` opens the `#c02-mobile-nav` drawer.
+- **Crisp `#FFFFFF` Top Utility Bar:** Mobile menu trigger, vertical selector pills (`Retail` / `Pharmacy` / `Pawn` via `[data-c02-vertical]`), live section counter (`[data-c02-sec-counter]`), and `ខ្មែរ / EN` toggle (`[data-lang-toggle]`).
+- **Stage 01 (`#stage-counter`):** 4-KPI live ribbon (`todayUsd`, `todayKhr`, `orders`, `savedUsd` with `data-countup="1"`) above a wide 12-col `#161514` Counter Deck:
+  - **Left 7 cols:** Active vertical badge (`[data-c02-v-badge]`), headline (`h1[data-c02-v-headline]`), promise (`[data-c02-v-promise]`), 4-item Quick-Ring grid (`[data-c02-tiles data-count="4"]`), live cart total (`[data-c02-total-usd]` / `[data-c02-total-khr]`), `[data-c02-complete]`, and `Open Full POS -> demos.html`.
+  - **Right 5 cols:** `[data-c02-receipt]` 80mm serrated bilingual thermal slip dock, Bakong KHQR verified badge (`1 USD = 4,050 ៛`), and live status readout (`[data-c02-msg]`).
+- **Stage 02 (`#stage-simulators`):** 3 simulator launcher cards linking to `demos.html#coffee`, `demos.html#retail` (PIN 4050 + `lowStock` KPI), and `demos.html#loan` (`overdue` KPI).
+- **Stage 03 (`#stage-charts`):** Full-width `#FFFFFF` telemetry cards rendering live `[data-c02-chart="a"]` (hourly 6 PM rush bar chart) and `[data-c02-chart="b"]` (Before vs After leakage reduction).
+- **Stage 04 (`#stage-stress`):** Interactive 6 PM Stress-Test console (`[data-c02-stress="router|void|drift"]`) with live diagnostic trace (`[data-c02-s-log]`) and system guarantee, Phnom Penh hardware checklist, destination cards (`solutions.html`, `rollout.html`, `contact.html`), and footer (zero fixed public `$X/mo` pricing).
 
 ---
 
-## 5. File Inventory & Build Verification
+## 4. File Inventory & Build Verification
 
-- `tailwind.config.js` — `path.join(__dirname, '*.html')` and `path.join(__dirname, '*.js')`
-- `src.css` & `styles.css` — compiled via `tailwindcss --minify`
-- `app.js` — verified via `node --check app.js`
-- `index.html`, `demos.html`, `solutions.html`, `rollout.html`, `contact.html` — verified via `copy-lint.mjs --kind software` (`0 FAIL` on all 5 files)
+- `tailwind.config.js` — CommonJS config preserving dark subpage tokens, adding `../../shared/bayon-2x-front.js` to `content` and `c02*` colors/fonts.
+- `src.css` & `styles.css` — Preserves subpage dark terminal CSS and appends scoped `body.c02-front` system; compiled via `npx tailwindcss -c tailwind.config.js -i src.css -o styles.css --minify`.
+- `index.html` — Layout 2.2 front page loading `bayon-config.js`, `bayon-2x-i18n.js`, `bayon-2x-engine.js`, `bayon-2x-front.js`, and `concept-switcher.js` (without `./app.js`).
+- `demos.html`, `solutions.html`, `rollout.html`, `contact.html`, `app.js` — Preserved as dark Night-Shift Terminal subpages.

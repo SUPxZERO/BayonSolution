@@ -34,14 +34,19 @@
 
 ---
 
-## 2. Five-Page Architecture & Interactive Features
+## 2. Front-Page Architecture (Layout 2.1 · Asymmetric Hardware Counter Split) & 5-Page System
 
-All 5 pages default to `<html lang="km">`, include `[data-lang-toggle]` (`ខ្មែរ / EN`) in the sticky header, mark the active page with `aria-current="page"`, and load shared scripts in exact order:
-`../../shared/bayon-config.js` → `../../shared/bayon-2x-i18n.js` → `../../shared/bayon-2x-engine.js` → `../../shared/concept-switcher.js` → `./app.js`.
+`index.html` runs `<body class="c02-front" data-page="index" data-variant="2.1">` and loads the shared front-page controller without `./app.js`:
+`../../shared/bayon-config.js` → `../../shared/bayon-2x-i18n.js` → `../../shared/bayon-2x-engine.js` → `../../shared/bayon-2x-front.js` → `../../shared/concept-switcher.js`.
 
-| Page | Purpose | Interactive & Visual Elements |
+Subpages (`demos.html`, `solutions.html`, `rollout.html`, `contact.html`) load `./app.js` instead of `bayon-2x-front.js`. All 5 pages default to `<html lang="km">`, include `[data-lang-toggle]` (`ខ្មែរ / EN`) in the sticky header, and mark the active page with `aria-current="page"`.
+
+| Band / Page | Purpose | Interactive & Visual Elements |
 | :--- | :--- | :--- |
-| [`index.html`](./index.html) | Home & Counter Hero | Matte-black hardware rig with 3 quick-ring drink tiles, live `USD` + `KHR (4,050 ៛)` totals, live bilingual 80mm thermal receipt slot, live **Chart A** (rounded-top vertical bars, `#006AFF` rush-hour bar & hover, dashed `#DDD8D0` grid) + **Chart B** KPI summary synced from `BAYON_2X_ENGINE`, and links to all 5 pages. |
+| [`index.html`](./index.html) · Hero (`#F7F5F2`) | 50/50 Asymmetric Hardware Counter Split | Left: Cambodian vertical selector (`[data-c02-vertical="retail\|pharmacy\|pawn"]`), dynamic headline/promise/badge (`[data-c02-v-headline]`, `[data-c02-v-promise]`, `[data-c02-v-badge]`), dual pill CTAs (`demos.html`, `contact.html`), zero public pricing notice. Right: `#161514` `20px` counter rig (`.c02-rig`) with Bakong KHQR verified badge, `[data-c02-tiles data-count="3"]`, live `USD` + `KHR (4,050 ៛)` totals, `[data-c02-complete]`, `[data-c02-msg]`, and recessed printer slot dropping the 80mm serrated slip (`[data-c02-receipt]`). |
+| [`index.html`](./index.html) · Band 2 (`#FFFFFF`) | Hardware, Simulators & Rules | Phnom Penh counter hardware strip (`80mm`, `2D scanner`, `Bakong KHQR`, `RJ11 drawer`), 3 clickable Simulator Test cards (`demos.html#coffee`, `demos.html#retail`, `demos.html#loan`), and an Enforced Rules teaser linking to `solutions.html`. |
+| [`index.html`](./index.html) · Band 3 (`#F7F5F2`) | Live KPIs & Dual Charts | 4 live KPI tiles (`[data-c02-kpi="todayUsd\|todayKhr\|orders\|peak"]`) with count-up animation + side-by-side `[data-c02-chart="a"]` and `[data-c02-chart="b"]` inline SVGs synced from `BAYON_2X_ENGINE`. |
+| [`index.html`](./index.html) · Band 4 (`#161514`) | 6 PM Stress-Test Console & Subpage Nav | 2-pane interactive 18:00 failure console (`[data-c02-stress="router\|void\|drift"]`, `[data-c02-s-kicker]`, `[data-c02-s-badge]`, `[data-c02-s-title]`, `[data-c02-s-log]`, `[data-c02-s-guarantee]`, `[data-c02-s-metric]`), followed by 4 subpage cards (`demos.html`, `solutions.html`, `rollout.html`, `contact.html`) and footer. |
 | [`demos.html`](./demos.html) | Live Counter Simulators | Tabbed workspace (`Coffee shop`, `Mini-mart & pharmacy`, `Pawn & micro-loan`) paired with a **sticky 80mm bilingual receipt column** (`.sticky-receipt`). Includes: (1) Coffee POS with `M`/`L` (+`$0.50`), ice/sugar (`0% / 50% / 100%`), mixed USD/KHR cash tender (`100 ៛` change rounding), and **Bakong KHQR Verify Popup** with pulse ring; (2) Mini-mart/Pharmacy with 6 SKUs, live stock deduction (`<= 5` low-stock flag), **Manager PIN `4050`** guard for `> 5%` discounts & line voids, and **Simulate Wi-Fi Drop** offline queue + sync; (3) Pawn/Micro-Loan calculator (`Flat` vs. `Reducing balance`, `$500–$25,000`, `3–24` months) + **Simulate Day +1 Overdue** bilingual Telegram preview; plus **Chart A**, **Chart B**, and **Chart C** inline SVGs. |
 | [`solutions.html`](./solutions.html) | Operational Rules | Before/After rule cards with interactive proofs (`Try a 15% discount`, `Simulate Day +1 overdue` with bilingual Telegram alert preview, `Transfer 20 units`, `Blind shift close`) + **Chart B** (`Before vs. After Shrinkage & Cash Leakage`) and blocked-attempts KPI counter. |
 | [`rollout.html`](./rollout.html) | Rollout & Hardware | 4-stage onboarding timeline (`Day 1` → `Day 4` → `Day 8` → `Go-Live`), interactive matte-black **Offline Continuity Drill** (`Simulate Wi-Fi drop`, `Ring a test sale`, `Sync now` + live receipt feed), and Phnom Penh hardware specification cards (`Xprinter / Epson 80mm`, `2D Scanners`, `Bakong KHQR Stand`, `Windows / Android Touch`, `RJ11 Cash Drawer`). |

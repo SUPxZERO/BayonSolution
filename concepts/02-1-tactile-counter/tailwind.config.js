@@ -9,6 +9,7 @@ export default {
   content: [
     path.join(__dirname, '*.html'),
     path.join(__dirname, '*.js'),
+    path.join(__dirname, '../../shared/bayon-2x-front.js'),
   ],
   theme: {
     extend: {

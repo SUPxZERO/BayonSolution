@@ -16,11 +16,46 @@
   ];
 
   var DEFAULT_VARIATIONS_2X = [
-    { num: '2.1', name: 'Tactile Hardware Counter', path: '/concepts/02-1-tactile-counter/' },
-    { num: '2.2', name: 'Night-Shift Dark Terminal', path: '/concepts/02-2-night-terminal/' },
-    { num: '2.3', name: 'Swiss Ledger & Sharp Grid', path: '/concepts/02-3-swiss-audit/' },
-    { num: '2.4', name: 'Warm Khmer Caf\u00e9 & Hospitality', path: '/concepts/02-4-khmer-cafe/' },
-    { num: '2.5', name: 'High-Density Bento Command', path: '/concepts/02-5-bento-cockpit/' },
+    {
+      num: '2.1',
+      name: 'Asymmetric Hardware Split',
+      nameKm: 'តុបញ្ជរ POS បែងចែកឆ្វេងស្តាំ',
+      path: '/concepts/02-1-tactile-counter/',
+      accent: '#006AFF',
+      bg: '#F7F5F2',
+    },
+    {
+      num: '2.2',
+      name: 'Left-Rail Counter Cockpit',
+      nameKm: 'ផ្ទាំងបញ្ជារបារចំហៀង',
+      path: '/concepts/02-2-night-terminal/',
+      accent: '#006AFF',
+      bg: '#F7F5F2',
+    },
+    {
+      num: '2.3',
+      name: 'Exposed-Grid Counter Ledger',
+      nameKm: 'តារាងបញ្ជរក្រឡាច្បាស់ 01/05',
+      path: '/concepts/02-3-swiss-audit/',
+      accent: '#006AFF',
+      bg: '#F7F5F2',
+    },
+    {
+      num: '2.4',
+      name: 'Centered Receipt Showcase',
+      nameKm: 'បង្កាន់ដៃ 80mm នៅចំកណ្តាល',
+      path: '/concepts/02-4-khmer-cafe/',
+      accent: '#006AFF',
+      bg: '#F7F5F2',
+    },
+    {
+      num: '2.5',
+      name: 'High-Density Bento Command',
+      nameKm: 'ផ្ទាំងបញ្ជរប្រអប់ Bento',
+      path: '/concepts/02-5-bento-cockpit/',
+      accent: '#006AFF',
+      bg: '#F7F5F2',
+    },
   ];
 
   var SUBPAGES = ['index.html', 'demos.html', 'solutions.html', 'rollout.html', 'contact.html'];
@@ -110,6 +145,7 @@
         'display:inline-flex',
         'align-items:center',
         'justify-content:center',
+        'gap:5px',
         'min-height:28px',
         'padding:0 9px',
         'border-radius:6px',
@@ -147,13 +183,33 @@
     function addPill(item, href, isActive, label) {
       var link = document.createElement('a');
       link.href = href;
-      link.textContent = item.num;
-      link.title = item.num + ' \u2014 ' + item.name;
+      link.title = item.num + ' \u2014 ' + item.name + (item.nameKm ? ' (' + item.nameKm + ')' : '');
       link.setAttribute('aria-label', label);
+      if (item.accent) {
+        link.setAttribute('data-accent', item.accent);
+      }
+      if (item.bg) {
+        link.setAttribute('data-bg', item.bg);
+      }
       if (isActive) {
         link.setAttribute('aria-current', 'page');
       }
       styleLink(link, isActive);
+      if (item.accent || item.bg) {
+        var badge = document.createElement('span');
+        badge.setAttribute('aria-hidden', 'true');
+        badge.style.cssText = [
+          'display:inline-block',
+          'width:8px',
+          'height:8px',
+          'border-radius:9999px',
+          'flex-shrink:0',
+          'background:' + (item.accent || '#006AFF'),
+          'box-shadow:0 0 0 1.5px ' + (item.bg || (isActive ? '#0F172A' : '#F8FAFC')),
+        ].join(';');
+        link.appendChild(badge);
+      }
+      link.appendChild(document.createTextNode(item.num));
       attachFocusStyle(link, isActive);
       linksWrap.appendChild(link);
       navLinks.push(link);

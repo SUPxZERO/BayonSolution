@@ -1438,3 +1438,1107 @@ dialog.khqr::backdrop {
     display: none !important;
   }
 }
+
+
+/* === Concept 02 Unified Front-Page System (body.c02-front) === */
+html:has(body.c02-front) {
+  background-color: #F7F5F2;
+  color: #141312;
+  font-family: "Work Sans", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
+  scroll-padding-top: 84px;
+  scroll-behavior: smooth;
+}
+
+html:has(body.c02-front)[lang="km"] {
+  line-height: 1.75;
+}
+
+html:has(body.c02-front)[lang="km"] :is(h1, h2, h3, h4, .c02-h1, .c02-h2, .c02-h3) {
+  letter-spacing: 0;
+  line-height: 1.48;
+}
+
+html:has(body.c02-front) ::selection {
+  background-color: #006AFF;
+  color: #FFFFFF;
+}
+
+html:has(body.c02-front) ::-webkit-scrollbar-track {
+  background: #EDE9E3;
+  border-left: 1px solid #DDD8D0;
+}
+
+html:has(body.c02-front) ::-webkit-scrollbar-thumb {
+  background: #6B6660;
+  border: 2px solid #EDE9E3;
+}
+
+html:has(body.c02-front) ::-webkit-scrollbar-thumb:hover {
+  background: #006AFF;
+}
+
+body.c02-front {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F7F5F2;
+  color: #141312;
+  font-family: "Work Sans", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+body.c02-front :focus-visible {
+  outline: 2px solid #006AFF;
+  outline-offset: 2px;
+}
+
+body.c02-front :is(.c02-rig, .c02-screen, .c02-footer) :focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+body.c02-front .skip-link {
+  background: #161514;
+  color: #FFFFFF;
+  border: 2px solid #006AFF;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+}
+
+body.c02-front .skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* ---------- Typography ---------- */
+body.c02-front .c02-display,
+body.c02-front .c02-h1,
+body.c02-front .c02-h2,
+body.c02-front .c02-h3 {
+  font-family: "Outfit", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+body.c02-front .c02-h1 {
+  font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+}
+
+body.c02-front .c02-h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+body.c02-front .c02-h3 {
+  font-size: 1.1875rem;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+html[lang="km"] body.c02-front :is(.c02-h1, .c02-h2, .c02-h3) {
+  letter-spacing: 0;
+}
+
+body.c02-front .c02-mono,
+body.c02-front .num {
+  font-family: "JetBrains Mono", "Kantumruy Pro", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+body.c02-front .c02-kicker {
+  font-family: "JetBrains Mono", "Kantumruy Pro", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0052CC;
+}
+
+html[lang="km"] body.c02-front .c02-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+}
+
+body.c02-front .c02-muted {
+  color: #4A4744;
+}
+
+/* ---------- Progress Bar & Sticky Header ---------- */
+body.c02-front .c02-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: rgba(247, 245, 242, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #DDD8D0;
+}
+
+body.c02-front #c02-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+body.c02-front #c02-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #006AFF;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+body.c02-front .c02-hdr-inner {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 12px;
+  border-left: 1px solid #DDD8D0;
+  border-right: 1px solid #DDD8D0;
+}
+
+@media (min-width: 768px) {
+  body.c02-front .c02-hdr-inner {
+    padding: 6px 20px;
+  }
+}
+
+body.c02-front .c02-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px 4px 4px;
+  color: #141312;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+body.c02-front .c02-brand-name {
+  font-family: "Outfit", "Kantumruy Pro", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+body.c02-front .c02-brand-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #161514;
+  color: #FFFFFF;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+body.c02-front .c02-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+@media (min-width: 1024px) {
+  body.c02-front .c02-nav {
+    display: flex;
+  }
+}
+
+body.c02-front .c02-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #141312;
+  text-decoration: none;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+body.c02-front .c02-nav-pill[aria-current="page"] {
+  background: #161514;
+  color: #FFFFFF;
+  border-color: #161514;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-nav-pill:hover:not([aria-current="page"]) {
+    background: #EDE9E3;
+    border-color: #DDD8D0;
+  }
+}
+
+body.c02-front .c02-hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+body.c02-front [data-c02-sec-counter] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 78px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #DDD8D0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #141312;
+}
+
+body.c02-front .c02-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px;
+  border-radius: 9999px;
+  border: 1px solid #DDD8D0;
+  background: #FFFFFF;
+  color: #141312;
+  font-family: "Kantumruy Pro", "Work Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.c02-front .c02-lang-btn .lt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9999px;
+}
+
+body.c02-front .c02-lang-btn .lt-sep {
+  color: #4A4744;
+  padding: 0 2px;
+}
+
+html[lang="km"] body.c02-front .c02-lang-btn .lt-km,
+html[lang="en"] body.c02-front .c02-lang-btn .lt-en {
+  background: #161514;
+  color: #FFFFFF;
+}
+
+body.c02-front [data-c02-menu-btn] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid #DDD8D0;
+  background: #FFFFFF;
+  color: #141312;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.c02-front [data-c02-menu-btn][aria-expanded="true"] {
+  background: #161514;
+  color: #FFFFFF;
+  border-color: #161514;
+}
+
+@media (min-width: 1024px) {
+  body.c02-front [data-c02-menu-btn] {
+    display: none;
+  }
+}
+
+body.c02-front #c02-mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: #EDE9E3;
+  border-top: 1px solid #DDD8D0;
+  border-bottom: 1px solid #DDD8D0;
+}
+
+body.c02-front #c02-mobile-nav[hidden] {
+  display: none;
+}
+
+body.c02-front #c02-mobile-nav.is-open {
+  display: flex;
+}
+
+@media (min-width: 1024px) {
+  body.c02-front #c02-mobile-nav.is-open {
+    display: none;
+  }
+}
+
+/* ---------- Exposed-Grid Frame, Sections & Rule Draw ---------- */
+body.c02-front .c02-frame {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  border-left: 1px solid #DDD8D0;
+  border-right: 1px solid #DDD8D0;
+  background: #F7F5F2;
+  flex: 1 0 auto;
+}
+
+body.c02-front .c02-sec {
+  position: relative;
+  border-top: 1px solid #DDD8D0;
+}
+
+body.c02-front .c02-sec:first-child {
+  border-top: 0;
+}
+
+body.c02-front .c02-sec-pad {
+  padding: 36px 16px;
+}
+
+@media (min-width: 768px) {
+  body.c02-front .c02-sec-pad {
+    padding: 52px 28px;
+  }
+}
+
+body.c02-front .c02-rule-draw {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 100%;
+  height: 2px;
+  background: #161514;
+  transform: scaleX(1);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+body.c02-front .c02-rule-draw--inline {
+  position: relative;
+  top: 0;
+  margin-bottom: 12px;
+}
+
+html.js body.c02-front .c02-rule-draw {
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+html.js body.c02-front .c02-rule-draw.is-drawn {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.c02-front) {
+    scroll-behavior: auto;
+  }
+  html.js body.c02-front .c02-rule-draw {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+body.c02-front .c02-grid {
+  display: grid;
+  gap: 1px;
+  background: #DDD8D0;
+  border: 1px solid #DDD8D0;
+}
+
+body.c02-front .c02-grid > * {
+  background: #FFFFFF;
+  min-width: 0;
+}
+
+body.c02-front .c02-grid--panel > .c02-cell-panel {
+  background: #EDE9E3;
+}
+
+body.c02-front .c02-grid--stone > .c02-cell-stone {
+  background: #F7F5F2;
+}
+
+body.c02-front .c02-cell {
+  padding: 18px;
+}
+
+@media (min-width: 768px) {
+  body.c02-front .c02-cell {
+    padding: 24px;
+  }
+}
+
+body.c02-front .c02-sec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4A4744;
+}
+
+body.c02-front .c02-sec-tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #006AFF;
+}
+
+/* ---------- Tactile Radii & Shadows (.c02-*) ---------- */
+body.c02-front .c02-key,
+body.c02-front .c02-chip {
+  border-radius: 9999px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+body.c02-front .c02-key {
+  padding: 10px 20px;
+  font-size: 15px;
+  border: 1px solid #DDD8D0;
+  background: #FFFFFF;
+  color: #141312;
+  box-shadow: 0 2px 0 #DDD8D0, 0 6px 14px -8px rgba(20, 19, 18, 0.2);
+  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+body.c02-front .c02-key--primary {
+  background: #006AFF;
+  border-color: #0052CC;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #0047B3, 0 10px 20px -8px rgba(20, 19, 18, 0.28);
+}
+
+body.c02-front .c02-key--dark {
+  background: #161514;
+  border-color: #161514;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #080707, 0 8px 16px -8px rgba(20, 19, 18, 0.35);
+}
+
+body.c02-front .c02-key:active {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-key:hover {
+    border-color: #161514;
+    background: #EDE9E3;
+  }
+  body.c02-front .c02-key--primary:hover {
+    background: #0052CC;
+    border-color: #0043A8;
+    color: #FFFFFF;
+  }
+  body.c02-front .c02-key--dark:hover {
+    background: #006AFF;
+    border-color: #0052CC;
+    color: #FFFFFF;
+  }
+}
+
+body.c02-front .c02-chip {
+  padding: 8px 16px;
+  font-size: 14px;
+  border: 1px solid #DDD8D0;
+  background: #FFFFFF;
+  color: #141312;
+  box-shadow: 0 1px 2px rgba(20, 19, 18, 0.06);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+body.c02-front .c02-chip.is-active,
+body.c02-front .c02-chip[aria-pressed="true"] {
+  background: #161514;
+  border-color: #161514;
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 #006AFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-chip:hover:not(.is-active):not([aria-pressed="true"]) {
+    background: #EDE9E3;
+    border-color: #161514;
+  }
+}
+
+body.c02-front .c02-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  background: #EDE9E3;
+  color: #141312;
+  border: 1px solid #DDD8D0;
+}
+
+body.c02-front .c02-badge[data-tone="safe"] {
+  background: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-badge[data-tone="bad"] {
+  background: #B83200;
+  border-color: #B83200;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-badge[data-tone="electric"] {
+  background: #006AFF;
+  border-color: #0052CC;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-card {
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #DDD8D0;
+  box-shadow: 0 1px 2px rgba(20, 19, 18, 0.05), 0 14px 32px -22px rgba(20, 19, 18, 0.18);
+}
+
+body.c02-front .c02-rig {
+  border-radius: 20px;
+  background: #161514;
+  color: #FFFFFF;
+  border: 1px solid #2E2B28;
+  box-shadow: 0 20px 44px -22px rgba(20, 19, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.c02-front .c02-screen {
+  border-radius: 14px;
+  background: #0B0A09;
+  color: #FFFFFF;
+  border: 1px solid #2E2B28;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------- Quick-Ring Tiles (12px) ---------- */
+body.c02-front [data-c02-tiles] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  body.c02-front [data-c02-tiles][data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+body.c02-front .c02-tile {
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  text-align: left;
+  background: #22201E;
+  color: #FFFFFF;
+  border: 1px solid #3B3733;
+  box-shadow: 0 3px 0 #0B0A09, inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  transition: transform 90ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+body.c02-front .c02-tile:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0B0A09;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-tile:hover {
+    background: #2C2926;
+    border-color: #006AFF;
+  }
+}
+
+body.c02-front .c02-tile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.35;
+}
+
+body.c02-front .c02-tile-sub {
+  font-size: 12px;
+  color: #C7C2BA;
+  line-height: 1.3;
+}
+
+body.c02-front .c02-tile-price {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #93C5FD;
+}
+
+body.c02-front [data-c02-msg] {
+  min-height: 24px;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #E5E0D8;
+}
+
+body.c02-front [data-c02-msg][data-tone="ok"] {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #15803D;
+  color: #FFFFFF;
+}
+
+body.c02-front [data-c02-msg][data-tone="bad"] {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #B83200;
+  color: #FFFFFF;
+}
+
+/* ---------- 80mm Serrated Receipt ---------- */
+body.c02-front .c02-receipt {
+  width: 100%;
+  max-width: 316px;
+  margin: 0 auto;
+}
+
+body.c02-front .c02-receipt-paper {
+  background: #FFFFFF;
+  color: #141312;
+  padding: 18px 16px 14px;
+  border: 1px solid #DDD8D0;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 14px 30px -18px rgba(20, 19, 18, 0.25);
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="km"] body.c02-front .c02-receipt-paper {
+  line-height: 1.68;
+}
+
+body.c02-front .c02-rc-center {
+  text-align: center;
+}
+
+body.c02-front .c02-rc-center small,
+body.c02-front .c02-rc-l small {
+  display: block;
+  font-size: 11px;
+  color: #4A4744;
+}
+
+body.c02-front .c02-rc-shop {
+  font-family: "Outfit", "Kantumruy Pro", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #141312;
+}
+
+body.c02-front .c02-rc-rule {
+  border-top: 1px dashed #A39C90;
+  margin: 8px 0;
+}
+
+body.c02-front .c02-rc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+body.c02-front .c02-rc-r {
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.c02-front .c02-rc-total {
+  font-weight: 700;
+  font-size: 13px;
+  color: #141312;
+}
+
+body.c02-front .c02-rc-mods {
+  font-size: 11px;
+  color: #4A4744;
+  padding-left: 8px;
+  margin-bottom: 3px;
+}
+
+body.c02-front .c02-rc-stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #EDE9E3;
+  color: #141312;
+  border: 1px solid #DDD8D0;
+}
+
+body.c02-front .c02-rc-stamp[data-s="paid"] {
+  background: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-rc-stamp[data-s="queued"] {
+  background: #B83200;
+  border-color: #B83200;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-rc-stamp[data-s="draft"] {
+  background: #006AFF;
+  border-color: #0052CC;
+  color: #FFFFFF;
+}
+
+body.c02-front .c02-serrated {
+  height: 12px;
+  background:
+    linear-gradient(-45deg, transparent 8px, #FFFFFF 0) 0 0 / 12px 12px repeat-x,
+    linear-gradient(45deg, transparent 8px, #FFFFFF 0) 0 0 / 12px 12px repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(20, 19, 18, 0.14));
+}
+
+@keyframes c02-slip-in {
+  0% { transform: translateY(-8px); opacity: 0.72; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+body.c02-front .c02-receipt-slide .c02-receipt-paper {
+  animation: c02-slip-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Inline SVG Charts (A & B) ---------- */
+body.c02-front .c02-chart {
+  position: relative;
+  width: 100%;
+}
+
+body.c02-front .c02-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+body.c02-front .c02-bar {
+  outline: none;
+  cursor: pointer;
+}
+
+body.c02-front .c02-bar:focus-visible .c02-bar-shape {
+  stroke: #141312;
+  stroke-width: 2;
+}
+
+body.c02-front .c02-bar-shape {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: opacity 120ms ease;
+}
+
+@keyframes c02-bar-rise {
+  from { transform: scaleY(0); opacity: 0.35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes c02-bar-flash {
+  0% { filter: brightness(1.35); }
+  100% { filter: brightness(1); }
+}
+
+body.c02-front .c02-chart:not(.is-drawn) .c02-bar-shape {
+  transform: scaleY(0);
+}
+
+body.c02-front .c02-chart.is-drawn .c02-bar-shape {
+  animation: c02-bar-rise 420ms cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--i, 0) * 35ms) both;
+}
+
+body.c02-front .c02-bar.is-flash .c02-bar-shape {
+  animation: c02-bar-flash 650ms ease;
+}
+
+body.c02-front .c02-tip {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #161514;
+  color: #FFFFFF;
+  border: 1px solid #2E2B28;
+  box-shadow: 0 8px 20px -8px rgba(20, 19, 18, 0.45);
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease;
+}
+
+body.c02-front .c02-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.c02-front .c02-chart .sr-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.c02-front .c02-chart:not(.is-drawn) .c02-bar-shape {
+    transform: none;
+  }
+  body.c02-front .c02-chart.is-drawn .c02-bar-shape,
+  body.c02-front .c02-bar.is-flash .c02-bar-shape,
+  body.c02-front .c02-receipt-slide .c02-receipt-paper {
+    animation: none;
+  }
+}
+
+/* ---------- 6 PM Stress-Test Log Rows ---------- */
+body.c02-front .c02-log-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: baseline;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2A2724;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+body.c02-front .c02-log-row:last-child {
+  border-bottom: 0;
+}
+
+body.c02-front .c02-log-tag {
+  color: #93C5FD;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body.c02-front .c02-log-text {
+  color: #F7F5F2;
+}
+
+/* ---------- Section 05 Numbered Directory Rows (Instant Hover Inversion) ---------- */
+body.c02-front .c02-dir-list {
+  display: grid;
+  gap: 1px;
+  background: #DDD8D0;
+  border: 1px solid #DDD8D0;
+}
+
+body.c02-front .c02-dir-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 20px 18px;
+  background: #FFFFFF;
+  color: #141312;
+  text-decoration: none;
+  transition: none;
+}
+
+@media (min-width: 768px) {
+  body.c02-front .c02-dir-row {
+    grid-template-columns: 76px minmax(0, 1.3fr) minmax(0, 1.2fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+  }
+}
+
+body.c02-front .c02-dir-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0052CC;
+}
+
+body.c02-front .c02-dir-title {
+  font-family: "Outfit", "Kantumruy Pro", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+body.c02-front .c02-dir-body {
+  font-size: 14px;
+  color: #4A4744;
+  margin: 0;
+}
+
+body.c02-front .c02-dir-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid #DDD8D0;
+  background: #F7F5F2;
+  color: #141312;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.c02-front .c02-dir-subpill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid #DDD8D0;
+  background: #F7F5F2;
+  color: #141312;
+  font-family: "JetBrains Mono", "Kantumruy Pro", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-dir-row:hover {
+    background: #161514;
+    color: #FFFFFF;
+  }
+  body.c02-front .c02-dir-row:hover .c02-dir-num {
+    color: #93C5FD;
+  }
+  body.c02-front .c02-dir-row:hover .c02-dir-body {
+    color: #D6D1C9;
+  }
+  body.c02-front .c02-dir-row:hover .c02-dir-cta,
+  body.c02-front .c02-dir-row:hover .c02-dir-subpill {
+    background: #22201E;
+    border-color: #4A4744;
+    color: #FFFFFF;
+  }
+  body.c02-front .c02-dir-row:hover .c02-dir-cta:hover,
+  body.c02-front .c02-dir-row:hover .c02-dir-subpill:hover {
+    background: #006AFF;
+    border-color: #006AFF;
+    color: #FFFFFF;
+  }
+}
+
+/* ---------- Hardware Footer (#161514) ---------- */
+body.c02-front .c02-footer {
+  background: #161514;
+  color: #FFFFFF;
+  border-top: 1px solid #2E2B28;
+  padding-bottom: 84px;
+}
+
+body.c02-front .c02-footer-frame {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-left: 1px solid #2E2B28;
+  border-right: 1px solid #2E2B28;
+}
+
+body.c02-front .c02-footer-grid {
+  display: grid;
+  gap: 1px;
+  background: #2E2B28;
+}
+
+body.c02-front .c02-footer-grid > * {
+  background: #161514;
+}
+
+body.c02-front .c02-footer-muted {
+  color: #C7C2BA;
+}
+
+body.c02-front .c02-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.c02-front .c02-footer-link:hover {
+    color: #93C5FD;
+  }
+}

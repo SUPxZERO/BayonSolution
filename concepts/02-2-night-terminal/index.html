@@ -3,287 +3,606 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-km="BayonSolution 2.2 · ស្ថានីយពេលយប់ ២៤ ម៉ោង" data-en="BayonSolution 2.2 · Night-Shift Dark Terminal">BayonSolution 2.2 · ស្ថានីយពេលយប់ ២៤ ម៉ោង</title>
-<meta name="description" content="A low-glare POS for 24/7 pharmacies and night counters in Phnom Penh. Offline queue, manager PIN 4050, expiry-first stock and live charts.">
-<meta name="theme-color" content="#090A0C">
-<meta name="color-scheme" content="dark">
+<title data-km="BayonSolution 2.2 · ផ្ទាំងបញ្ជរ POS របារចំហៀង" data-en="BayonSolution 2.2 · Left-Rail Counter Cockpit">BayonSolution 2.2 · ផ្ទាំងបញ្ជរ POS របារចំហៀង</title>
+<meta name="description" content="Concept 02 Left-Rail Counter Cockpit for Cambodian retail, pharmacy, coffee, and pawn counters. Split USD & KHR at 4,050 ៛, Bakong KHQR, PIN 4050, and 80mm thermal receipts.">
+<meta name="theme-color" content="#F7F5F2">
+<meta name="color-scheme" content="light">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%23090A0C'/%3E%3Crect x='4.5' y='4.5' width='15' height='15' rx='3' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Cpath d='M4.5 9.5H19.5M9.5 9.5V19.5' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Crect x='12.5' y='12.5' width='4' height='4' rx='1' fill='%2338BDF8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%23161514'/%3E%3Crect x='4.5' y='4.5' width='15' height='15' rx='3' stroke='%23006AFF' stroke-width='1.8'/%3E%3Cpath d='M9.5 5V19M5 10.5H19' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3Ccircle cx='14.5' cy='15' r='2' fill='%23006AFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Khmer:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
-<script>
-document.documentElement.classList.add('js');
-try { if (localStorage.getItem('bayon22_rail') === 'collapsed') document.documentElement.setAttribute('data-rail', 'collapsed'); } catch (e) {}
-</script>
 <script src="../../shared/bayon-config.js" defer></script>
 <script src="../../shared/bayon-2x-i18n.js" defer></script>
 <script src="../../shared/bayon-2x-engine.js" defer></script>
+<script src="../../shared/bayon-2x-front.js" defer></script>
 <script src="../../shared/concept-switcher.js" defer></script>
-<script src="./app.js" defer></script>
 </head>
-<body data-page="index.html">
-<a class="skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+<body class="c02-front" data-page="index" data-variant="2.2">
+<a class="c02-skip" href="#main" data-i18n="nav.skip">រំលងទៅមាតិកាសំខាន់</a>
+<div id="c02-progress" aria-hidden="true"><span></span></div>
 
-<aside class="rail" id="rail" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
-  <div class="rail-head">
-    <a class="brand" href="index.html" aria-label="BayonSolution"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#090A0C" stroke="rgba(255,255,255,0.18)"/><rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#38BDF8" stroke-width="1.5"/><path d="M4.5 9.5H19.5M9.5 9.5V19.5" stroke="#38BDF8" stroke-width="1.5"/><rect x="12.5" y="12.5" width="4" height="4" rx="1" fill="#38BDF8"/></svg><span class="brand-text"><span class="brand-name">BayonSolution</span><span class="brand-sub">2.2 · night terminal</span></span></a>
-    <button type="button" class="icon-btn rail-collapse" data-rail-toggle aria-expanded="true" aria-controls="rail" data-km-aria="បង្រួម ឬ ពង្រីកម៉ឺនុយចំហៀង" data-en-aria="Collapse or expand the side rail" aria-label="បង្រួម ឬ ពង្រីកម៉ឺនុយចំហៀង"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M15 6l-6 6 6 6"/></svg></button>
+<!-- Collapsible #161514 Left Vertical Rail -->
+<aside id="c02-rail" data-c02-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+  <div class="c02-rail-head">
+    <a class="c02-rail-brand" href="index.html" aria-label="BayonSolution 2.2">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+        <rect width="24" height="24" rx="6" fill="#22201E" stroke="rgba(255,255,255,0.18)"/>
+        <rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#006AFF" stroke-width="1.8"/>
+        <path d="M9.5 5V19M5 10.5H19" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="14.5" cy="15" r="2" fill="#006AFF"/>
+      </svg>
+      <span class="c02-rail-brand-text">
+        <span class="c02-rail-brand-name">BayonSolution</span>
+        <span class="c02-rail-brand-sub">2.2 · COCKPIT</span>
+      </span>
+    </a>
+    <button type="button" class="c02-rail-toggle" data-c02-rail-toggle aria-expanded="true" aria-controls="c02-rail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6"/>
+      </svg>
+      <span class="sr-only" data-c02-rail-label>បង្រួមរបារ</span>
+    </button>
   </div>
-  <nav class="rail-nav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
-        <a class="rail-link" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span class="rail-label" data-i18n="nav.home">ទំព័រដើម</span></a>
-        <a class="rail-link" href="demos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg><span class="rail-label" data-i18n="nav.demos">បង្ហាញផ្ទាល់</span></a>
-        <a class="rail-link" href="solutions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="rail-label" data-i18n="nav.solutions">ដំណោះស្រាយ</span></a>
-        <a class="rail-link" href="rollout.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 010 8H10a4 4 0 000 8"/></svg><span class="rail-label" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</span></a>
-        <a class="rail-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5h16v11H9l-5 4z"/></svg><span class="rail-label" data-i18n="nav.contact">ទំនាក់ទំនង</span></a>
+
+  <nav class="c02-rail-nav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+    <a class="c02-rail-link" href="index.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>
+      <span class="c02-rail-label" data-i18n="nav.home">ទំព័រដើម</span>
+    </a>
+    <a class="c02-rail-link" href="demos.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>
+      <span class="c02-rail-label" data-i18n="nav.demos">បង្ហាញផ្ទាល់</span>
+    </a>
+    <a class="c02-rail-link" href="solutions.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span class="c02-rail-label" data-i18n="nav.solutions">ដំណោះស្រាយ</span>
+    </a>
+    <a class="c02-rail-link" href="rollout.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 010 8H10a4 4 0 000 8"/></svg>
+      <span class="c02-rail-label" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</span>
+    </a>
+    <a class="c02-rail-link" href="contact.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+      <span class="c02-rail-label" data-i18n="nav.contact">ទំនាក់ទំនង</span>
+    </a>
   </nav>
-  <div class="rail-section">
-    <p class="spy-title"><span data-km="នៅលើទំព័រនេះ" data-en="On this page">នៅលើទំព័រនេះ</span></p>
-    <div class="spy" data-spy-list>
-      <span class="spy-ind" aria-hidden="true"></span>
-          <a href="#hero" data-spy-link="hero"><span>01</span><span data-km="បញ្ជរយប់" data-en="Night counter">បញ្ជរយប់</span></a>
-          <a href="#telemetry" data-spy-link="telemetry"><span>02</span><span data-km="ទិន្នន័យផ្ទាល់" data-en="Live telemetry">ទិន្នន័យផ្ទាល់</span></a>
-          <a href="#night" data-spy-link="night"><span>03</span><span data-km="ម៉ោង 3 ទៀបភ្លឺ" data-en="3 AM rules">ម៉ោង 3 ទៀបភ្លឺ</span></a>
-          <a href="#pages" data-spy-link="pages"><span>04</span><span data-km="រុករកបញ្ជរ" data-en="Explore">រុករកបញ្ជរ</span></a>
+
+  <div class="c02-rail-section">
+    <p class="c02-rail-eyebrow" data-km="ផ្នែកទំព័រ 01–04" data-en="Stages 01–04">ផ្នែកទំព័រ 01–04</p>
+    <div class="c02-spy-list">
+      <a class="c02-spy-link" href="#stage-counter" data-c02-spy="stage-counter">
+        <span class="c02-spy-num">01</span>
+        <span class="c02-spy-text" data-km="បញ្ជររហ័ស និង 80mm" data-en="Counter Deck">បញ្ជររហ័ស និង 80mm</span>
+      </a>
+      <a class="c02-spy-link" href="#stage-simulators" data-c02-spy="stage-simulators">
+        <span class="c02-spy-num">02</span>
+        <span class="c02-spy-text" data-km="ម៉ាស៊ីនសាកល្បង ៣" data-en="3 Simulators">ម៉ាស៊ីនសាកល្បង ៣</span>
+      </a>
+      <a class="c02-spy-link" href="#stage-charts" data-c02-spy="stage-charts">
+        <span class="c02-spy-num">03</span>
+        <span class="c02-spy-text" data-km="តារាង 6 ល្ងាច" data-en="6 PM Telemetry">តារាង 6 ល្ងាច</span>
+      </a>
+      <a class="c02-spy-link" href="#stage-stress" data-c02-spy="stage-stress">
+        <span class="c02-spy-num">04</span>
+        <span class="c02-spy-text" data-km="តេស្តសម្ពាធ 6 ល្ងាច" data-en="Stress Test">តេស្តសម្ពាធ 6 ល្ងាច</span>
+      </a>
     </div>
   </div>
-  <div class="rail-foot rail-extra">
-    <p class="mono"><span data-km="ប៊ូតុង 1–4 ប្តូរបញ្ជរនៅទំព័របង្ហាញផ្ទាល់" data-en="Keys 1–4 switch registers on Live Demos">ប៊ូតុង 1–4 ប្តូរបញ្ជរនៅទំព័របង្ហាញផ្ទាល់</span></p>
+
+  <div class="c02-rail-foot">
+    <div class="c02-rail-clock-box" role="timer" aria-live="off">
+      <span class="c02-rail-clock-label c02-clock-meta" data-c02-i18n="rail.clockLabel">ម៉ោងភ្នំពេញ (ICT)</span>
+      <div class="c02-rail-clock-val">
+        <span class="c02-live-dot" aria-hidden="true"></span>
+        <span data-c02-clock>--:--:-- ICT</span>
+      </div>
+    </div>
+    <a class="c02-rail-cta" href="demos.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span class="c02-rail-cta-text" data-km="បើកម៉ាស៊ីន POS" data-en="Open POS Demo">បើកម៉ាស៊ីន POS</span>
+    </a>
   </div>
 </aside>
 
-<div class="shell">
-  <header class="topbar">
-    <button type="button" class="icon-btn menu-btn" data-drawer-open aria-controls="drawer" aria-expanded="false" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand topbar-brand" href="index.html" aria-label="BayonSolution"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#090A0C" stroke="rgba(255,255,255,0.18)"/><rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#38BDF8" stroke-width="1.5"/><path d="M4.5 9.5H19.5M9.5 9.5V19.5" stroke="#38BDF8" stroke-width="1.5"/><rect x="12.5" y="12.5" width="4" height="4" rx="1" fill="#38BDF8"/></svg><span class="brand-text"><span class="brand-name">BayonSolution</span></span></a>
-    <div class="night-clock" role="timer" aria-live="off"><span class="live-dot pulse" aria-hidden="true"></span><span data-night-clock>--:--</span><span class="muted">·</span><span data-km="បើក 24/7" data-en="Open 24/7">បើក 24/7</span></div>
-    <div class="topbar-actions">
-      <button type="button" class="lang-toggle" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="lt-km">ខ្មែរ</span><span class="lt-sep" aria-hidden="true">/</span><span class="lt-en">EN</span></button>
-      <a class="btn btn-primary btn-sm hidden md:inline-flex" href="contact.html#form"><span data-i18n="nav.cta">កក់ការពិភាក្សា</span></a>
+<!-- Mobile Drawer -->
+<div id="c02-mobile-nav" hidden>
+  <div class="c02-mobile-backdrop" onclick="document.querySelector('[data-c02-menu-btn]') && document.querySelector('[data-c02-menu-btn]').click()"></div>
+  <div class="c02-mobile-panel" role="dialog" aria-modal="true" data-i18n-aria="nav.menu" aria-label="ម៉ឺនុយ">
+    <div class="c02-rail-head">
+      <a class="c02-rail-brand" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#22201E" stroke="rgba(255,255,255,0.18)"/>
+          <rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#006AFF" stroke-width="1.8"/>
+          <path d="M9.5 5V19M5 10.5H19" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="14.5" cy="15" r="2" fill="#006AFF"/>
+        </svg>
+        <span class="c02-rail-brand-text">
+          <span class="c02-rail-brand-name">BayonSolution</span>
+          <span class="c02-rail-brand-sub">2.2 · COCKPIT</span>
+        </span>
+      </a>
+      <button type="button" class="c02-rail-toggle" onclick="document.querySelector('[data-c02-menu-btn]') && document.querySelector('[data-c02-menu-btn]').click()" data-i18n-aria="nav.menuClose" aria-label="បិទម៉ឺនុយ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav class="c02-rail-nav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
+      <a class="c02-rail-link" href="index.html" aria-current="page"><span class="c02-rail-label" data-i18n="nav.home">ទំព័រដើម</span></a>
+      <a class="c02-rail-link" href="demos.html"><span class="c02-rail-label" data-i18n="nav.demos">បង្ហាញផ្ទាល់</span></a>
+      <a class="c02-rail-link" href="solutions.html"><span class="c02-rail-label" data-i18n="nav.solutions">ដំណោះស្រាយ</span></a>
+      <a class="c02-rail-link" href="rollout.html"><span class="c02-rail-label" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</span></a>
+      <a class="c02-rail-link" href="contact.html"><span class="c02-rail-label" data-i18n="nav.contact">ទំនាក់ទំនង</span></a>
+    </nav>
+
+    <div class="c02-rail-section">
+      <p class="c02-rail-eyebrow" data-km="ផ្នែកទំព័រ 01–04" data-en="Stages 01–04">ផ្នែកទំព័រ 01–04</p>
+      <div class="c02-spy-list">
+        <a class="c02-spy-link" href="#stage-counter"><span class="c02-spy-num">01</span><span data-km="បញ្ជររហ័ស និង 80mm" data-en="Counter Deck">បញ្ជររហ័ស និង 80mm</span></a>
+        <a class="c02-spy-link" href="#stage-simulators"><span class="c02-spy-num">02</span><span data-km="ម៉ាស៊ីនសាកល្បង ៣" data-en="3 Simulators">ម៉ាស៊ីនសាកល្បង ៣</span></a>
+        <a class="c02-spy-link" href="#stage-charts"><span class="c02-spy-num">03</span><span data-km="តារាង 6 ល្ងាច" data-en="6 PM Telemetry">តារាង 6 ល្ងាច</span></a>
+        <a class="c02-spy-link" href="#stage-stress"><span class="c02-spy-num">04</span><span data-km="តេស្តសម្ពាធ 6 ល្ងាច" data-en="Stress Test">តេស្តសម្ពាធ 6 ល្ងាច</span></a>
+      </div>
+    </div>
+
+    <div class="c02-rail-foot">
+      <div class="c02-rail-clock-box">
+        <span class="c02-rail-clock-label" data-c02-i18n="rail.clockLabel">ម៉ោងភ្នំពេញ (ICT)</span>
+        <div class="c02-rail-clock-val">
+          <span class="c02-live-dot" aria-hidden="true"></span>
+          <span data-c02-clock>--:--:-- ICT</span>
+        </div>
+      </div>
+      <a class="c02-rail-cta" href="demos.html">
+        <span data-km="បើកម៉ាស៊ីន POS" data-en="Open POS Demo">បើកម៉ាស៊ីន POS</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Wide Stage Shell -->
+<div class="c02-shell">
+  <!-- Crisp #FFFFFF Top Utility Bar -->
+  <header class="c02-topbar">
+    <div class="c02-topbar-inner">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" class="c02-menu-btn" data-c02-menu-btn aria-controls="c02-mobile-nav" aria-expanded="false" data-i18n-aria="nav.menuOpen" aria-label="បើកម៉ឺនុយ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="c02-topbar-brand inline-flex items-center gap-2 font-bold text-sm text-c02ink shrink-0" href="index.html">
+          <span class="inline-grid place-items-center w-7 h-7 rounded-md bg-c02rig text-white font-mono text-xs">2.2</span>
+          <span class="hidden sm:inline font-c02display">BayonSolution</span>
+        </a>
+      </div>
+
+      <div class="c02-vertical-group" role="group" data-c02-i18n-aria="vertical.eyebrow" aria-label="ប្រភេទអាជីវកម្មនៅកម្ពុជា">
+        <button type="button" data-c02-vertical="retail" aria-pressed="true" data-c02-i18n="vertical.tab.retail">ម៉ាត និងលក់រាយ</button>
+        <button type="button" data-c02-vertical="pharmacy" aria-pressed="false" data-c02-i18n="vertical.tab.pharmacy">ឱសថស្ថាន</button>
+        <button type="button" data-c02-vertical="pawn" aria-pressed="false" data-c02-i18n="vertical.tab.pawn">បញ្ចាំ និងឥណទាន</button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-c02stone border border-c02rule text-xs font-mono font-semibold text-c02ink2" data-c02-sec-counter>01 / 04</span>
+        <button type="button" class="c02-lang-btn" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស">
+          <span class="lt-km">ខ្មែរ</span>
+          <span class="text-c02ink2" aria-hidden="true">/</span>
+          <span class="lt-en">EN</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="drawer" id="drawer" hidden>
-    <div class="drawer-scrim" data-drawer-close></div>
-    <div class="drawer-panel" role="dialog" aria-modal="true" data-i18n-aria="nav.menu" aria-label="ម៉ឺនុយ">
-      <div class="rail-head">
-        <a class="brand" href="index.html" aria-label="BayonSolution"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#090A0C" stroke="rgba(255,255,255,0.18)"/><rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#38BDF8" stroke-width="1.5"/><path d="M4.5 9.5H19.5M9.5 9.5V19.5" stroke="#38BDF8" stroke-width="1.5"/><rect x="12.5" y="12.5" width="4" height="4" rx="1" fill="#38BDF8"/></svg><span class="brand-text"><span class="brand-name">BayonSolution</span><span class="brand-sub">2.2 · night terminal</span></span></a>
-        <button type="button" class="icon-btn rail-collapse" data-drawer-close data-i18n-aria="nav.menuClose" aria-label="បិទម៉ឺនុយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <nav class="rail-nav" data-i18n-aria="nav.primaryAria" aria-label="ម៉ឺនុយមេ">
-        <a class="rail-link" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span class="rail-label" data-i18n="nav.home">ទំព័រដើម</span></a>
-        <a class="rail-link" href="demos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg><span class="rail-label" data-i18n="nav.demos">បង្ហាញផ្ទាល់</span></a>
-        <a class="rail-link" href="solutions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="rail-label" data-i18n="nav.solutions">ដំណោះស្រាយ</span></a>
-        <a class="rail-link" href="rollout.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a4 4 0 010 8H10a4 4 0 000 8"/></svg><span class="rail-label" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</span></a>
-        <a class="rail-link" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M4 5h16v11H9l-5 4z"/></svg><span class="rail-label" data-i18n="nav.contact">ទំនាក់ទំនង</span></a>
-      </nav>
-      <div class="rail-section">
-        <p class="spy-title"><span data-km="នៅលើទំព័រនេះ" data-en="On this page">នៅលើទំព័រនេះ</span></p>
-        <div class="grid">
-          <a class="rail-link" href="#hero" data-drawer-close><span class="mono muted">01</span><span data-km="បញ្ជរយប់" data-en="Night counter">បញ្ជរយប់</span></a>
-          <a class="rail-link" href="#telemetry" data-drawer-close><span class="mono muted">02</span><span data-km="ទិន្នន័យផ្ទាល់" data-en="Live telemetry">ទិន្នន័យផ្ទាល់</span></a>
-          <a class="rail-link" href="#night" data-drawer-close><span class="mono muted">03</span><span data-km="ម៉ោង 3 ទៀបភ្លឺ" data-en="3 AM rules">ម៉ោង 3 ទៀបភ្លឺ</span></a>
-          <a class="rail-link" href="#pages" data-drawer-close><span class="mono muted">04</span><span data-km="រុករកបញ្ជរ" data-en="Explore">រុករកបញ្ជរ</span></a>
-        </div>
-      </div>
-      <div class="rail-foot">
-        <div class="mb-3"><button type="button" class="lang-toggle" data-lang-toggle data-i18n-aria="nav.langToggleAria" aria-label="ប្តូរភាសា ខ្មែរ ឬ អង់គ្លេស"><span class="lt-km">ខ្មែរ</span><span class="lt-sep" aria-hidden="true">/</span><span class="lt-en">EN</span></button></div>
-        <a class="btn btn-primary w-full" href="contact.html#form"><span data-i18n="nav.cta">កក់ការពិភាក្សា</span></a>
-      </div>
-    </div>
-  </div>
-
   <main id="main" tabindex="-1">
 
-    <section class="hero grid-bg" id="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="grid gap-6 content-start" data-reveal>
-          <p class="eyebrow"><span class="live-dot pulse" aria-hidden="true"></span><span data-km="ឱសថស្ថាន និងបញ្ជរវេនយប់ · 24/7" data-en="24/7 pharmacy and night counter">ឱសថស្ថាន និងបញ្ជរវេនយប់ · 24/7</span></p>
-          <h1 class="h-xl" data-km="បញ្ជរបើកពេញមួយយប់ លុយនៅតែត្រឹមត្រូវគ្រប់រៀល" data-en="Open all night. Every riel still counted." id="hero-title">បញ្ជរបើកពេញមួយយប់ លុយនៅតែត្រឹមត្រូវគ្រប់រៀល</h1>
-          <p class="lead" data-km="ប្រព័ន្ធ POS ស្រាលភ្នែក សម្រាប់ឱសថស្ថាន និងហាងដែលមិនដែលបិទ។ វាលក់បន្តទោះ Wi-Fi ដាច់ ចាក់សោការបញ្ចុះតម្លៃដោយ PIN និងជ្រើសស្តុកដែលផុតកំណត់មុន។" data-en="A low-glare POS for pharmacies and shops that never close. It keeps selling when Wi-Fi drops, locks discounts behind a PIN, and picks the stock that expires first.">ប្រព័ន្ធ POS ស្រាលភ្នែក សម្រាប់ឱសថស្ថាន និងហាងដែលមិនដែលបិទ។ វាលក់បន្តទោះ Wi-Fi ដាច់ ចាក់សោការបញ្ចុះតម្លៃដោយ PIN និងជ្រើសស្តុកដែលផុតកំណត់មុន។</p>
-          <div class="flex flex-wrap gap-3">
-            <a class="btn btn-primary" href="demos.html"><span data-i18n="hero.ctaDemo">សាកល្បងផ្ទាល់</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn" href="contact.html#form"><span data-i18n="hero.ctaContact">និយាយជាមួយវិស្វករ</span></a>
+    <!-- STAGE 01: 4-KPI Live Ribbon + Wide 12-Col #161514 Counter Deck -->
+    <section class="c02-stage" id="stage-counter" data-c02-section aria-labelledby="hero-title">
+      <div class="c02-wrap grid gap-5">
+
+        <!-- Top 4-KPI Live Ribbon -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Live counter metrics">
+          <div class="c02-kpi-card">
+            <span class="c02-kpi-label" data-c02-i18n="kpi.todayUsd">ចំណូលថ្ងៃនេះ (USD)</span>
+            <span class="c02-kpi-val text-c02electricInk" data-c02-kpi="todayUsd" data-countup="1">$0.00</span>
           </div>
-          <div class="chips">
-            <span class="badge badge-cyan"><span data-i18n="hero.stat.rateValue">1 USD = 4,050 ៛</span></span>
-            <span class="badge"><span data-i18n="hero.stat.offline">លក់បន្តទោះ Wi-Fi ដាច់</span></span>
-            <span class="badge"><span data-i18n="hero.stat.pin">PIN អ្នកគ្រប់គ្រង 4050 ការពារការបញ្ចុះតម្លៃ</span></span>
+          <div class="c02-kpi-card">
+            <span class="c02-kpi-label" data-c02-i18n="kpi.todayKhr">ចំណូលថ្ងៃនេះ (រៀល)</span>
+            <span class="c02-kpi-val" data-c02-kpi="todayKhr" data-countup="1">0 ៛</span>
           </div>
-          <p class="muted text-sm" data-i18n="hero.noPrice">គ្មានតម្លៃសាធារណៈថេរ។ គ្រប់គម្រោងចាប់ផ្តើមដោយការពិភាក្សាតាមតម្រូវការរបស់អ្នក។</p>
+          <div class="c02-kpi-card">
+            <span class="c02-kpi-label" data-c02-i18n="kpi.orders">ការលក់សរុប</span>
+            <span class="c02-kpi-val" data-c02-kpi="orders" data-countup="1">0</span>
+          </div>
+          <div class="c02-kpi-card">
+            <span class="c02-kpi-label" data-c02-i18n="kpi.savedUsd">សន្សំបានក្នុងមួយខែ</span>
+            <span class="c02-kpi-val text-c02safe" data-c02-kpi="savedUsd" data-countup="1">$0.00</span>
+          </div>
         </div>
-        <div class="panel lit" data-reveal>
-          <div class="panel-head">
-            <span>COUNTER-01 · NIGHT</span>
-            <span class="inline-flex items-center gap-2"><span class="live-dot pulse" aria-hidden="true"></span><span class="num" data-night-clock>--:--</span></span>
-          </div>
-          <div class="chart-card">
-            <div class="chart-head">
-              <h2 class="h-md" data-i18n="hero.liveTitle">ចំណូលម៉ោងប្រញាប់ 6 ល្ងាច (ផ្ទាល់)</h2>
-              <p class="chart-desc" data-i18n="hero.liveHint">លក់ម្តងនៅទំព័រ «បង្ហាញផ្ទាល់» ហើយត្រឡប់មកមើលតារាងនេះកើនឡើងភ្លាម។</p>
+
+        <!-- Wide 12-Col #161514 Hardware Counter Deck -->
+        <div class="c02-rig grid gap-7 lg:grid-cols-12 items-start">
+
+          <!-- Left 7 Cols: Vertical Headline, Promise & 4-Item Quick-Ring Counter -->
+          <div class="lg:col-span-7 grid gap-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-c02electric text-white font-mono text-xs font-semibold tracking-wide" data-c02-v-badge>4S CHECKOUT</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#EDE9E3] font-mono text-xs" data-i18n="hero.stat.rateValue">1 USD = 4,050 ៛</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#EDE9E3] text-xs" data-i18n="hero.stat.offline">លក់បន្តទោះ Wi-Fi ដាច់</span>
             </div>
-            <div data-chart="a" data-chart-id="hero"></div>
+
+            <h1 id="hero-title" class="text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold text-white" data-c02-v-headline>
+              បញ្ឈប់ការខ្វះលុយបញ្ជរ និងការកកស្ទះម៉ោងប្រញាប់ 6 ល្ងាច។
+            </h1>
+
+            <p class="text-[15px] sm:text-base text-[#D6D0C6] leading-relaxed max-w-2xl" data-c02-v-promise>
+              ស្កេនបាកូដ ទទួលលុយដុល្លារ និងរៀលរួមគ្នា តាមអត្រា 1 USD = 4,050 ៛ ផ្ទៀងផ្ទាត់ Bakong KHQR និងបន្តបោះពុម្ពបង្កាន់ដៃទោះ Wi-Fi ដាច់។
+            </p>
+
+            <!-- 4-Item Quick-Ring Counter Rig -->
+            <div class="rounded-[12px] bg-white/[0.04] border border-white/10 p-4 sm:p-5 grid gap-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold text-white" data-c02-i18n="hero.rigTitle">សាកល្បងចុចលក់រហ័សនៅបញ្ជរ</h2>
+                  <p class="text-xs sm:text-sm text-[#C8C2B8] mt-0.5" data-c02-i18n="hero.rigHint">ចុចមុខទំនិញខាងក្រោម រួចចុចបញ្ចប់ការលក់ ដើម្បីបោះពុម្ពបង្កាន់ដៃ 80mm និងបង្កើនតារាង 6 ល្ងាច។</p>
+                </div>
+                <span class="font-mono text-xs text-[#7CC4FF]">PIN 4050 · 80mm</span>
+              </div>
+
+              <div class="c02-tiles" data-c02-tiles data-count="4"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <div class="grid gap-0.5">
+                  <span class="text-xs text-[#C8C2B8]" data-c02-i18n="hero.totalLabel">សរុបកន្ត្រកបច្ចុប្បន្ន</span>
+                  <div class="flex items-baseline gap-3">
+                    <span class="font-mono text-xl font-bold text-white" data-c02-total-usd>$0.00</span>
+                    <span class="font-mono text-sm font-medium text-[#7CC4FF]" data-c02-total-khr>0 ៛</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" class="c02-btn-electric" data-c02-complete data-c02-i18n="hero.complete">បញ្ចប់ការលក់ (80mm)</button>
+                  <a class="c02-btn-ghost-dark" href="demos.html">
+                    <span data-km="បើក POS ពេញលេញ" data-en="Open Full POS">បើក POS ពេញលេញ</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- Right 5 Cols: 80mm Serrated Receipt Dock + Bakong KHQR Verified Badge -->
+          <div class="lg:col-span-5 grid gap-3">
+            <div class="rounded-[12px] bg-[#22201E] border border-white/15 p-4 grid gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-[#EDE9E3]" data-c02-i18n="hero.receiptLabel">បង្កាន់ដៃកម្ដៅ 80mm (ពីរភាសា)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#15803D]/25 border border-[#86EFAC]/40 text-[#86EFAC] font-mono text-[11px] font-semibold">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                  <span>Bakong KHQR · 4,050 ៛</span>
+                </span>
+              </div>
+
+              <div class="max-w-[320px] w-full mx-auto" data-c02-receipt role="region" aria-label="បង្កាន់ដៃ 80mm · 80mm thermal receipt"></div>
+
+              <p class="text-center" data-c02-msg role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section class="section" id="telemetry" aria-labelledby="tele-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow"><span class="mono">02</span><span data-km="ទិន្នន័យផ្ទាល់" data-en="Live telemetry">ទិន្នន័យផ្ទាល់</span></p>
-          <h2 class="h-lg" data-km="តួលេខផ្ទាល់ពីបញ្ជរ" data-en="Live numbers from the counter" id="tele-title">តួលេខផ្ទាល់ពីបញ្ជរ</h2>
-          <p class="lead" data-km="តួលេខទាំងនេះអានពីបញ្ជរនៅទំព័របង្ហាញផ្ទាល់។ លក់ម្តង ហើយមកមើលវាកើនឡើង។" data-en="These numbers read from the register on the Live Demos page. Ring a sale, come back, and watch them move.">តួលេខទាំងនេះអានពីបញ្ជរនៅទំព័របង្ហាញផ្ទាល់។ លក់ម្តង ហើយមកមើលវាកើនឡើង។</p>
-        </div>
-        <div class="kpi-grid mb-5" data-reveal>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="ចំណូលថ្ងៃនេះ (USD)" data-en="Revenue today (USD)">ចំណូលថ្ងៃនេះ (USD)</span>
-          <span class="kpi-val is-cyan" data-kpi="totalUsd">0</span>
-        </div>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="ចំណូលជារៀល" data-en="Revenue in riel">ចំណូលជារៀល</span>
-          <span class="kpi-val " data-kpi="totalKhr">0</span>
-        </div>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="ចំនួនការលក់" data-en="Sales rung">ចំនួនការលក់</span>
-          <span class="kpi-val " data-kpi="orders">0</span>
-        </div>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="ការព្យាយាមត្រូវទប់ស្កាត់" data-en="Attempts blocked">ការព្យាយាមត្រូវទប់ស្កាត់</span>
-          <span class="kpi-val is-warn" data-kpi="blocked">0</span>
-        </div>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="បង្កាន់ដៃក្នុងជួរ Offline" data-en="Receipts in offline queue">បង្កាន់ដៃក្នុងជួរ Offline</span>
-          <span class="kpi-val is-warn" data-kpi="queued">0</span>
-        </div>
-          
-        <div class="panel kpi lit">
-          <span class="kpi-label" data-km="សំបុត្រយឺតយ៉ាវ" data-en="Overdue tickets">សំបុត្រយឺតយ៉ាវ</span>
-          <span class="kpi-val is-bad" data-kpi="overdue">0</span>
-        </div>
-        </div>
-        <div class="grid gap-5 lg:grid-cols-2">
-          
-        <div class="panel chart-card lit" data-reveal>
-          <div class="chart-head">
-            <h3 class="h-md" data-i18n="charts.b.title">មុន ទល់នឹង ក្រោយ៖ ការបាត់បង់ និងការលេចធ្លាយលុយ</h3>
-            <p class="chart-desc" data-i18n="charts.b.desc">ប្រៀបធៀបការបាត់បង់ជាមធ្យមក្នុងមួយខែ រវាង Excel ដែលគ្មានកំណត់ត្រា និងច្បាប់ PIN 4050 ជាមួយការបិទវេនបិទភ្នែក។</p>
+    <!-- STAGE 02: 3 Prominent Interactive Simulator Launcher Cards -->
+    <section class="c02-stage" id="stage-simulators" data-c02-section aria-labelledby="sim-title">
+      <div class="c02-wrap grid gap-6">
+        <div class="c02-rule-draw"></div>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="grid gap-1.5 max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-c02electricInk">
+              02 · <span data-c02-i18n="sim.eyebrow">ម៉ាស៊ីនបញ្ជរ ៣ ប្រភេទ · សាកល្បងផ្ទាល់</span>
+            </span>
+            <h2 id="sim-title" class="text-2xl sm:text-3xl font-bold text-c02ink" data-c02-i18n="sim.title">
+              សាកល្បងលំហូរការងារពិតនៅលើទំព័របង្ហាញផ្ទាល់
+            </h2>
+            <p class="text-sm sm:text-base text-c02ink2" data-c02-i18n="sim.subtitle">
+              រាល់ការលក់ និងការកំណត់នៅក្នុងកម្មវិធីសាកល្បង រក្សាទុកក្នុង sessionStorage និងធ្វើបច្ចុប្បន្នភាពតារាង 6 ល្ងាចភ្លាមៗ។
+            </p>
           </div>
-          <div data-chart="b" ></div>
+          <a class="c02-btn-outline-light" href="demos.html">
+            <span data-i18n="hero.ctaDemo">សាកល្បងផ្ទាល់</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
-          <div class="panel panel-pad lit grid gap-4 content-start" data-reveal>
-            <h3 class="h-md" data-km="ទិន្នន័យតភ្ជាប់គ្នាគ្រប់ទំព័រ" data-en="One state across every page">ទិន្នន័យតភ្ជាប់គ្នាគ្រប់ទំព័រ</h3>
-            <p class="sub" data-km="បញ្ជរនៅទំព័របង្ហាញផ្ទាល់ រក្សាទិន្នន័យក្នុងកម្មវិធីរុករក។ តារាងនេះ និងតារាងនៅទំព័រដំណោះស្រាយ អានពីប្រភពតែមួយ។" data-en="The register on the Live Demos page keeps its data in your browser. This chart and the ones on Solutions read from that single source.">បញ្ជរនៅទំព័របង្ហាញផ្ទាល់ រក្សាទិន្នន័យក្នុងកម្មវិធីរុករក។ តារាងនេះ និងតារាងនៅទំព័រដំណោះស្រាយ អានពីប្រភពតែមួយ។</p>
-            <ul class="grid gap-3">
-              <li class="sig-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12l5 5 9-10"/></svg><span data-km="លក់ពេល Offline ហើយតារាងធ្វើបច្ចុប្បន្នភាពតែបន្ទាប់ពីធ្វើសមកាលកម្ម" data-en="Sales made offline appear in the charts only after sync">លក់ពេល Offline ហើយតារាងធ្វើបច្ចុប្បន្នភាពតែបន្ទាប់ពីធ្វើសមកាលកម្ម</span></li>
-              <li class="sig-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12l5 5 9-10"/></svg><span data-km="បញ្ចុះតម្លៃ ឬលុបដែលគ្មាន PIN ត្រូវបានរាប់ជា «ការព្យាយាមត្រូវទប់ស្កាត់»" data-en="A discount or void without the PIN counts as a blocked attempt">បញ្ចុះតម្លៃ ឬលុបដែលគ្មាន PIN ត្រូវបានរាប់ជា «ការព្យាយាមត្រូវទប់ស្កាត់»</span></li>
-              <li class="sig-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12l5 5 9-10"/></svg><span data-km="លេខ 1–4 ប្តូរបញ្ជរលឿននៅទំព័របង្ហាញផ្ទាល់" data-en="Keys 1–4 switch registers fast on Live Demos">លេខ 1–4 ប្តូរបញ្ជរលឿននៅទំព័របង្ហាញផ្ទាល់</span></li>
-            </ul>
-            <div><a class="btn" href="demos.html#registers"><span data-i18n="hero.ctaDemo">សាកល្បងផ្ទាល់</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Card 1: Coffee POS -->
+          <article class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-5">
+            <div class="grid gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-c02electricInk" data-c02-i18n="sim.coffee.kicker">COUNTER 01 · COFFEE POS</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-c02electricSoft text-c02electricInk font-mono text-[11px] font-semibold">80mm + KHQR</span>
+              </div>
+              <h3 class="text-xl font-bold text-c02ink" data-c02-i18n="sim.coffee.title">ម៉ាស៊ីនគិតលុយហាងកាហ្វេ</h3>
+              <p class="text-sm text-c02ink2 leading-relaxed" data-c02-i18n="sim.coffee.body">
+                ទំហំ M/L ទឹកកក និងស្ករ 0/50/100% ទទួលលុយដុល្លារ+រៀល បង្គត់ 100 ៛ ផ្ទៀងផ្ទាត់ Bakong KHQR និងបង្កាន់ដៃ 80mm។
+              </p>
+            </div>
+            <div class="pt-3 border-t border-c02rule flex items-center justify-between gap-3">
+              <a class="c02-btn-electric text-sm min-h-[44px] px-4 py-2" href="demos.html#coffee">
+                <span data-c02-i18n="sim.coffee.cta">បើកម៉ាស៊ីនហាងកាហ្វេ</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Mini-Mart & Pharmacy PIN 4050 -->
+          <article class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-5">
+            <div class="grid gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-c02signal" data-c02-i18n="sim.retail.kicker">COUNTER 02 · PIN 4050</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] font-mono text-[11px] font-semibold">
+                  <span data-c02-i18n="kpi.lowStock">ស្តុកទាប</span>: <span data-c02-kpi="lowStock">0</span>
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-c02ink" data-c02-i18n="sim.retail.title">ម៉ាត និងឱសថស្ថាន (PIN 4050)</h3>
+              <p class="text-sm text-c02ink2 leading-relaxed" data-c02-i18n="sim.retail.body">
+                ស្កេនបាកូដដកស្តុកភ្លាម ព្រមានស្តុក ≤5 បង្ខំ PIN 4050 ពេលបញ្ចុះលើស 5% ឬលុបទំនិញ និងក្លែងធ្វើ Wi-Fi ដាច់។
+              </p>
+            </div>
+            <div class="pt-3 border-t border-c02rule flex items-center justify-between gap-3">
+              <a class="c02-btn-electric text-sm min-h-[44px] px-4 py-2" href="demos.html#retail">
+                <span data-c02-i18n="sim.retail.cta">បើកម៉ាស៊ីនម៉ាត/ឱសថស្ថាន</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Pawn & Micro-Loan -->
+          <article class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-5">
+            <div class="grid gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-c02safe" data-c02-i18n="sim.loan.kicker">COUNTER 03 · DAY +1 TELEGRAM</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#14532D] font-mono text-[11px] font-semibold">
+                  <span data-c02-i18n="kpi.overdue">យឺត +1 ថ្ងៃ</span>: <span data-c02-kpi="overdue">0</span>
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-c02ink" data-c02-i18n="sim.loan.title">តុបញ្ចាំ និងឥណទាន (Telegram +1 ថ្ងៃ)</h3>
+              <p class="text-sm text-c02ink2 leading-relaxed" data-c02-i18n="sim.loan.body">
+                គណនាការប្រាក់ថេរ ឬថយចុះតាមខែជាដុល្លារ និងរៀល ហើយក្លែងធ្វើការផ្ញើសាររំលឹក Telegram ថ្ងៃ +1 យឺតយ៉ាវ។
+              </p>
+            </div>
+            <div class="pt-3 border-t border-c02rule flex items-center justify-between gap-3">
+              <a class="c02-btn-electric text-sm min-h-[44px] px-4 py-2" href="demos.html#loan">
+                <span data-c02-i18n="sim.loan.cta">បើកតុបញ្ចាំ និងឥណទាន</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="night" aria-labelledby="night-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow"><span class="mono">03</span><span data-km="វេនយប់" data-en="Night shift">វេនយប់</span></p>
-          <h2 class="h-lg" data-km="អ្វីដែលសំខាន់នៅម៉ោង 3 ទៀបភ្លឺ" data-en="What matters at 3 AM" id="night-title">អ្វីដែលសំខាន់នៅម៉ោង 3 ទៀបភ្លឺ</h2>
+    <!-- STAGE 03: Full-Width Live Charts A & B -->
+    <section class="c02-stage" id="stage-charts" data-c02-section aria-labelledby="charts-title">
+      <div class="c02-wrap grid gap-6">
+        <div class="c02-rule-draw"></div>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="grid gap-1.5 max-w-2xl">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-c02electricInk">
+              03 · <span data-km="ទិន្នន័យផ្ទាល់ពីបញ្ជរ" data-en="Live Counter Telemetry">ទិន្នន័យផ្ទាល់ពីបញ្ជរ</span>
+            </span>
+            <h2 id="charts-title" class="text-2xl sm:text-3xl font-bold text-c02ink" data-i18n="charts.a.title">
+              ចំណូលតាមម៉ោង៖ ម៉ោងប្រញាប់ 6 ល្ងាច
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-3.5 py-2 rounded-[12px] bg-c02canvas border border-c02rule flex items-center gap-2 text-xs">
+              <span class="text-c02ink2" data-c02-i18n="kpi.peak">ម៉ោងកំពូល</span>
+              <span class="font-mono font-bold text-c02electricInk" data-c02-kpi="peak">18:00</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-[12px] bg-c02canvas border border-c02rule flex items-center gap-2 text-xs">
+              <span class="text-c02ink2" data-c02-i18n="kpi.reductionPct">ការបាត់បង់ថយចុះ</span>
+              <span class="font-mono font-bold text-c02safe" data-c02-kpi="reductionPct" data-countup="1">0%</span>
+            </div>
+            <div class="px-3.5 py-2 rounded-[12px] bg-c02canvas border border-c02rule flex items-center gap-2 text-xs">
+              <span class="text-c02ink2" data-c02-i18n="kpi.blocked">ការព្យាយាមដែលទប់</span>
+              <span class="font-mono font-bold text-c02signal" data-c02-kpi="blocked" data-countup="1">0</span>
+            </div>
+          </div>
         </div>
-        <div class="card-grid c3">
-          <article class="panel panel-pad lit grid gap-3 content-start" data-reveal>
-            <span class="badge badge-warn w-fit"><span data-km="Wi-Fi ដាច់" data-en="Wi-Fi drop">Wi-Fi ដាច់</span></span>
-            <h3 class="h-md" data-km="លក់បន្តទោះ Wi-Fi ដាច់" data-en="Sales continue when Wi-Fi drops">លក់បន្តទោះ Wi-Fi ដាច់</h3>
-            <p class="sub" data-km="ពេលអ៊ីនធឺណិតដាច់នៅម៉ោងគ្មានអ្នកជួសជុល បង្កាន់ដៃចូលជួរ ហើយផ្ញើឡើងវិញដោយខ្លួនឯង។" data-en="When the line dies at an hour nobody can fix it, receipts wait in a queue and upload on their own.">ពេលអ៊ីនធឺណិតដាច់នៅម៉ោងគ្មានអ្នកជួសជុល បង្កាន់ដៃចូលជួរ ហើយផ្ញើឡើងវិញដោយខ្លួនឯង។</p>
-          </article>
-          <article class="panel panel-pad lit grid gap-3 content-start" data-reveal>
-            <span class="badge badge-cyan w-fit">PIN 4050</span>
-            <h3 class="h-md" data-km="មានតែ PIN ទើបបញ្ចុះលើស 5%" data-en="Only the PIN unlocks discounts above 5%">មានតែ PIN ទើបបញ្ចុះលើស 5%</h3>
-            <p class="sub" data-km="បុគ្គលិកវេនយប់ឃើញបញ្ជរ តែមិនអាចបញ្ចុះតម្លៃ ឬលុបបង្កាន់ដៃតាមចិត្តបានទេ។ រាល់ការព្យាយាមត្រូវកត់ត្រា។" data-en="The night clerk can see the register but cannot discount or void on a whim. Every attempt is logged.">បុគ្គលិកវេនយប់ឃើញបញ្ជរ តែមិនអាចបញ្ចុះតម្លៃ ឬលុបបង្កាន់ដៃតាមចិត្តបានទេ។ រាល់ការព្យាយាមត្រូវកត់ត្រា។</p>
-          </article>
-          <article class="panel panel-pad lit grid gap-3 content-start" data-reveal>
-            <span class="badge badge-ok w-fit">FEFO</span>
-            <h3 class="h-md" data-km="ផុតកំណត់មុន លក់មុន" data-en="First expiry, first out">ផុតកំណត់មុន លក់មុន</h3>
-            <p class="sub" data-km="ប្រព័ន្ធជ្រើសឡូតដែលផុតកំណត់មុនគេ ហើយចាក់សោឡូតដែលហួសកាលកំណត់ហើយ។" data-en="The system picks the lot that expires first and locks any lot already past its date.">ប្រព័ន្ធជ្រើសឡូតដែលផុតកំណត់មុនគេ ហើយចាក់សោឡូតដែលហួសកាលកំណត់ហើយ។</p>
-          </article>
+
+        <!-- Chart A Full-Width Card -->
+        <div class="rounded-[12px] bg-c02canvas border border-c02rule p-5 sm:p-6 grid gap-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-c02ink" data-i18n="charts.a.title">ចំណូលតាមម៉ោង៖ ម៉ោងប្រញាប់ 6 ល្ងាច</h3>
+              <p class="text-sm text-c02ink2 mt-0.5" data-i18n="charts.a.desc">ចំណូលបញ្ជរតាមម៉ោង ជាដុល្លារ និងរៀល ពី 12:00 ដល់ 19:00។</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-c02electricSoft text-c02electricInk font-mono text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-c02electric"></span>
+              <span data-i18n="charts.live">ផ្ទាល់</span>
+            </span>
+          </div>
+          <div data-c02-chart="a"></div>
+        </div>
+
+        <!-- Chart B Full-Width Card -->
+        <div class="rounded-[12px] bg-c02canvas border border-c02rule p-5 sm:p-6 grid gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-c02ink" data-i18n="charts.b.title">មុន ទល់នឹង ក្រោយ៖ ការបាត់បង់ និងការលេចធ្លាយលុយ</h3>
+              <p class="text-sm text-c02ink2 mt-0.5" data-i18n="charts.b.desc">ប្រៀបធៀបការបាត់បង់ជាមធ្យមក្នុងមួយខែ រវាង Excel ដែលគ្មានកំណត់ត្រា និងច្បាប់ PIN 4050 ជាមួយការបិទវេនបិទភ្នែក។</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-c02ink2">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-c02signal inline-block"></span>
+                <span data-i18n="charts.b.before">មុន (Excel គ្មានកំណត់ត្រា)</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-sm bg-c02safe inline-block"></span>
+                <span data-i18n="charts.b.after">ក្រោយ (PIN 4050 + បិទវេនបិទភ្នែក)</span>
+              </span>
+            </div>
+          </div>
+          <div data-c02-chart="b"></div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pages" aria-labelledby="pages-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="eyebrow"><span class="mono">04</span><span data-km="ទំព័រ" data-en="Pages">ទំព័រ</span></p>
-          <h2 class="h-lg" data-km="រុករកបញ្ជរ" data-en="Explore the counter" id="pages-title">រុករកបញ្ជរ</h2>
+    <!-- STAGE 04: Interactive 6 PM Stress-Test Console + Destination Cards -->
+    <section class="c02-stage" id="stage-stress" data-c02-section aria-labelledby="stress-title">
+      <div class="c02-wrap grid gap-8">
+        <div class="c02-rule-draw"></div>
+
+        <div class="grid gap-1.5 max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-c02electricInk">
+            04 · <span data-c02-i18n="stress.eyebrow">តេស្តសម្ពាធម៉ោងប្រញាប់ 6 ល្ងាច</span>
+          </span>
+          <h2 id="stress-title" class="text-2xl sm:text-3xl font-bold text-c02ink" data-c02-i18n="stress.title">
+            សាកល្បងឧបសគ្គ ៣ យ៉ាងនៅបញ្ជរម៉ោង 18:00
+          </h2>
+          <p class="text-sm sm:text-base text-c02ink2" data-c02-i18n="stress.subtitle">
+            ជ្រើសរើសសេណារីយ៉ូខាងក្រោម ដើម្បីមើលរបៀបដែលប្រព័ន្ធការពារការលក់ និងសាច់ប្រាក់នៅម៉ោងប្រញាប់។
+          </p>
         </div>
-        <div class="card-grid c4">
-          <a class="nav-card lit" href="demos.html" data-reveal>
-            <span class="idx">01</span>
-            <h3 class="h-md" data-i18n="hero.card.demos.title">សាកល្បងម៉ាស៊ីនបញ្ជរ</h3>
-            <p class="sub text-sm" data-i18n="hero.card.demos.body">ហាងកាហ្វេ ម៉ាត/ឱសថស្ថាន និងតុបញ្ចាំ ដំណើរការពិតនៅទីនេះ។</p>
-            <span class="btn-link"><span data-i18n="hero.card.open">បើកទំព័រ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+        <!-- 6 PM Stress Test Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-4 grid gap-3 content-start" role="group" data-c02-i18n-aria="stress.eyebrow" aria-label="6 PM Rush-Hour Stress Test">
+            <button type="button" data-c02-stress="router" aria-pressed="true">
+              <span data-c02-i18n="stress.tab.router">Wi-Fi ដាច់ម៉ោង 6 ល្ងាច</span>
+              <span class="font-mono text-xs">01</span>
+            </button>
+            <button type="button" data-c02-stress="void" aria-pressed="false">
+              <span data-c02-i18n="stress.tab.void">បញ្ចុះ >5% / លុបទំនិញ</span>
+              <span class="font-mono text-xs">02</span>
+            </button>
+            <button type="button" data-c02-stress="drift" aria-pressed="false">
+              <span data-c02-i18n="stress.tab.drift">ប្រាក់អាប់ដុល្លារ + រៀល</span>
+              <span class="font-mono text-xs">03</span>
+            </button>
+
+            <div class="rounded-[12px] bg-c02panel border border-c02rule p-4 grid gap-2 mt-1">
+              <span class="font-mono text-xs font-semibold text-c02ink2" data-c02-i18n="hardware.eyebrow">ឧបករណ៍បញ្ជរពិតនៅភ្នំពេញ</span>
+              <ul class="grid gap-1.5 text-xs text-c02ink leading-relaxed">
+                <li data-c02-i18n="hardware.printer">80mm thermal printer · auto-cut</li>
+                <li data-c02-i18n="hardware.scanner">2D USB / Bluetooth scanner</li>
+                <li data-c02-i18n="hardware.khqr">Bakong KHQR countertop stand</li>
+                <li data-c02-i18n="hardware.drawer">RJ11 cash drawer · blind close</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 rounded-[20px] bg-c02rig text-white border border-white/10 p-5 sm:p-6 grid gap-4 content-between">
+            <div class="grid gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-xs text-[#7CC4FF]" data-c02-s-kicker>DIAGNOSTIC TRACE · 18:12 ICT</span>
+                <span data-c02-s-badge data-tone="safe">0 LOST RECEIPTS</span>
+              </div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-xl font-bold text-white" data-c02-s-title>Encrypted Offline Queue · 0 Lost Receipts</h3>
+                <span class="font-mono text-xs text-[#C8C2B8]" data-c02-s-metric>0 lost receipts · &lt; 15 ms</span>
+              </div>
+              <div class="grid gap-2" data-c02-s-log></div>
+            </div>
+
+            <div class="rounded-[12px] bg-white/[0.06] border border-white/10 p-4 grid gap-1">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#86EFAC]" data-c02-i18n="stress.guaranteeLabel">ការធានារបស់ប្រព័ន្ធ</span>
+              <p class="text-sm text-[#EDE9E3] leading-relaxed" data-c02-s-guarantee></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destination Cards: Solutions / Rollout / Contact -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <a class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-4 hover:border-c02electric transition-colors" href="solutions.html">
+            <div class="grid gap-2">
+              <span class="font-mono text-xs font-semibold text-c02electricInk">02 · SOLUTIONS</span>
+              <h3 class="text-lg font-bold text-c02ink" data-i18n="hero.card.solutions.title">ច្បាប់ដែលការពារលុយ</h3>
+              <p class="text-sm text-c02ink2" data-i18n="hero.card.solutions.body">មើលបញ្ហាមុន និងក្រោយ ហើយសាកល្បងបំពានច្បាប់ដោយខ្លួនឯង។</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-c02electricInk">
+              <span data-i18n="hero.card.open">បើកទំព័រ</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
           </a>
-          <a class="nav-card lit" href="solutions.html" data-reveal>
-            <span class="idx">02</span>
-            <h3 class="h-md" data-i18n="hero.card.solutions.title">ច្បាប់ដែលការពារលុយ</h3>
-            <p class="sub text-sm" data-i18n="hero.card.solutions.body">មើលបញ្ហាមុន និងក្រោយ ហើយសាកល្បងបំពានច្បាប់ដោយខ្លួនឯង។</p>
-            <span class="btn-link"><span data-i18n="hero.card.open">បើកទំព័រ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+          <a class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-4 hover:border-c02electric transition-colors" href="rollout.html">
+            <div class="grid gap-2">
+              <span class="font-mono text-xs font-semibold text-c02electricInk">03 · ROLLOUT</span>
+              <h3 class="text-lg font-bold text-c02ink" data-i18n="hero.card.rollout.title">ចាប់ផ្តើមក្នុង 8 ថ្ងៃ</h3>
+              <p class="text-sm text-c02ink2" data-i18n="hero.card.rollout.body">ពីថ្ងៃទី 1 ដល់ថ្ងៃដំណើរការ ជាមួយឧបករណ៍ដែលមានលក់ក្នុងភ្នំពេញ។</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-c02electricInk">
+              <span data-i18n="hero.card.open">បើកទំព័រ</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
           </a>
-          <a class="nav-card lit" href="rollout.html" data-reveal>
-            <span class="idx">03</span>
-            <h3 class="h-md" data-i18n="hero.card.rollout.title">ចាប់ផ្តើមក្នុង 8 ថ្ងៃ</h3>
-            <p class="sub text-sm" data-i18n="hero.card.rollout.body">ពីថ្ងៃទី 1 ដល់ថ្ងៃដំណើរការ ជាមួយឧបករណ៍ដែលមានលក់ក្នុងភ្នំពេញ។</p>
-            <span class="btn-link"><span data-i18n="hero.card.open">បើកទំព័រ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="nav-card lit" href="contact.html" data-reveal>
-            <span class="idx">04</span>
-            <h3 class="h-md" data-i18n="hero.card.contact.title">និយាយតាម Telegram</h3>
-            <p class="sub text-sm" data-i18n="hero.card.contact.body">ប្រាប់យើងអំពីហាងរបស់អ្នក វិស្វករនឹងឆ្លើយតបដោយផ្ទាល់។</p>
-            <span class="btn-link"><span data-i18n="hero.card.open">បើកទំព័រ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+          <a class="rounded-[12px] bg-c02canvas border border-c02rule p-6 flex flex-col justify-between gap-4 hover:border-c02electric transition-colors" href="contact.html#form">
+            <div class="grid gap-2">
+              <span class="font-mono text-xs font-semibold text-c02electricInk">04 · CONTACT</span>
+              <h3 class="text-lg font-bold text-c02ink" data-i18n="hero.card.contact.title">និយាយតាម Telegram</h3>
+              <p class="text-sm text-c02ink2" data-i18n="hero.card.contact.body">ប្រាប់យើងអំពីហាងរបស់អ្នក វិស្វករនឹងឆ្លើយតបដោយផ្ទាល់។</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-c02electricInk">
+              <span data-i18n="hero.card.open">បើកទំព័រ</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
           </a>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <a class="brand mb-3" href="index.html" aria-label="BayonSolution"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#090A0C" stroke="rgba(255,255,255,0.18)"/><rect x="4.5" y="4.5" width="15" height="15" rx="3" stroke="#38BDF8" stroke-width="1.5"/><path d="M4.5 9.5H19.5M9.5 9.5V19.5" stroke="#38BDF8" stroke-width="1.5"/><rect x="12.5" y="12.5" width="4" height="4" rx="1" fill="#38BDF8"/></svg><span class="brand-text"><span class="brand-name">BayonSolution</span></span></a>
-          <p data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
-          <p class="mt-3"><span data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</span> · <span data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</span></p>
-        </div>
-        <div>
-          <h2><span data-i18n="footer.explore">រុករក</span></h2>
-          <ul>
-            <li><a class="foot-link" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
-            <li><a class="foot-link" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
-            <li><a class="foot-link" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
-            <li><a class="foot-link" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
-            <li><a class="foot-link" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2><span data-i18n="footer.contact">ទំនាក់ទំនង</span></h2>
-          <ul>
-            <li><span data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</span></li>
-            <li><span data-i18n="footer.phone">ទូរស័ព្ទ</span>: <a class="foot-link mono" href="tel:+85512888999">+855 12 888 999</a></li>
-            <li><span data-i18n="footer.telegram">Telegram</span>: <a class="foot-link mono" href="https://t.me/BayonSolution" target="_blank" rel="noopener">@BayonSolution</a></li>
-          </ul>
-        </div>
+  <footer class="border-t border-c02rule bg-c02canvas pt-10 pb-24 text-sm text-c02ink2">
+    <div class="c02-wrap grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-5 grid gap-2 content-start">
+        <a class="inline-flex items-center gap-2 font-bold text-base text-c02ink" href="index.html">
+          <span class="inline-grid place-items-center w-7 h-7 rounded-md bg-c02rig text-white font-mono text-xs">2.2</span>
+          <span class="font-c02display">BayonSolution</span>
+        </a>
+        <p data-i18n="footer.tagline">ប្រព័ន្ធដែលគោរពរបៀបធ្វើអាជីវកម្មរបស់ជនជាតិខ្មែរ។</p>
+        <p class="text-xs text-c02ink2 pt-1">
+          <span data-i18n="footer.noPrice">គ្មានតម្លៃសាធារណៈថេរ</span> · <span data-i18n="footer.dataOwnership">ទិន្នន័យជារបស់អ្នក</span>
+        </p>
       </div>
-      <p class="mt-8 muted">© 2026 BayonSolution. <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span>. · <a class="foot-link" href="#main"><span data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</span></a></p>
+
+      <div class="md:col-span-3 grid gap-2 content-start">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-c02ink" data-i18n="footer.explore">រុករក</h2>
+        <ul class="grid gap-1">
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-c02electricInk" href="index.html" data-i18n="nav.home">ទំព័រដើម</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-c02electricInk" href="demos.html" data-i18n="nav.demos">បង្ហាញផ្ទាល់</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-c02electricInk" href="solutions.html" data-i18n="nav.solutions">ដំណោះស្រាយ</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-c02electricInk" href="rollout.html" data-i18n="nav.rollout">ការដាក់ឱ្យប្រើ</a></li>
+          <li><a class="inline-flex items-center min-h-[36px] hover:text-c02electricInk" href="contact.html" data-i18n="nav.contact">ទំនាក់ទំនង</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 grid gap-2 content-start">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-c02ink" data-i18n="footer.contact">ទំនាក់ទំនង</h2>
+        <ul class="grid gap-1.5">
+          <li data-i18n="footer.address">ទួលទំពូង ខណ្ឌចំការមន រាជធានីភ្នំពេញ</li>
+          <li>
+            <span data-i18n="footer.phone">ទូរស័ព្ទ</span>:
+            <a class="font-mono text-c02electricInk hover:underline" href="tel:+85512888999">+855 12 888 999</a>
+          </li>
+          <li>
+            <span data-i18n="footer.telegram">Telegram</span>:
+            <a class="font-mono text-c02electricInk hover:underline" href="https://t.me/BayonSolution" target="_blank" rel="noopener">@BayonSolution</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="c02-wrap mt-8 pt-6 border-t border-c02rule flex flex-wrap items-center justify-between gap-3 text-xs text-c02ink2">
+      <span>© 2026 BayonSolution · <span data-i18n="footer.rights">រក្សាសិទ្ធិគ្រប់យ៉ាង</span></span>
+      <a class="inline-flex items-center min-h-[36px] font-medium text-c02electricInk hover:underline" href="#main" data-i18n="footer.backToTop">ត្រឡប់ទៅលើ</a>
     </div>
   </footer>
 </div>
+
 </body>
 </html>

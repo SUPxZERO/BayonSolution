@@ -5,6 +5,7 @@ module.exports = {
   content: [
     path.join(__dirname, '*.html'),
     path.join(__dirname, '*.js'),
+    path.join(__dirname, '../../shared/bayon-2x-front.js'),
   ],
   theme: {
     borderRadius: {
@@ -57,12 +58,27 @@ module.exports = {
         },
         gridline: '#CBC5B9',
         'gridline-dark': '#274235',
+        c02Stone: '#F7F5F2',
+        c02Canvas: '#FFFFFF',
+        c02Panel: '#EDE9E3',
+        c02Hardware: '#161514',
+        c02Ink: '#141312',
+        c02Muted: '#4A4744',
+        c02Electric: '#006AFF',
+        c02ElectricText: '#0052CC',
+        c02Signal: '#B83200',
+        c02Safe: '#15803D',
+        c02Rule: '#DDD8D0',
+        c02RuleStrong: '#A39C90',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', '"Noto Sans Khmer"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['"IBM Plex Sans"', '"Noto Sans Khmer"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', '"Noto Sans Khmer"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
         khmer: ['"Noto Sans Khmer"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        c02Display: ['"Outfit"', '"Kantumruy Pro"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        c02Sans: ['"Work Sans"', '"Kantumruy Pro"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        c02Mono: ['"JetBrains Mono"', '"Kantumruy Pro"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
         ledger: '1320px',

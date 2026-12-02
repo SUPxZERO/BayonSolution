@@ -1,77 +1,65 @@
-# Variation 2.5 — High-Density Bento Command
+# Variation 2.5 — High-Density Bento Command Cockpit
 
-> **Entrypoint:** [`index.html`](./index.html) · **Pages:** [`demos.html`](./demos.html), [`solutions.html`](./solutions.html), [`rollout.html`](./rollout.html), [`contact.html`](./contact.html) · **Logic:** [`app.js`](./app.js) · **Styles:** [`src.css`](./src.css) / [`styles.css`](./styles.css) · **Tokens:** [`tailwind.config.js`](./tailwind.config.js)
+> **Entrypoint:** [`index.html`](./index.html) (`body.c02-front`, `data-variant="2.5"`) · **Subpages:** [`demos.html`](./demos.html), [`solutions.html`](./solutions.html), [`rollout.html`](./rollout.html), [`contact.html`](./contact.html) · **Controllers:** [`../../shared/bayon-2x-front.js`](../../shared/bayon-2x-front.js) (`index.html`), [`app.js`](./app.js) (subpages) · **Styles:** [`src.css`](./src.css) / [`styles.css`](./styles.css) · **Tokens:** [`tailwind.config.js`](./tailwind.config.js)
 
 ---
 
-## 1. Variation Thesis & Multi-Branch Cockpit Architecture
+## 1. Variation Thesis & Layout 2.5 Front-Page Architecture
 
-**High-Density Bento Command (`2.5`)** presents BayonSolution as an executive multi-store telemetry board built for owners overseeing 1–4+ Phnom Penh branches (`Toul Tom Poung`, `Boeng Keng Kang`, `Sen Sok`, `Chbar Ampov`). Instead of long editorial bands, every page packs metrics, simulators, leakage matrices, rollout trackers, and consultation controls into an asymmetric **12-column Bento grid** (`14px` outer tiles, `8px` inner pills, `1px solid #E2E8F0` borders, and soft `0 4px 16px rgba(15, 23, 42, 0.06)` elevation).
+**2.5 · High-Density Bento Command Cockpit** opens [`index.html`](./index.html) directly into a **12-column asymmetric Concept 02 Bento grid** (`.c02-bento-grid`) without a traditional top editorial hero banner. It shares Concept 02's unified warm stone and hardware visual system (`#F7F5F2` Stone, `#FFFFFF` Canvas, `#EDE9E3` Panel, `#161514` Hardware, `#006AFF` Electric, `#B83200` Signal, `#15803D` Safe, `#DDD8D0` Rule) scoped strictly under `body.c02-front`, while preserving the existing Slate/Navy tokens on subpages (`demos.html`, `solutions.html`, `rollout.html`, `contact.html`).
 
-- **Khmer Default & Instant Bilingual Switching:** Every page ships with `<html lang="km">` as the default render, paired with a persistent `ខ្មែរ / EN` `[data-lang-toggle]` button backed by [`../../shared/bayon-2x-i18n.js`](../../shared/bayon-2x-i18n.js). Khmer mode sets `line-height: 1.75` on `html[lang="km"]`, `line-height: 1.5` on `h1`–`h4`, and `letter-spacing: 0` so Khmer subscripts (*ជើង*) and diacritics never clip.
-- **Cross-Page Live State (`BAYON_2X_ENGINE`):** All 3 simulators on [`demos.html`](./demos.html), the rule triggers on [`solutions.html`](./solutions.html), and the offline failover drill on [`rollout.html`](./rollout.html) share `sessionStorage['bayon_2x_state']`. Ringing a sale or simulating a Day +1 overdue ticket immediately updates the `requestAnimationFrame` KPI readouts and inline SVG charts on [`index.html`](./index.html).
-- **Zero Fixed Public Pricing:** All pages enforce BayonSolution's commercial rule—no fixed `$X/mo` tiers, full client data ownership, and scoped quotes following a direct engineering consultation in Toul Tom Poung.
+- **Sticky Pill Subnav (`[data-c02-subnav]`):** Docked beneath the sticky Concept 02 header (`top: 4rem`), with `IntersectionObserver` scroll-spy highlighting `#bento-cockpit`, `#bento-charts`, `#bento-simulators`, and `#bento-stress`.
+- **Band 1 (`#bento-cockpit`) — 12-Col Asymmetric Bento Split:**
+  - **Tile 1 (`col-span-12 lg:col-span-7`, `#FFFFFF` `20px` bento card):** Retail/Pharmacy/Pawn vertical pill switcher (`[data-c02-vertical]`), dynamic H1 (`[data-c02-v-headline]`), promise copy (`[data-c02-v-promise]`), primary `#006AFF` pill CTA (`Launch Simulators → demos.html`), zero-pricing statement, and 4 `rAF` count-up KPI sub-tiles (`todayUsd`, `todayKhr`, `orders`, `savedUsd` via `data-countup="1"`).
+  - **Tile 2 (`col-span-12 lg:col-span-5`, `#161514` `20px` bento rig):** Interactive Quick-Ring counter (`[data-c02-tiles data-count="3"]`, `12px` tiles), live dual-currency totals (`[data-c02-total-usd]`, `[data-c02-total-khr]`), `[data-c02-complete]`, status readout (`[data-c02-msg]`), and compact 80mm bilingual thermal receipt (`[data-c02-receipt]`) with CSS serrated bottom edge (`.c02-serrated`).
+- **Band 2 (`#bento-charts`) — Telemetry & Risk Monitor:**
+  - **Tile 3 (`col-span-12 lg:col-span-8`):** Live 6 PM Rush-Hour SVG Chart A (`[data-c02-chart="a"]`) with peak-hour readout (`[data-c02-kpi="peak"]`) and keyboard-accessible bar tooltips.
+  - **Tile 4 (`col-span-12 lg:col-span-4`):** Live Stock (`[data-c02-kpi="lowStock"]`), Day `+1` Overdue (`[data-c02-kpi="overdue"]`), and Blocked Voids (`[data-c02-kpi="blocked"]`) alert monitor with direct buttons to [`demos.html#retail`](./demos.html#retail) and [`demos.html#loan`](./demos.html#loan).
+- **Band 3 (`#bento-simulators`) — 6-Tile Bento Action Matrix:** 3 simulator launch tiles (`demos.html#coffee`, `demos.html#retail`, `demos.html#loan`) paired with 3 `#EDE9E3` Panel subpage tiles (`solutions.html`, `rollout.html`, `contact.html`).
+- **Band 4 (`#bento-stress`) — 6 PM Stress-Test Bento Console:** Interactive selector (`[data-c02-stress="router|void|drift"]`) driving the `#161514` diagnostic trace console (`[data-c02-s-log]`, `[data-c02-s-badge]`, `[data-c02-s-guarantee]`, `[data-c02-s-metric]`), followed by the `#161514` zero-public-pricing footer.
+- **Khmer Default & Cross-Page State:** `<html lang="km">` with `ខ្មែរ / EN` `[data-lang-toggle]` backed by [`../../shared/bayon-2x-i18n.js`](../../shared/bayon-2x-i18n.js) and live `sessionStorage['bayon_2x_state']` synced via [`../../shared/bayon-2x-engine.js`](../../shared/bayon-2x-engine.js).
 
 ---
 
 ## 2. Design Token System
 
-All tokens are defined in [`tailwind.config.js`](./tailwind.config.js) (`content: [path.join(__dirname, '*.html'), path.join(__dirname, '*.js')]`) and [`src.css`](./src.css), compiled into minified [`styles.css`](./styles.css).
+[`tailwind.config.js`](./tailwind.config.js) includes `path.join(__dirname, '../../shared/bayon-2x-front.js')` in `content` and extends `colors` with Concept 02 `c02*` tokens alongside the existing subpage Slate/Navy tokens.
 
-### Color Palette
+### Concept 02 Front-Page Palette (`body.c02-front`)
 
 | Token | Hex | Surface / Semantic Role |
 | :--- | :--- | :--- |
-| `canvas` | `#F8FAFC` | Crisp Slate outer page canvas and sticky subnav backdrop |
-| `surface` | `#FFFFFF` | Bento tile surface (`14px` radius, `1px solid #E2E8F0` border) |
-| `navy` | `#0F172A` | Deep Navy primary ink, active nav pills, dark status bento tiles, footer |
-| `ink2` | `#475569` | Secondary copy, axis labels, muted metadata (`>= 4.5:1` on `#FFFFFF` and `#F8FAFC`) |
-| `cobalt` | `#2563EB` | Primary CTA fill, active subnav pill, Toul Tom Poung live branch series |
-| `cobalt-hover` | `#1D4ED8` | Primary CTA hover fill and accessible ink accent |
-| `coral` | `#DC2626` | Shrinkage "Before" bars, Day +1 Overdue alerts, low-stock (`<= 5`) indicators, Manager PIN `4050` guard |
-| `safe` | `#15803D` | Shrinkage "After" bars, verified KHQR/PIN state, online/synced badges, on-time loans |
-| `amber` | `#B45309` | Chbar Ampov branch series |
-| `teal` | `#0F766E` | Sen Sok branch series |
-| `line` | `#E2E8F0` | `1px` tile borders, SVG gridlines, table and receipt dividers |
+| `c02Stone` | `#F7F5F2` | Outer page canvas, sticky subnav backdrop, inset rig screen, sub-tiles |
+| `c02Canvas` | `#FFFFFF` | Primary `20px` bento tile surface and 80mm receipt paper |
+| `c02Panel` | `#EDE9E3` | Secondary bento action matrix tile surface (`solutions`, `rollout`, `contact`) |
+| `c02Hardware` | `#161514` | Counter rig tile, stress-test diagnostic console, active pills, footer |
+| `c02Electric` / `c02ElectricInk` | `#006AFF` / `#0052CC` | Primary `#006AFF` pill CTA fill (`#FFFFFF` text) and `#0052CC` accessible ink (`>= 4.5:1`) |
+| `c02Signal` | `#B83200` | Day `+1` Overdue alert, error states, `Before` bars |
+| `c02Safe` | `#15803D` | Monthly savings KPI, blocked-voids metric, verified live badges, `After` bars |
+| `c02Rule` | `#DDD8D0` | `1px` bento card borders, SVG gridlines, tactile key shadows |
+| `c02Ink` / `c02Ink2` | `#141312` / `#4A4744` | Primary and secondary copy (`>= 4.5:1` contrast) |
 
-### Typography Stack (Non-Slop)
+### Concept 02 Front-Page Typography (`body.c02-front`)
 
 | Role | Family Stack | Rules |
 | :--- | :--- | :--- |
-| **Display (`font-display`)** | `Manrope`, `Noto Sans Khmer`, `system-ui`, `sans-serif` | `-0.02em` tracking in EN; `Noto Sans Khmer` with `letter-spacing: 0` in KM |
-| **Body (`font-sans`)** | `IBM Plex Sans`, `Noto Sans Khmer`, `system-ui`, `sans-serif` | `16px` base; `html[lang="km"] { line-height: 1.75; }` |
-| **Monospace (`font-mono`)** | `JetBrains Mono`, `Noto Sans Khmer`, `monospace` | `font-variant-numeric: tabular-nums` on every USD, KHR (`100 ៛`), PIN, order count, and 80mm receipt |
+| **Display** | `Outfit`, `Kantumruy Pro`, `system-ui`, `sans-serif` | `-0.03em` tracking in EN; `Kantumruy Pro` with `letter-spacing: 0` and `line-height: 1.5` in KM |
+| **Body** | `Work Sans`, `Kantumruy Pro`, `system-ui`, `sans-serif` | `16px` base; `html[lang="km"] { line-height: 1.75; }` |
+| **Monospace** | `JetBrains Mono`, `Kantumruy Pro`, `monospace` | `font-variant-numeric: tabular-nums` on USD, KHR (`100 ៛`), KPIs, order counts, diagnostic logs, and 80mm receipt |
 
-*(Neither `Space Grotesk` nor `Inter` is used anywhere in this variation.)*
+*(Subpages `demos.html`, `solutions.html`, `rollout.html`, and `contact.html` continue using the untouched Slate/Navy `#F8FAFC`/`#0F172A`/`#2563EB` and `Manrope`/`IBM Plex Sans`/`Noto Sans Khmer` token system.)*
 
 ---
 
 ## 3. Shape, Motion & Hover Signature
 
-- **Geometry:** `14px` (`--radius-tile` / `rounded-tile`) on outer `.tile` bento cards, `8px` (`rounded-pill`) on inner segmented controls, buttons, badges, and inputs, and `0 4px 16px rgba(15, 23, 42, 0.06)` soft shadow.
-- **Sticky Pill-Tab Subnav (`.subnav-wrap`):** Docked below the sticky top navigation bar (`top: 3.5rem`) with `IntersectionObserver` scroll-spy highlighting active sections via `aria-current="location"`.
-- **Staggered Bento Scale-In & `rAF` Count-Up:** `.tile[data-reveal]` enters via `IntersectionObserver` scaling from `0.97` to `1` (`480ms cubic-bezier(0.22, 1, 0.36, 1)`), while `[data-count]` KPIs animate via `requestAnimationFrame` with cubic ease-out (`900ms`).
-- **Focused Bento Elevation:** Inside `@media (hover: hover) and (pointer: fine)`, hovering a tile lifts it `translateY(-2px)` (`0 10px 28px rgba(15, 23, 42, 0.12)`) while sibling `.tile.is-in:not(:hover)` cards inside the same `.bento` grid dim to `opacity: 0.88`. Touch devices skip hover dimming.
-- **Cross-Page Transitions & Reduced Motion:** `@view-transition { navigation: auto; }` handles smooth multi-page transitions, and `@media (prefers-reduced-motion: reduce)` disables animations, scroll smoothing, and `rAF` count delays immediately.
+- **Geometry:** `9999px` pill keys and subnav pills, `12px` quick-ring SKU tiles and bento sub-tiles, `20px` outer bento cards and hardware rig, and a CSS serrated 80mm receipt bottom edge (`.c02-serrated`).
+- **Desktop Bento Sibling-Dimming:** Inside `@media (hover: hover) and (pointer: fine)`, hovering over `.c02-bento-grid` dims non-hovered `.c02-bento-tile:not(:hover)` cards to `opacity: 0.88` while lifting the focused tile `translateY(-2px)`.
+- **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` disables transitions, `rAF` count delays, and chart/receipt slide animations immediately.
 
 ---
 
-## 4. Five-Page Map & Interactive Modules
+## 4. Verification Checklist
 
-| Page | Purpose | Key Interactive Bento Modules |
-| :--- | :--- | :--- |
-| [`index.html`](./index.html) | Multi-Branch Owner Cockpit | Hero + live `1 USD = 4,050 ៛` status tile, 4 `rAF` KPI tiles with multi-series SVG sparklines, interactive **Chart A** (stacked hourly branch bars + legend toggles + keyboard-focusable `<g tabindex="0">` tooltips), interactive branch comparison bars, **Chart B** leakage summary, and 4 subpage cards. |
-| [`demos.html`](./demos.html) | All 3 Simulators + 3 SVG Charts | **1. Coffee POS** (`M`/`L`, `0%/50%/100%` ice & sugar, mixed USD + KHR `100 ៛` change rounding, **Bakong KHQR Verify Popup** modal `<dialog>`, bilingual 80mm thermal receipt); **2. Mini-Mart/Pharmacy Counter** (6 SKUs with live stock deduction, **Manager PIN `4050`** guard for `> 5%` discounts & line voids, **Simulate Wi-Fi Drop** queue & auto-sync); **3. Pawn & Micro-Loan Desk** (Flat vs. Reducing schedule in USD/KHR + **Simulate Day +1 Overdue** Telegram bilingual alert); plus **Charts A, B, and C** (radial loan health ring + low-stock `<= 5` stacked bar). |
-| [`solutions.html`](./solutions.html) | Theft & Leakage Matrix | Branch-by-branch **Before vs. After** heat-tinted loss matrix, 4 interactive rule triggers (`15% Discount`, `Day +1 Overdue`, `Transfer 20 Units`, `Blind Shift Close`), live audit log, and **Chart B**. |
-| [`rollout.html`](./rollout.html) | Multi-Branch Onboarding | 4-stage onboarding bento (`Day 1` → `Day 4` → `Day 8` → `Go-Live`), interactive 7-step branch-by-branch rollout wave slider, live **Offline Failover Drill** synced with `BAYON_2X_ENGINE`, and persistent Phnom Penh hardware readiness checklist (`80mm printer`, `2D scanner`, `KHQR stand`, `Touch POS`, `Cash drawer`). |
-| [`contact.html`](./contact.html) | Toul Tom Poung Studio & Form | Counter Lab story, data-ownership guarantee (zero hostage contracts, zero fixed public prices), business-type quick chips, 4-field consultation form generating a live Khmer/English message preview and prefilled `@BayonSolution` Telegram link (`+855 12 888 999`). |
-
----
-
-## 5. Verification Checklist
-
-- **Script Order on All 5 Pages:** `../../shared/bayon-config.js` → `../../shared/bayon-2x-i18n.js` → `../../shared/bayon-2x-engine.js` → `../../shared/concept-switcher.js` → `./app.js`.
-- **Checks Run:**
-  - `node --check concepts/02-5-bento-cockpit/app.js`
-  - `npx tailwindcss -c tailwind.config.js -i src.css -o styles.css --minify` and `npm run build:css`
-  - `node .agents/skills/design-taste-frontend/scripts/copy-lint.mjs` on all 5 Khmer HTML files (and English rendered equivalents): `0 FAIL`.
+- **Front-Page Scripts (`index.html`):** `../../shared/bayon-config.js` → `../../shared/bayon-2x-i18n.js` → `../../shared/bayon-2x-engine.js` → `../../shared/bayon-2x-front.js` → `../../shared/concept-switcher.js` (does not load `./app.js`).
+- **Build Command:** `npx tailwindcss -c tailwind.config.js -i src.css -o styles.css --minify` inside `concepts/02-5-bento-cockpit`.

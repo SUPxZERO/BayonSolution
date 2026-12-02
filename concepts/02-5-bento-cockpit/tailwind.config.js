@@ -6,7 +6,11 @@ const __dirname = path.dirname(__filename);
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [path.join(__dirname, '*.html'), path.join(__dirname, '*.js')],
+  content: [
+    path.join(__dirname, '*.html'),
+    path.join(__dirname, '*.js'),
+    path.join(__dirname, '../../shared/bayon-2x-front.js'),
+  ],
   theme: {
     extend: {
       colors: {
@@ -25,6 +29,19 @@ export default {
         teal: '#0F766E',
         line: '#E2E8F0',
         'line-strong': '#64748B',
+        c02Stone: '#F7F5F2',
+        c02Canvas: '#FFFFFF',
+        c02Panel: '#EDE9E3',
+        c02Hardware: '#161514',
+        c02Electric: '#006AFF',
+        c02ElectricInk: '#0052CC',
+        c02ElectricSoft: '#E6F0FF',
+        c02Signal: '#B83200',
+        c02Safe: '#15803D',
+        c02Amber: '#B45309',
+        c02Rule: '#DDD8D0',
+        c02Ink: '#141312',
+        c02Ink2: '#4A4744',
       },
       fontFamily: {
         display: ['Manrope', 'Noto Sans Khmer', 'system-ui', 'sans-serif'],
